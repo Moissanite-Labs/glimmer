@@ -50,7 +50,7 @@ class Codec(unittest.TestCase):
     def test_relative_ridge_and_descent(self):
         x = torch.tensor([[[1., 0, 1, 0], [0, 2, 0, 2]]])
         h = c.metric(x)
-        self.assertTrue(torch.allclose(h - x.transpose(1, 2) @ x / 2, 0.15 * 1.25 * torch.eye(4)))
+        self.assertTrue(torch.allclose(h, (x.transpose(1, 2) @ x / 2 + 0.15 * 1.25 * torch.eye(4)) / 1.15))
         steps = c.plan(h)
         e = torch.tensor([[[1., -2.]]])
         optimum = -e @ steps[0][-1].transpose(1, 2)
@@ -103,13 +103,13 @@ class Codec(unittest.TestCase):
 
     def test_whole_model(self):
         report = c.budget()
-        self.assertEqual(report["bytes"], 16662031360)
+        self.assertEqual(report["bytes"], 16722095104)
         self.assertEqual(sum(report["counts"].values()), 29776626688)
         self.assertLessEqual(report["bpw"], 4.5)
         self.assertGreaterEqual(report["bpw"], 4)
         for i in range(52):
             layer = f"model.language_model.layers.{i}."
-            self.assertEqual(c.policy(layer+"mlp.down_proj.weight"), (5 if i in {0,1,50,51} else 4, True))
+            self.assertEqual(c.policy(layer+"mlp.down_proj.weight"), (5 if i in {0,1,2,50,51} else 4, True))
             for key in ("self_attn.k_proj", "self_attn.v_proj", "input_layernorm"):
                 self.assertEqual(c.policy(layer+key+".weight"), (16, False))
         for name in ("model.vision_projection.weight", "model.vision_adapter.fc1.weight"):

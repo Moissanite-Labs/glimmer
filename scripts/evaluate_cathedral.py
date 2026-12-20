@@ -1,6 +1,8 @@
-"""One-device evaluation only. No Hub writes or persistent weight files."""
+"""Evaluate a cold reload before a single private staging commit."""
 from contextlib import contextmanager
+import gc
 import hashlib
+import os
 from io import BytesIO
 import json
 from pathlib import Path
@@ -16,10 +18,11 @@ import cathedral as codec
 from cathedral import require
 import vision_smoke as vision
 
-REPO = "meta-models/Muse-Glimmer-1.5-30B"
-REV = "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa"
+from load_cathedral import Writer, load
+from hub_check import REPO, REV, TARGET, preflight
+from stage_cathedral import N, prepare, stage
+
 WIKI = "b08601e04326c79dfdd32d625aee71d232d685c3"
-N = 16384
 CHUNK = 512
 
 
@@ -27,8 +30,28 @@ def emit(**data):
     print(json.dumps(data, allow_nan=False), flush=True)
 
 
+def energy_summary(readings, known):
+    require(len(readings) >= 2, "missing samples")
+    elapsed = (readings[-1][0] - readings[0][0]) / 1e9
+    energy = 0.
+    mask = 0
+    for i, (stamp, mw, temp, reasons) in enumerate(readings):
+        require(mw > 0 and temp > 0 and reasons >= 0, "invalid NVML")
+        mask |= reasons
+        if i:
+            dt = stamp - readings[i-1][0]
+            require(dt > 0, "invalid clock")
+            energy += dt * readings[i-1][1] / 1e12
+    return dict(joules_zoh=energy, samples=len(readings), sample_hz=(len(readings)-1)/elapsed,
+                nvml_avg_power_w=energy/elapsed, energy_j_per_tok=energy/N, energy_tok_per_j=N/energy,
+                energy_wh_run=energy/3600, gpu_temp_c=max(r[2] for r in readings),
+                throttle_mask=mask, unknown_bits=mask & ~known,
+                energy_power_status="UNCONTROLLED_H200_NOT_CLAIMED",
+                scope="capture through cold reload, KL and OCR per held token")
+
+
 @contextmanager
-def power():
+def power(root):
     import pynvml as nv
 
     nv.nvmlInit()
@@ -39,32 +62,38 @@ def power():
 
     def sample():
         try:
+            target = time.monotonic_ns()
             while not stop.is_set():
-                t = time.monotonic_ns()
-                mw = nv.nvmlDeviceGetPowerUsage(handle)
-                require(mw > 0, "missing power")
-                readings.append((t, mw))
-                if len(readings) % 100 == 0:
-                    emit(nvml_ns_mw=readings[-100:])
-                stop.wait(0.1)
+                readings.append((time.monotonic_ns(), nv.nvmlDeviceGetPowerUsage(handle),
+                                 nv.nvmlDeviceGetTemperature(handle, nv.NVML_TEMPERATURE_GPU),
+                                 nv.nvmlDeviceGetCurrentClocksEventReasons(handle)))
+                target += 10_000_000
+                # Skip missed intervals instead of manufacturing catch-up samples.
+                now = time.monotonic_ns()
+                if target < now:
+                    target += ((now-target)//10_000_000 + 1)*10_000_000
+                stop.wait((target-now)/1e9)
         except Exception as exc:
             failures.append(exc)
 
-    emit(gpu=nv.nvmlDeviceGetName(handle), driver=nv.nvmlSystemGetDriverVersion(),
-         power_limit_mw=nv.nvmlDeviceGetEnforcedPowerLimit(handle))
+    report = dict(gpu=nv.nvmlDeviceGetName(handle), driver=nv.nvmlSystemGetDriverVersion(),
+                  power_limit_mw=nv.nvmlDeviceGetEnforcedPowerLimit(handle))
     worker = threading.Thread(target=sample)
     worker.start()
     try:
-        yield
+        yield report
     finally:
         stop.set()
         worker.join()
         nv.nvmlShutdown()
-        if len(readings) % 100:
-            emit(nvml_ns_mw=readings[-(len(readings) % 100):])
-        energy = sum((b-a)*mw for (a, mw), (b, _) in zip(readings, readings[1:])) / 1e12
-        emit(joules_zoh=energy, samples=len(readings), peak_bytes=torch.cuda.max_memory_allocated())
+        if readings:
+            report.update(energy_summary(readings, nv.nvmlClocksEventReasonAll))
+            report["peak_bytes"] = torch.cuda.max_memory_allocated()
+            emit(power=report)
     require(not failures and len(readings) >= 2, "incomplete telemetry")
+    with (root / "power.jsonl").open("w") as f:
+        for row in readings:
+            f.write(json.dumps(row) + "\n")
 
 
 def panels(tokenizer, validation, test):
@@ -134,7 +163,14 @@ def capture(model, cal, held, folder):
             hook.remove()
 
 
-def apply(model, folder):
+def fingerprint(model):
+    return {name: hashlib.sha256(w.detach().cpu().contiguous().view(torch.uint8).numpy()).hexdigest()
+            for name, w in model.named_parameters()}
+
+
+def apply(model, folder, root):
+    writer = Writer(root)
+    scores = {}
     params = dict(model.named_parameters())
     layout = codec.budget()
     index = json.loads((codec.ROOT / "models/bf16/model.safetensors.index.json").read_text())
@@ -158,19 +194,35 @@ def apply(model, folder):
 
             emit(matrix=name, bits=bits)
             packed, errors = codec.quantize(w, panel("cal"), panel("held"), bits)
+            scores[name] = errors
+            require(all(errors["dyadic"] < errors[k] for k in ("pc", "sq", "sq_search")),
+                    f"held tie or loss {name} {errors}")
+            writer.add(name, packed)
             measured += packed.nbytes()
             w.copy_(packed.decode().transpose(0, 1).flatten(1))
             emit(held=errors, bytes=packed.nbytes())
         elif bits < 16:
+            # Bounded static packing, concatenate only compressed streams on CPU.
+            blocks = []
             for part in w.split(4096):
                 packed = codec.static_pack(part, bits)
                 measured += packed.nbytes()
+                blocks.append((packed.low.cpu(), packed.high.cpu() if bits == 5 else None,
+                               packed.scale.cpu()))
                 part.copy_(packed.decode().flatten(1))
+            lows, highs, scales = zip(*blocks)
+            writer.add(name, codec.Packed(torch.cat(lows), torch.cat(highs) if bits == 5 else None,
+                                          torch.cat(scales), None))
+            del blocks, lows, highs, scales
         else:
+            writer.add(name, w)
             measured += w.nbytes
         require(torch.isfinite(w).all(), "nonfinite reconstructed matrix")
     require(measured == layout["bytes"] and 8*measured <= 4.5*layout["parameters"], "budget")
+    require(writer.total == measured, "writer size")
+    writer.finish()
     emit(layout=layout)
+    return dict(layout=layout, held=scores, source_commit=os.environ["SOURCE_COMMIT"])
 
 
 def compare(model, held, folder):
@@ -183,14 +235,17 @@ def compare(model, held, folder):
     kld = total / held.numel()
     emit(held_tokens=held.numel(), mean_forward_kl=kld)
     require(-1e-6 <= kld <= 0.07, "KL regression")
+    return kld
 
 
 @torch.inference_mode()
-def run():
+def run(root, folder):
     from transformers import AutoProcessor, MuseGlimmerForConditionalGeneration
     from PIL import Image
-    from huggingface_hub import hf_hub_download
+    from huggingface_hub import hf_hub_download, HfApi
 
+    api = HfApi(token=True)
+    preflight(api)
     require(torch.cuda.device_count() == 1 and "H200" in torch.cuda.get_device_name(), "expected one H200")
     torch.manual_seed(20261220)
     for filename, digest in (
@@ -200,17 +255,32 @@ def run():
     ):
         path = hf_hub_download(REPO, filename, revision=REV)
         require(hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest, "wrong checkpoint")
-    processor = AutoProcessor.from_pretrained(REPO, revision=REV)
+    prepare(root)
+    processor = AutoProcessor.from_pretrained(root, local_files_only=True)
+    require(len(processor.tokenizer) == 202048 and processor.image_token_id == 200092
+            and processor.tokenizer.convert_tokens_to_ids("<|eot|>") == 200008, "tokenizer mismatch")
     cal, held = data(processor.tokenizer)
     emit(revision=REV, cal=N, held=N, shared_32grams=0)
     model = MuseGlimmerForConditionalGeneration.from_pretrained(
         REPO, revision=REV, dtype=torch.bfloat16, device_map="cuda").eval()
-    with tempfile.TemporaryDirectory() as tmp:
-        folder = Path(tmp)
+    with power(root) as telemetry:
         capture(model, cal, held, folder)
-        apply(model, folder)
-        compare(model, held, folder)
+        receipt = apply(model, folder, root)
+        expected = fingerprint(model)
+        del model
+        gc.collect()
+        torch.cuda.empty_cache()
+        model, processor = load(root)
+        require(expected == fingerprint(model), "cold reload mismatch")
+        receipt.update(reload_exact=True, mean_forward_kl=compare(model, held, folder),
+                       held_tokens=held.numel(), power=telemetry)
+        receipt.update(ocr(model, processor, Image))
+        torch.cuda.synchronize()
+    oid = stage(api, root, receipt)
+    emit(evaluation="pass", private_repo=TARGET, commit=oid)
 
+
+def ocr(model, processor, Image):
     def answer(i):
         pic = Image.open(BytesIO(vision.image(i))).convert("RGB")
         messages = [dict(role="user", content=[dict(type="text", text=vision.PROMPT),
@@ -221,10 +291,9 @@ def run():
         ids = output[0, batch.input_ids.size(1):]
         return vision.generated_text(processor.tokenizer.decode(ids, skip_special_tokens=False,
                                                                   clean_up_tokenization_spaces=False))
-    emit(**vision.evaluate(answer))
+    return vision.evaluate(answer)
 
 
 if __name__ == "__main__":
-    with power():
-        run()
-    emit(evaluation="pass")
+    with tempfile.TemporaryDirectory() as tmp:
+        run(Path(tmp) / "export", Path(tmp))

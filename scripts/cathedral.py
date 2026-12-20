@@ -8,7 +8,8 @@ import re
 import torch
 
 GROUP = 64
-BOUNDARY = {0, 1, 50, 51}
+# Spend the extra layer at entry. Both exits retain the fifth plane.
+BOUNDARY = {0, 1, 2, 50, 51}
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -48,7 +49,7 @@ def metric(x):
     ridge = 0.15 * h.diagonal(dim1=-2, dim2=-1).mean(-1, keepdim=True)
     require((ridge > 0).all() and torch.isfinite(h).all(), "invalid covariance")
     h.diagonal(dim1=-2, dim2=-1).add_(ridge)
-    return h
+    return h / 1.15
 
 
 def plan(h):
@@ -60,12 +61,12 @@ def plan(h):
     return steps
 
 
-def schur(w, d, steps, bits=4, feedback=True):
+def schur(w, d, steps, bits=4, feedback=True, clip=1.):
     """Batch of [group, output, channel]. Feedback stays in original coordinates."""
     limit = (1 << (bits - 1)) - 1
     u = (w * d).bfloat16().float()
     peak = u.abs().amax(-1, keepdim=True)
-    scale = torch.where(peak == 0, 1., peak / limit).bfloat16()
+    scale = torch.where(peak == 0, 1., peak * clip / limit).bfloat16()
     normal(scale)
     require((scale > 0).all(), "scale underflow")
     delta = scale.float() / d
@@ -77,7 +78,9 @@ def schur(w, d, steps, bits=4, feedback=True):
         codes[..., b] = q
         if feedback and r is not None:
             error = block - q * delta[..., b]
-            work[..., tail].add_(error @ r.transpose(-2, -1))
+            # Collapse candidate and output dimensions for one batched GEMM.
+            update = error.reshape(len(w), -1, 2) @ r.transpose(-2, -1)
+            work[..., tail].add_(update.view_as(work[..., tail]))
     return codes, scale, codes.float() * delta
 
 
@@ -128,29 +131,58 @@ def select(w, h, smooth, steps, bits, dyadic):
         # Remove a group-wide offset before clamping to the stored range.
         z = z - z.median(-1, keepdim=True).values
     bins = (z > -1).long() + (z > 1).long()
+    shifts = z.new_tensor(list(product((-1, 0, 1), repeat=3)))
+    offsets = shifts[:, bins].movedim(0, 1)
+    if dyadic:
+        factors = (z[:, None].round() + offsets).clamp(-4, 4).exp2()
+        constant = (factors == factors[..., :1]).all(-1, keepdim=True)
+        factors = torch.where(constant, 1., factors)
+    else:
+        factors = (smooth[:, None] * offsets.exp2()).bfloat16().float()
+    factors = torch.cat([torch.ones_like(factors[:, :1]), factors], 1)
     best = None
-    for shift in [None, *product((-1, 0, 1), repeat=3)]:
-        if shift is None:
-            d = torch.ones_like(z)
-        else:
-            offsets = z.new_tensor(shift)[bins]
-            d = ((z.round() + offsets).clamp(-4, 4).exp2() if dyadic
-                 else (smooth * offsets.exp2()).bfloat16().float())
+    # Bound scratch on the 133M-element MLPs. Keep candidate order on ties.
+    rows = torch.arange(len(w), device=w.device)
+    for d in factors.split(4, dim=1):
         if dyadic:
-            # A common exponent is absorbed by the row scale.
-            if shift is not None:
-                d = torch.where((d == d[..., :1]).all(-1, keepdim=True), 1., d)
-            translate(w, d)
-        codes, scale, restored = schur(w, d, steps, bits)
-        err = w.float() - restored
-        score = ((err @ h) * err).sum((-2, -1), keepdim=True)
+            translate(w[:, None].expand(-1, d.size(1), -1, -1), d)
+        codes, scale, restored = schur(w[:, None], d, steps, bits)
+        err = w[:, None].float() - restored
+        projected = (err.flatten(1, 2) @ h).view_as(err)
+        score = (projected * err).sum((-2, -1), keepdim=True)
         require(torch.isfinite(score).all(), "nonfinite search")
-        candidate = score, d, codes, scale
+        idx = score.flatten(1).argmin(1)
+        candidate = tuple(t[rows, idx] for t in (score, d, codes, scale))
         if best is None:
             best = candidate
         else:
-            best = tuple(torch.where(score < best[0], new, old)
+            best = tuple(torch.where(candidate[0] < best[0], new, old)
                          for new, old in zip(candidate, best))
+    return best[1:]
+
+
+def refine(weight, d, steps, bits, h, codes, scale):
+    """Refit each row group and keep only lower BF16 reconstruction loss."""
+    def fit(q, s):
+        basis = q.float() / d
+        projected = basis @ h
+        denom = (projected * basis).sum(-1, keepdim=True)
+        numer = (projected * weight.float()).sum(-1, keepdim=True)
+        trial = (numer / torch.where(denom > 0, denom, 1.)).bfloat16()
+        def score(value):
+            err = weight.float() - (basis * value.float()).bfloat16().float()
+            return ((err @ h) * err).sum(-1, keepdim=True)
+        before, after = score(s), score(trial)
+        better = (trial > 0) & (after < before)
+        return torch.where(better, after, before), q, torch.where(better, trial, s)
+
+    best = fit(codes, scale)
+    for clip in (0.95, 0.9, 0.85, 0.8):
+        q, s, _ = schur(weight, d, steps, bits, clip=clip)
+        trial = fit(q, s)
+        best = tuple(torch.where(trial[0] < best[0], new, old)
+                     for new, old in zip(trial, best))
+    normal(best[2])
     return best[1:]
 
 
@@ -183,17 +215,7 @@ def quantize(w, calibration, held, bits=4):
     require((k != 0).any(), "vacuous gauge")
     gauge(w, calibration, k.flatten())
     translate(held, d.flatten().reciprocal())
-    # Fixed-code least squares in the same metric. A BF16 rounding can
-    # increase loss, so only accept strictly improving positive scales.
-    basis = codes.float() / d
-    projected = basis @ h
-    denom = (projected * basis).sum(-1, keepdim=True)
-    numer = (projected * weight.float()).sum(-1, keepdim=True)
-    trial = (numer / torch.where(denom > 0, denom, 1.)).bfloat16()
-    change = (trial.float() - scale.float()) * (
-        (trial.float() + scale.float()) * denom - 2 * numer)
-    scale = torch.where((trial > 0) & (change < 0), trial, scale)
-    normal(scale)
+    codes, scale = refine(weight, d, steps, bits, h, codes, scale)
     packed = Packed.encode(codes, scale, k, bits)
     require(packed.nbytes() == payload(w.shape, bits, True), "payload mismatch")
 
