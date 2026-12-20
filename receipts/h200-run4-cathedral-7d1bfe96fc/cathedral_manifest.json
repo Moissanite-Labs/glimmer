@@ -1,0 +1,38 @@
+{
+  "format": "siliglimmer-cathedral-v1",
+  "base": "meta-models/Muse-Glimmer-1.5-30B",
+  "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "source_commit": "7d1bfe96fc1a547aec9ddc2bf3c1b03d97c1b0f7",
+  "index": "model.safetensors.index.json",
+  "layout": {
+    "parameters": 29776626688,
+    "counts": {
+      "4": 25273630720,
+      "5": 4250664960,
+      "16": 252331008
+    },
+    "bytes": 16722095104,
+    "bpw": 4.492676831184243
+  },
+  "weight_file_bytes": 16722437408,
+  "weight_file_bpw": 4.492768797007931,
+  "shards": {
+    "model-00001.safetensors": "029688f5780dd14e6954b72d1be8318f8bf2bb1156b2d77a4982facba167958d",
+    "model-00002.safetensors": "5bc0d0b3339ec8f51f3718e4e1a8109d28146908a969df820b7b87141bb626b5",
+    "model-00003.safetensors": "fd3131786897a8fc8c32ec860d2165630da67aaa56eef729f44e70bfe2524253",
+    "model-00004.safetensors": "f7159353e37a522da69e17b748c48898fffb953956c6b2cfc87e1e5c56bbc3a9",
+    "model-00005.safetensors": "3c451f36a864f4faed77d6698b8b6cdd375bb30d9b62d8118634c07942e8247f",
+    "model-00006.safetensors": "16674aabfa0b2f129dfb48d59dd462cf37fc7dffffedce3b0348c2dba584c1a6",
+    "model-00007.safetensors": "211c6109248a32764a80038bf364dd301e019b9020babb9226aca963e462cc9f",
+    "model-00008.safetensors": "c5c9e888d1dca62f61b78c66b5efbbdd0f04cdf91dd2a847d09b5111000f8acd",
+    "model-00009.safetensors": "083026c5a7dcc5ce031b724fe64c11b2bc1b439ab974322c0f3040a744779795",
+    "model-00010.safetensors": "84a75429048623d2dfeb6cd0972b8ab82f0d4a314372bac6e749976a14a6c34d",
+    "model-00011.safetensors": "7aee4b59f61988957dc115d45c20dfd37aec70f3df2c76c241085f2eca7ee40d",
+    "model-00012.safetensors": "03bf1cac5118c5775235bd4a56f9fc700b27ed71a0c5faf0629efde9a332e924",
+    "model-00013.safetensors": "f416b8f9ae1bb75e7c75ff0bc5fef4eb753f2f925323763d17366684eadffabf",
+    "model-00014.safetensors": "9f96e0bacbe6ff638365bd9b90cf79e558523035ca5464a6684a051c30ceb19d",
+    "model-00015.safetensors": "0578d1974cd9de21080cfabfbd3d64c844af412222afd38d790bb08a887da6dc",
+    "model-00016.safetensors": "a487fda407df82c6d08678b4eebf24c26a74dc7ede28ea6722bd452414c1806a",
+    "model-00017.safetensors": "8d094f5486b5b92218ffd241339e912e71adcefcc1e0818c00c5b2737b763ad4"
+  }
+}
