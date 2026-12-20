@@ -1,0 +1,31 @@
+2026-12-20T04:36:34Z
+Darwin Ahrazs-MacBook-Pro.local 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000 arm64
+Apple M1 Max
+68719476736
+iogpu.wired_limit_mb: 0
+0.00.000.116 I srv  llama_server: initializing ...
+version: 0.5.0 (build 11146, commit 7fe450e19)
+built with AppleClang 21.0.0.21000334 for Darwin arm64
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   921457.
+Pages active:                                 623430.
+Pages inactive:                              2147615.
+Pages speculative:                             33895.
+Pages throttled:                                   0.
+Pages wired down:                             224946.
+Pages purgeable:                               32481.
+"Translation faults":                     8792145160.
+Pages copy-on-write:                       228364168.
+Pages zero filled:                        4897636600.
+Pages reactivated:                          26676730.
+Pages purged:                               12901818.
+File-backed pages:                           2304615.
+Anonymous pages:                              500325.
+Pages stored in compressor:                   411682.
+Pages occupied by compressor:                 167338.
+Decompressions:                             14852216.
+Compressions:                               20124340.
+Pageins:                                   110210649.
+Pageouts:                                     188495.
+Swapins:                                           0.
+Swapouts:                                          0.

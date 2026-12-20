@@ -1,0 +1,4 @@
+{"expected": "MG15-7429", "height": 360, "id": "held-image-00", "kind": "text", "path": "eval/data/heldout/images/held-00-text.png", "width": 640}
+{"expected": "TITLE LEFT RIGHT", "height": 500, "id": "held-image-01", "kind": "layout", "path": "eval/data/heldout/images/held-01-layout.png", "width": 800}
+{"expected": "D", "height": 480, "id": "held-image-02", "kind": "chart", "path": "eval/data/heldout/images/held-02-chart.png", "width": 640}
+{"expected": "WIDE ASPECT PROBE 8851", "height": 256, "id": "held-image-03", "kind": "wide", "path": "eval/data/heldout/images/held-03-wide.png", "width": 1024}

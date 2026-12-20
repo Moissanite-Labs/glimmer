@@ -1,0 +1,31 @@
+{
+  "first_copy_files": 235,
+  "generated_at": "2026-12-20T09:20:31.661387+00:00",
+  "history_repair": {
+    "authoritative_reference_pins": 27,
+    "authoritative_source_files": 235,
+    "generated_metadata_uses_pre_repair_history": true,
+    "note": "Original evidence hashes were rebuilt from source bytes, reference pins, and validated recovered records. Prior copied hashes link to the immediate pre-repair manifest; lost first-copy copied hashes are not invented.",
+    "pre_repair_manifest_sha256": "63b296702a1f3ebc8dbe6b6ac9cb2373d299b11c2ab36f15ae24e913507aa6a2",
+    "pre_repair_record_count": 287,
+    "recovered_prior_records": 20
+  },
+  "large_artifact_record": "LARGE_ARTIFACTS.json",
+  "lead_added_files": 52,
+  "metadata_files_excluded_from_payload_manifest": [
+    "HANDOFF_MANIFEST.json",
+    "HYGIENE_RECEIPT.json"
+  ],
+  "payload_files_excluding_manifest_and_hygiene": 287,
+  "schema": "raw-handoff-summary/v4",
+  "scope_limits": [
+    "Raw work copy with owner-requested structure left for later.",
+    "Model weights and large quant/Hessian artifacts are not uploaded.",
+    "Clean nested llama.cpp and siliquant checkouts are represented by pins, not copied.",
+    "Local paths and common token patterns are redacted; original hashes are preserved.",
+    "No full Tier 1, fine-tuning, fresh calibration, or NVIDIA 3080 run is claimed."
+  ],
+  "source_head": "1da00e02dd323ae68f129e0e1df368428deaeb1b",
+  "target_base_head": "05a12cefcb02e3ff5d0d48b04fe5d11844467a87",
+  "target_repo": "https://github.com/Moissanite-Labs/siliglimmer.git"
+}

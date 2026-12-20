@@ -1,0 +1,31 @@
+{
+  "consistency_checks_passed": "54/54",
+  "historical_peak_rss": {
+    "bound_check": "6106824704 < 8589934592",
+    "declared_bytes": 6106824704,
+    "independent_remeasurement": "NOT_SHOWN_PROCESS_EXITED"
+  },
+  "independent_method": "Clean-room untouched installed layers with temporary nn.Linear.__call__ identity-map capture and independent hidden-state carry; producer script neither imported nor called",
+  "layer_verdicts": {"0": "PASS", "1": "PASS", "2": "PASS", "3": "PASS_NOPE"},
+  "N_per_layer": 1384,
+  "passages_per_layer": 16,
+  "producer_script_changed": false,
+  "rope_functional_calls": {"layers_0_1_2_each": 32, "layer_3": 0},
+  "scope": "PASS_CALIBRATION_LAYERS0_3_TEXT_PILOT_ONLY",
+  "status": "PASS",
+  "tap_fidelity": {
+    "files_bitwise_matched": 16,
+    "bitwise_fraction": 1.0,
+    "total_elements_bitwise_matched": 2014271744,
+    "different_order_max_block_scaled_relative": 3.306e-06,
+    "max_abs_diff_under_producer_construction": 0.0
+  },
+  "verification": {
+    "all_elements_finite": true,
+    "file_bytes_total": 8065648640,
+    "hashes_match": true,
+    "layer0_hashes_match_previous_pilot": true,
+    "symmetry_max_abs_all_files": 0.0,
+    "token_counts_match": true
+  }
+}

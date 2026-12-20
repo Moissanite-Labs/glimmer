@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Ready.",
+        "reasoning_content": "Reply with any short ready message.\n\nWe need respond short ready message. Probably \"Ready.\"",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797741952,
+  "id": "chatcmpl-DoOH5WNkYZS526E1DTiioj2uR6HFsErC",
+  "model": "<PROJECT_ROOT>/models/gguf-official/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+  "object": "chat.completion",
+  "system_fingerprint": "b1-cd2112d",
+  "timings": {
+    "cache_n": 0,
+    "draft_n": 55,
+    "draft_n_accepted": 25,
+    "predicted_ms": 898.986,
+    "predicted_n": 30,
+    "predicted_per_second": 32.258566874233864,
+    "predicted_per_token_ms": 30.99951724137931,
+    "prompt_ms": 1493.66,
+    "prompt_n": 159,
+    "prompt_per_second": 106.44992836388468,
+    "prompt_per_token_ms": 9.394088050314465
+  },
+  "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 159,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 189
+  }
+}

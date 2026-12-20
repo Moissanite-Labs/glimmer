@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-20T09:20:31.661387+00:00",
+  "history_repair": "REBUILT_BEFORE_PUSH",
+  "intentional_failed_artifacts": [
+    {
+      "bytes": 2,
+      "error": "Expecting value: line 2 column 1 (char 2)",
+      "path": "receipts/failed-homebrew-baseline-bench.json"
+    }
+  ],
+  "issue_fields": [],
+  "measured": {
+    "cache_dirs_found": [],
+    "copied_hash_mismatches": [],
+    "crlf_found": [],
+    "intentional_failed_artifacts": [
+      {
+        "bytes": 2,
+        "error": "Expecting value: line 2 column 1 (char 2)",
+        "path": "receipts/failed-homebrew-baseline-bench.json"
+      }
+    ],
+    "json_invalid": [],
+    "json_valid": 87,
+    "jsonl_invalid": [],
+    "jsonl_valid": 6,
+    "oversize_files": [],
+    "payload_path_mismatches": [],
+    "prior_link_mismatches": [],
+    "private_keys_found": [],
+    "python_ast_fail": [],
+    "python_ast_ok": 60,
+    "recovered_original_mismatches": [],
+    "reference_pin_mismatches": [],
+    "residual_home_path": [],
+    "residual_project_root": [],
+    "residual_tmp_path": [],
+    "residual_token_patterns": [],
+    "source_original_mismatches": [],
+    "total_files_scanned": 288
+  },
+  "notes": [
+    "The temporary build helper remains omitted.",
+    "The single invalid JSON file is the preserved intentional failed-Homebrew artifact.",
+    "Original evidence hashes were rebuilt from authoritative source bytes, reference pins, and validated recovered records.",
+    "Prior copied hashes link to the immediate pre-repair manifest; unavailable first-copy copied hashes are not invented."
+  ],
+  "scans_run": [
+    "json",
+    "jsonl",
+    "python_ast",
+    "project_root_paths",
+    "home_paths",
+    "tmp_paths",
+    "token_patterns",
+    "private_keys",
+    "crlf",
+    "oversize",
+    "cache_dirs",
+    "payload_paths",
+    "copied_hashes",
+    "prior_links",
+    "source_originals",
+    "reference_pins",
+    "recovered_originals"
+  ],
+  "schema": "raw-handoff-hygiene/v4",
+  "scope": "Every destination file except .git and the receipt itself"
+}

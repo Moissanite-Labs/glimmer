@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "content": "",
+        "reasoning_content": "Read code in image. Return only the code.\n\nImage shows:\nHELD OUT TEXT\nMG15-7429\nRead this code exactly.\n\nProbably code is MG15-7429 ? Or all text? \"Read the code in this image. Return only the code.\"\n\nCode likely MG15-742",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797741943,
+  "id": "chatcmpl-q1LQjbNB3TxHgMUprBOENKttK8zEkVy7",
+  "model": "<PROJECT_ROOT>/models/gguf-official/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+  "object": "chat.completion",
+  "system_fingerprint": "b1-cd2112d",
+  "timings": {
+    "cache_n": 145,
+    "predicted_ms": 5675.918,
+    "predicted_n": 64,
+    "predicted_per_second": 11.099526103090284,
+    "predicted_per_token_ms": 90.0939365079365,
+    "prompt_ms": 4540.998,
+    "prompt_n": 320,
+    "prompt_per_second": 70.46909071530092,
+    "prompt_per_token_ms": 14.190618749999999
+  },
+  "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 465,
+    "prompt_tokens_details": {
+      "cached_tokens": 145
+    },
+    "total_tokens": 529
+  }
+}

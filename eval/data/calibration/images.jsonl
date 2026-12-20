@@ -1,0 +1,16 @@
+{"expected": "MG15-CAL-00-1000", "id": "cal-image-00", "kind": "ocr", "path": "eval/data/calibration/images/cal-00.png"}
+{"expected": "D", "id": "cal-image-01", "kind": "chart", "path": "eval/data/calibration/images/cal-01.png"}
+{"expected": "MG15-CAL-02-1002", "id": "cal-image-02", "kind": "ocr", "path": "eval/data/calibration/images/cal-02.png"}
+{"expected": "D", "id": "cal-image-03", "kind": "chart", "path": "eval/data/calibration/images/cal-03.png"}
+{"expected": "MG15-CAL-04-1004", "id": "cal-image-04", "kind": "ocr", "path": "eval/data/calibration/images/cal-04.png"}
+{"expected": "D", "id": "cal-image-05", "kind": "chart", "path": "eval/data/calibration/images/cal-05.png"}
+{"expected": "MG15-CAL-06-1006", "id": "cal-image-06", "kind": "ocr", "path": "eval/data/calibration/images/cal-06.png"}
+{"expected": "D", "id": "cal-image-07", "kind": "chart", "path": "eval/data/calibration/images/cal-07.png"}
+{"expected": "MG15-CAL-08-1008", "id": "cal-image-08", "kind": "ocr", "path": "eval/data/calibration/images/cal-08.png"}
+{"expected": "D", "id": "cal-image-09", "kind": "chart", "path": "eval/data/calibration/images/cal-09.png"}
+{"expected": "MG15-CAL-10-1010", "id": "cal-image-10", "kind": "ocr", "path": "eval/data/calibration/images/cal-10.png"}
+{"expected": "D", "id": "cal-image-11", "kind": "chart", "path": "eval/data/calibration/images/cal-11.png"}
+{"expected": "MG15-CAL-12-1012", "id": "cal-image-12", "kind": "ocr", "path": "eval/data/calibration/images/cal-12.png"}
+{"expected": "D", "id": "cal-image-13", "kind": "chart", "path": "eval/data/calibration/images/cal-13.png"}
+{"expected": "MG15-CAL-14-1014", "id": "cal-image-14", "kind": "ocr", "path": "eval/data/calibration/images/cal-14.png"}
+{"expected": "D", "id": "cal-image-15", "kind": "chart", "path": "eval/data/calibration/images/cal-15.png"}

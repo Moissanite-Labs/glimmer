@@ -1,0 +1,12 @@
+{
+  "schema": "muse-glimmer-failed-baseline-v1",
+  "status": "FAILED_BEFORE_BENCHMARK",
+  "process_id": "process-20822c187046-bd52b376cd5d490548e34c4a",
+  "exit_code": 1,
+  "llama_server_version": "0.5.0 (build 11146, commit 7fe450e19)",
+  "reason": "unknown pre-tokenizer type: 'inkling2'",
+  "performance_result": null,
+  "load_probe_log": "receipts/failed-homebrew-load-probe.log",
+  "bench_log": "receipts/failed-homebrew-baseline-bench.log",
+  "environment_log": "receipts/failed-homebrew-baseline-environment.log"
+}

@@ -1,0 +1,6 @@
+0.01.885.758 I common_speculative_init_result: loading draft model '<PROJECT_ROOT>/models/gguf-official/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
+0.02.910.510 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.02.910.513 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00
+0.02.910.513 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5
+0.07.487.912 I slot print_timing: id  0 | task 0 | draft acceptance = 0.45455 (   25 accepted /    55 generated), mean len =  7.25
+0.16.136.599 I slot print_timing: id  0 | task 8 | draft acceptance = 0.18623 (   92 accepted /   494 generated), mean len =  3.71

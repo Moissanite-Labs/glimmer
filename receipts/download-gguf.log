@@ -1,0 +1,13 @@
+Still waiting to acquire lock on <PROJECT_ROOT>/models/gguf-official/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+<PROJECT_ROOT>/models/gguf-official
+{"repo_id": "meta-models/Muse-Glimmer-1.5-30B-GGUF", "repo_type": "model", "checked": 7, "path": "<PROJECT_ROOT>/models/gguf-official"}
+repository=meta-models/Muse-Glimmer-1.5-30B-GGUF
+revision=916bf4e6737f6e99751310a7d4c569f21da516aa
+<PROJECT_ROOT>/models/gguf-official/.gitattributes 1744 bytes
+<PROJECT_ROOT>/models/gguf-official/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf 1883980192 bytes
+<PROJECT_ROOT>/models/gguf-official/LICENSE 11358 bytes
+<PROJECT_ROOT>/models/gguf-official/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf 1664293760 bytes
+<PROJECT_ROOT>/models/gguf-official/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf 15686273440 bytes
+<PROJECT_ROOT>/models/gguf-official/README.md 17532 bytes
+<PROJECT_ROOT>/models/gguf-official/USAGE_POLICY.md 5238 bytes
+GGUF download and verification: PASS

@@ -1,0 +1,18 @@
+{
+  "schema": "muse-glimmer-local-smoke-v1",
+  "status": "PASS",
+  "process_id": "process-20822c187046-20f3dd925378923767fd8dea",
+  "exit_code": 0,
+  "binary": "<PROJECT_ROOT>/llama.cpp/build/bin/llama-cli",
+  "version": "1.2.0-dev (build 1, commit cd2112d)",
+  "pinned_commit": "cd2112da81ab533ee19315bb1dc94c128f368a44",
+  "model": "models/gguf-official/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+  "mmproj": "models/gguf-official/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+  "context_tokens": 4096,
+  "maximum_generation_tokens": 16,
+  "observed_prompt_tokens_per_second": 86.7,
+  "observed_generation_tokens_per_second": 12.0,
+  "evidence_scope": "single local smoke run; not a controlled benchmark",
+  "inkling2_load_error_present": false,
+  "raw_log_capture": "receipts/local-smoke.log is empty because the CLI wrote to the terminal; process output was inspected directly"
+}

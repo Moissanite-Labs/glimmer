@@ -1,0 +1,267 @@
+{
+  "axis": -1,
+  "build_scope": "ONE_REAL_DECODER_LAYER_ONE_TENSOR_AT_A_TIME",
+  "checks": [
+    {
+      "bits": "BF16",
+      "exact": true,
+      "source_key": "model.language_model.layers.0.input_layernorm.weight"
+    },
+    {
+      "bits": 8,
+      "finite": true,
+      "max_abs_error": 0.00390625,
+      "mean_abs_error": 3.364179428899661e-05,
+      "source_key": "model.language_model.layers.0.mlp.down_proj.weight"
+    },
+    {
+      "bits": 8,
+      "finite": true,
+      "max_abs_error": 0.00048828125,
+      "mean_abs_error": 3.460929656284861e-05,
+      "source_key": "model.language_model.layers.0.mlp.gate_proj.weight"
+    },
+    {
+      "bits": 8,
+      "finite": true,
+      "max_abs_error": 0.00078582763671875,
+      "mean_abs_error": 3.412656224099919e-05,
+      "source_key": "model.language_model.layers.0.mlp.up_proj.weight"
+    },
+    {
+      "bits": "BF16",
+      "exact": true,
+      "source_key": "model.language_model.layers.0.post_attention_layernorm.weight"
+    },
+    {
+      "bits": "BF16",
+      "exact": true,
+      "source_key": "model.language_model.layers.0.post_feedforward_layernorm.weight"
+    },
+    {
+      "bits": "BF16",
+      "exact": true,
+      "source_key": "model.language_model.layers.0.pre_feedforward_layernorm.weight"
+    },
+    {
+      "bits": 8,
+      "finite": true,
+      "max_abs_error": 0.00048828125,
+      "mean_abs_error": 3.4239226806676015e-05,
+      "source_key": "model.language_model.layers.0.self_attn.gate_proj.weight"
+    },
+    {
+      "bits": "BF16",
+      "exact": true,
+      "source_key": "model.language_model.layers.0.self_attn.k_proj.weight"
+    },
+    {
+      "bits": 8,
+      "finite": true,
+      "max_abs_error": 0.0009765625,
+      "mean_abs_error": 3.416406980250031e-05,
+      "source_key": "model.language_model.layers.0.self_attn.o_proj.weight"
+    },
+    {
+      "bits": 8,
+      "finite": true,
+      "max_abs_error": 0.000732421875,
+      "mean_abs_error": 3.335592191433534e-05,
+      "source_key": "model.language_model.layers.0.self_attn.q_proj.weight"
+    },
+    {
+      "bits": "BF16",
+      "exact": true,
+      "source_key": "model.language_model.layers.0.self_attn.v_proj.weight"
+    }
+  ],
+  "group_size": 64,
+  "output_bytes": 517410816,
+  "output_sha256": "dc48e03d4dee4bf23817b6ce9183ee15ed0fda43e91d6859609cef80b64f1b04",
+  "output_tensors": 24,
+  "peak_rss_bytes": 2553724928,
+  "peak_rss_limit_bytes": 8589934592,
+  "peak_rss_scope": "PROCESS_RUSAGE_SELF_HIGH_WATER_MARK",
+  "pilot_effective_bpw": 8.55322660505034,
+  "source_bytes": 967888896,
+  "source_parameters": 483944448,
+  "source_repository": "meta-models/Muse-Glimmer-1.5-30B",
+  "source_revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "status": "PASS_PILOT_FORMAT_ONLY_NOT_TIER1_ALLOCATION",
+  "tensors": [
+    {
+      "bits": "BF16",
+      "output_bytes": 13312,
+      "source_bytes": 13312,
+      "source_key": "model.language_model.layers.0.input_layernorm.weight",
+      "target_key": "language_model.model.layers.0.input_layernorm.weight"
+    },
+    {
+      "axis": -1,
+      "biases_shape": [
+        6656,
+        312
+      ],
+      "bits": 8,
+      "group_size": 64,
+      "module_path": "language_model.model.layers.0.mlp.down_proj",
+      "output_bytes": 141213696,
+      "packed_shape": [
+        6656,
+        4992
+      ],
+      "scales_shape": [
+        6656,
+        312
+      ],
+      "source_bytes": 265814016,
+      "source_key": "model.language_model.layers.0.mlp.down_proj.weight",
+      "target_key": "language_model.model.layers.0.mlp.down_proj.weight"
+    },
+    {
+      "axis": -1,
+      "biases_shape": [
+        19968,
+        104
+      ],
+      "bits": 8,
+      "group_size": 64,
+      "module_path": "language_model.model.layers.0.mlp.gate_proj",
+      "output_bytes": 141213696,
+      "packed_shape": [
+        19968,
+        1664
+      ],
+      "scales_shape": [
+        19968,
+        104
+      ],
+      "source_bytes": 265814016,
+      "source_key": "model.language_model.layers.0.mlp.gate_proj.weight",
+      "target_key": "language_model.model.layers.0.mlp.gate_proj.weight"
+    },
+    {
+      "axis": -1,
+      "biases_shape": [
+        19968,
+        104
+      ],
+      "bits": 8,
+      "group_size": 64,
+      "module_path": "language_model.model.layers.0.mlp.up_proj",
+      "output_bytes": 141213696,
+      "packed_shape": [
+        19968,
+        1664
+      ],
+      "scales_shape": [
+        19968,
+        104
+      ],
+      "source_bytes": 265814016,
+      "source_key": "model.language_model.layers.0.mlp.up_proj.weight",
+      "target_key": "language_model.model.layers.0.mlp.up_proj.weight"
+    },
+    {
+      "bits": "BF16",
+      "output_bytes": 13312,
+      "source_bytes": 13312,
+      "source_key": "model.language_model.layers.0.post_attention_layernorm.weight",
+      "target_key": "language_model.model.layers.0.post_attention_layernorm.weight"
+    },
+    {
+      "bits": "BF16",
+      "output_bytes": 13312,
+      "source_bytes": 13312,
+      "source_key": "model.language_model.layers.0.post_feedforward_layernorm.weight",
+      "target_key": "language_model.model.layers.0.post_feedforward_layernorm.weight"
+    },
+    {
+      "bits": "BF16",
+      "output_bytes": 13312,
+      "source_bytes": 13312,
+      "source_key": "model.language_model.layers.0.pre_feedforward_layernorm.weight",
+      "target_key": "language_model.model.layers.0.pre_feedforward_layernorm.weight"
+    },
+    {
+      "axis": -1,
+      "biases_shape": [
+        4096,
+        104
+      ],
+      "bits": 8,
+      "group_size": 64,
+      "module_path": "language_model.model.layers.0.self_attn.gate_proj",
+      "output_bytes": 28966912,
+      "packed_shape": [
+        4096,
+        1664
+      ],
+      "scales_shape": [
+        4096,
+        104
+      ],
+      "source_bytes": 54525952,
+      "source_key": "model.language_model.layers.0.self_attn.gate_proj.weight",
+      "target_key": "language_model.model.layers.0.self_attn.gate_proj.weight"
+    },
+    {
+      "bits": "BF16",
+      "output_bytes": 3407872,
+      "source_bytes": 3407872,
+      "source_key": "model.language_model.layers.0.self_attn.k_proj.weight",
+      "target_key": "language_model.model.layers.0.self_attn.k_proj.weight"
+    },
+    {
+      "axis": -1,
+      "biases_shape": [
+        6656,
+        64
+      ],
+      "bits": 8,
+      "group_size": 64,
+      "module_path": "language_model.model.layers.0.self_attn.o_proj",
+      "output_bytes": 28966912,
+      "packed_shape": [
+        6656,
+        1024
+      ],
+      "scales_shape": [
+        6656,
+        64
+      ],
+      "source_bytes": 54525952,
+      "source_key": "model.language_model.layers.0.self_attn.o_proj.weight",
+      "target_key": "language_model.model.layers.0.self_attn.o_proj.weight"
+    },
+    {
+      "axis": -1,
+      "biases_shape": [
+        4096,
+        104
+      ],
+      "bits": 8,
+      "group_size": 64,
+      "module_path": "language_model.model.layers.0.self_attn.q_proj",
+      "output_bytes": 28966912,
+      "packed_shape": [
+        4096,
+        1664
+      ],
+      "scales_shape": [
+        4096,
+        104
+      ],
+      "source_bytes": 54525952,
+      "source_key": "model.language_model.layers.0.self_attn.q_proj.weight",
+      "target_key": "language_model.model.layers.0.self_attn.q_proj.weight"
+    },
+    {
+      "bits": "BF16",
+      "output_bytes": 3407872,
+      "source_bytes": 3407872,
+      "source_key": "model.language_model.layers.0.self_attn.v_proj.weight",
+      "target_key": "language_model.model.layers.0.self_attn.v_proj.weight"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "N": 1384,
+  "created_utc": "2026-12-20T06:52:50.517036+00:00",
+  "hessian_definition": "H = X^T X / N per tap, full FP32, X = FP32 cast of BF16 tap activations",
+  "input_source": "parity-verified untouched output of layer 2",
+  "layer_facts": {
+    "attention_scale": 0.08838834764831845,
+    "config_layer_rope_theta": 0.0,
+    "config_layer_type": "full_attention",
+    "is_sliding": false,
+    "layer": 3,
+    "mask_path": "create_attention_mask(h, None) [full]",
+    "qk_scale_factor": 3.87,
+    "rope_applied_in_forward": false,
+    "rope_class": "EagerRoPE",
+    "use_rope": false
+  },
+  "layer_index": 3,
+  "passages": 16,
+  "schema": "muse-glimmer-15-calibration-layer-text-metadata-v1",
+  "status": "PASS_CALIBRATION_LAYERS0_3_TEXT_PILOT",
+  "taps": {
+    "A": {
+      "H_definition": "H = X^T X / N (full FP32, no BF16 downcast)",
+      "H_dtype": "float32",
+      "H_file": "layer3/hessian_tapA_post_input_layernorm.npy",
+      "H_shape": [
+        6656,
+        6656
+      ],
+      "N": 1384,
+      "X_dtype": "float32 (exact cast of BF16 tap activations)",
+      "X_shape": [
+        1384,
+        6656
+      ],
+      "construction": {
+        "method": "output-row tiles over H rows; bounded N row-chunks; FP32 accumulate; H = X^T X / N",
+        "n_row_chunk": 512,
+        "output_row_tile_rows": 256,
+        "storage": "numpy open_memmap on-disk FP32 .npy",
+        "tiles": 26
+      },
+      "consumed_by": [
+        "self_attn.q_proj",
+        "self_attn.k_proj",
+        "self_attn.v_proj",
+        "self_attn.gate_proj"
+      ],
+      "description": "post-input_layernorm activation shared by self_attn.q_proj/k_proj/v_proj/gate_proj",
+      "tap": "A",
+      "verification": {
+        "bytes": 177209472,
+        "finite": true,
+        "float64_reference": {
+          "block_size": 64,
+          "blocks": [
+            {
+              "col0": 0,
+              "max_abs_diff": 2.0516102303247408e-05,
+              "max_rel_diff_block_scale": 7.856255916222115e-07,
+              "max_rel_diff_elementwise": 0.003022475898270896,
+              "ref_block_max_abs": 26.11435080785035,
+              "row0": 0
+            },
+            {
+              "col0": 3296,
+              "max_abs_diff": 9.671080389850317e-06,
+              "max_rel_diff_block_scale": 7.87636638665148e-07,
+              "max_rel_diff_elementwise": 7.364560051007539e-05,
+              "ref_block_max_abs": 12.278606549132148,
+              "row0": 3296
+            },
+            {
+              "col0": 6592,
+              "max_abs_diff": 1.8580391401457064e-05,
+              "max_rel_diff_block_scale": 1.00619797417285e-06,
+              "max_rel_diff_elementwise": 0.0001004324155009363,
+              "ref_block_max_abs": 18.46593998236894,
+              "row0": 6592
+            },
+            {
+              "col0": 6592,
+              "max_abs_diff": 1.2878737694066444e-06,
+              "max_rel_diff_block_scale": 1.242236937968205e-07,
+              "max_rel_diff_elementwise": 0.0002818611217690077,
+              "ref_block_max_abs": 10.367376223034253,
+              "row0": 0
+            },
+            {
+              "col0": 0,
+              "max_abs_diff": 1.2878737694066444e-06,
+              "max_rel_diff_block_scale": 1.242236937968205e-07,
+              "max_rel_diff_elementwise": 0.0002818611217690077,
+              "ref_block_max_abs": 10.367376223034253,
+              "row0": 6592
+            }
+          ],
+          "description": "independent recomputation of H blocks from X in float64: (X_block^T @ X_block)/N",
+          "max_abs_diff": 2.0516102303247408e-05,
+          "max_rel_diff_block_scale": 1.00619797417285e-06,
+          "max_rel_diff_elementwise": 0.003022475898270896
+        },
+        "path": "hessian_tapA_post_input_layernorm.npy",
+        "sha256": "a5bc23d833421610ee9e4f8b561bbd261a834dc8dd202e2527bfe22db7a162db",
+        "symmetry_max_abs": 0.0,
+        "symmetry_method": "full matrix in RAM: max |H - H^T|"
+      },
+      "width": 6656
+    },
+    "B": {
+      "H_definition": "H = X^T X / N (full FP32, no BF16 downcast)",
+      "H_dtype": "float32",
+      "H_file": "layer3/hessian_tapB_post_sigmoid_gate_attn_output.npy",
+      "H_shape": [
+        4096,
+        4096
+      ],
+      "N": 1384,
+      "X_dtype": "float32 (exact cast of BF16 tap activations)",
+      "X_shape": [
+        1384,
+        4096
+      ],
+      "construction": {
+        "method": "output-row tiles over H rows; bounded N row-chunks; FP32 accumulate; H = X^T X / N",
+        "n_row_chunk": 512,
+        "output_row_tile_rows": 256,
+        "storage": "numpy open_memmap on-disk FP32 .npy",
+        "tiles": 16
+      },
+      "consumed_by": [
+        "self_attn.o_proj"
+      ],
+      "description": "attention output after * sigmoid(attn.gate_proj(x)), consumed by self_attn.o_proj",
+      "tap": "B",
+      "verification": {
+        "bytes": 67108992,
+        "finite": true,
+        "float64_reference": {
+          "block_size": 64,
+          "blocks": [
+            {
+              "col0": 0,
+              "max_abs_diff": 4.320758033998784e-08,
+              "max_rel_diff_block_scale": 8.212664277283332e-07,
+              "max_rel_diff_elementwise": 8.747634955007567e-05,
+              "ref_block_max_abs": 0.05261091757945386,
+              "row0": 0
+            },
+            {
+              "col0": 2016,
+              "max_abs_diff": 4.260397026140117e-08,
+              "max_rel_diff_block_scale": 8.620809443395759e-07,
+              "max_rel_diff_elementwise": 8.1493830937401e-05,
+              "ref_block_max_abs": 0.04941991879201004,
+              "row0": 2016
+            },
+            {
+              "col0": 4032,
+              "max_abs_diff": 4.090994438349371e-08,
+              "max_rel_diff_block_scale": 8.205943041495329e-07,
+              "max_rel_diff_elementwise": 4.2154282434079986e-05,
+              "ref_block_max_abs": 0.04985404380291542,
+              "row0": 4032
+            },
+            {
+              "col0": 4032,
+              "max_abs_diff": 3.462304385901116e-09,
+              "max_rel_diff_block_scale": 2.2169265543609588e-07,
+              "max_rel_diff_elementwise": 0.00018801047153230613,
+              "ref_block_max_abs": 0.015617587236213804,
+              "row0": 0
+            },
+            {
+              "col0": 0,
+              "max_abs_diff": 3.462304385901116e-09,
+              "max_rel_diff_block_scale": 2.2169265543609588e-07,
+              "max_rel_diff_elementwise": 0.00018801047153230613,
+              "ref_block_max_abs": 0.015617587236213804,
+              "row0": 4032
+            }
+          ],
+          "description": "independent recomputation of H blocks from X in float64: (X_block^T @ X_block)/N",
+          "max_abs_diff": 4.320758033998784e-08,
+          "max_rel_diff_block_scale": 8.620809443395759e-07,
+          "max_rel_diff_elementwise": 0.00018801047153230613
+        },
+        "path": "hessian_tapB_post_sigmoid_gate_attn_output.npy",
+        "sha256": "5547a3e443c68af07e6c5f1ab4b97ab2f7b128bbb8bf8e7797dc4bb75fd7077a",
+        "symmetry_max_abs": 0.0,
+        "symmetry_method": "full matrix in RAM: max |H - H^T|"
+      },
+      "width": 4096
+    },
+    "C": {
+      "H_definition": "H = X^T X / N (full FP32, no BF16 downcast)",
+      "H_dtype": "float32",
+      "H_file": "layer3/hessian_tapC_post_pre_feedforward_layernorm.npy",
+      "H_shape": [
+        6656,
+        6656
+      ],
+      "N": 1384,
+      "X_dtype": "float32 (exact cast of BF16 tap activations)",
+      "X_shape": [
+        1384,
+        6656
+      ],
+      "construction": {
+        "method": "output-row tiles over H rows; bounded N row-chunks; FP32 accumulate; H = X^T X / N",
+        "n_row_chunk": 512,
+        "output_row_tile_rows": 256,
+        "storage": "numpy open_memmap on-disk FP32 .npy",
+        "tiles": 26
+      },
+      "consumed_by": [
+        "mlp.gate_proj",
+        "mlp.up_proj"
+      ],
+      "description": "post-pre_feedforward_layernorm activation shared by mlp.gate_proj/up_proj",
+      "tap": "C",
+      "verification": {
+        "bytes": 177209472,
+        "finite": true,
+        "float64_reference": {
+          "block_size": 64,
+          "blocks": [
+            {
+              "col0": 0,
+              "max_abs_diff": 9.097267460234093e-06,
+              "max_rel_diff_block_scale": 8.567306598979878e-07,
+              "max_rel_diff_elementwise": 8.542278651292407e-05,
+              "ref_block_max_abs": 10.618585147072148,
+              "row0": 0
+            },
+            {
+              "col0": 3296,
+              "max_abs_diff": 7.006713872215187e-06,
+              "max_rel_diff_block_scale": 6.044880595210488e-07,
+              "max_rel_diff_elementwise": 0.000128554393185765,
+              "ref_block_max_abs": 11.591153475830083,
+              "row0": 3296
+            },
+            {
+              "col0": 6592,
+              "max_abs_diff": 1.366547648018468e-05,
+              "max_rel_diff_block_scale": 1.0721501755470675e-06,
+              "max_rel_diff_elementwise": 2.181279039084803e-05,
+              "ref_block_max_abs": 12.745860413828531,
+              "row0": 6592
+            },
+            {
+              "col0": 6592,
+              "max_abs_diff": 9.088846990579214e-07,
+              "max_rel_diff_block_scale": 1.4728414756279494e-07,
+              "max_rel_diff_elementwise": 0.0008945784432997289,
+              "ref_block_max_abs": 6.170960786329135,
+              "row0": 0
+            },
+            {
+              "col0": 0,
+              "max_abs_diff": 9.088846990579214e-07,
+              "max_rel_diff_block_scale": 1.4728414756279494e-07,
+              "max_rel_diff_elementwise": 0.0008945784432997289,
+              "ref_block_max_abs": 6.170960786329135,
+              "row0": 6592
+            }
+          ],
+          "description": "independent recomputation of H blocks from X in float64: (X_block^T @ X_block)/N",
+          "max_abs_diff": 1.366547648018468e-05,
+          "max_rel_diff_block_scale": 1.0721501755470675e-06,
+          "max_rel_diff_elementwise": 0.0008945784432997289
+        },
+        "path": "hessian_tapC_post_pre_feedforward_layernorm.npy",
+        "sha256": "8f4d2781e73202a68101d23987a4ce11bd0418771cf89b9063e8af0f74c64c5a",
+        "symmetry_max_abs": 0.0,
+        "symmetry_method": "full matrix in RAM: max |H - H^T|"
+      },
+      "width": 6656
+    },
+    "D": {
+      "H_definition": "H = X^T X / N (full FP32, no BF16 downcast)",
+      "H_dtype": "float32",
+      "H_file": "layer3/hessian_tapD_post_swiglu.npy",
+      "H_shape": [
+        19968,
+        19968
+      ],
+      "N": 1384,
+      "X_dtype": "float32 (exact cast of BF16 tap activations)",
+      "X_shape": [
+        1384,
+        19968
+      ],
+      "construction": {
+        "method": "output-row tiles over H rows; bounded N row-chunks; FP32 accumulate; H = X^T X / N",
+        "n_row_chunk": 512,
+        "output_row_tile_rows": 256,
+        "storage": "numpy open_memmap on-disk FP32 .npy",
+        "tiles": 78
+      },
+      "consumed_by": [
+        "mlp.down_proj"
+      ],
+      "description": "post-swiglu silu(gate_proj(x)) * up_proj(x), consumed by mlp.down_proj",
+      "tap": "D",
+      "verification": {
+        "bytes": 1594884224,
+        "finite": true,
+        "float64_reference": {
+          "block_size": 64,
+          "blocks": [
+            {
+              "col0": 0,
+              "max_abs_diff": 1.806644064572538e-06,
+              "max_rel_diff_block_scale": 3.629586291180371e-07,
+              "max_rel_diff_elementwise": 0.00010857159668785905,
+              "ref_block_max_abs": 4.977548182178643,
+              "row0": 0
+            },
+            {
+              "col0": 9952,
+              "max_abs_diff": 2.6584691035225205e-06,
+              "max_rel_diff_block_scale": 3.250465825164977e-07,
+              "max_rel_diff_elementwise": 3.796207658340005e-05,
+              "ref_block_max_abs": 8.178732669455432,
+              "row0": 9952
+            },
+            {
+              "col0": 19904,
+              "max_abs_diff": 4.3147704165136247e-07,
+              "max_rel_diff_block_scale": 1.7907240603782515e-07,
+              "max_rel_diff_elementwise": 3.0399196541624316e-05,
+              "ref_block_max_abs": 2.409511611522226,
+              "row0": 19904
+            },
+            {
+              "col0": 19904,
+              "max_abs_diff": 2.5494436325934622e-08,
+              "max_rel_diff_block_scale": 3.4059446608754055e-07,
+              "max_rel_diff_elementwise": 0.00021375170421186377,
+              "ref_block_max_abs": 0.0748527614637813,
+              "row0": 0
+            },
+            {
+              "col0": 0,
+              "max_abs_diff": 2.5494436325934622e-08,
+              "max_rel_diff_block_scale": 3.4059446608754055e-07,
+              "max_rel_diff_elementwise": 0.00021375170421186377,
+              "ref_block_max_abs": 0.0748527614637813,
+              "row0": 19904
+            }
+          ],
+          "description": "independent recomputation of H blocks from X in float64: (X_block^T @ X_block)/N",
+          "max_abs_diff": 2.6584691035225205e-06,
+          "max_rel_diff_block_scale": 3.629586291180371e-07,
+          "max_rel_diff_elementwise": 0.00021375170421186377
+        },
+        "path": "hessian_tapD_post_swiglu.npy",
+        "sha256": "95aa49722e4205653e6212f9ef217c78f1f588eae193cc85d8ee3c06b9ea38d7",
+        "symmetry_max_abs": 0.0,
+        "symmetry_method": "full block-pair sweep, row tiles of 1024, streamed via pread"
+      },
+      "width": 19968
+    }
+  }
+}

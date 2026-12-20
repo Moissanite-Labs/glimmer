@@ -1,0 +1,41 @@
+{
+  "bf16_arbitrary_d_arms": {
+    "independent_reproduction": "BIT_EXACT_ALL_COMPARABLE_PER_PASSAGE_ARRAYS",
+    "passed": false,
+    "range_max_abs": [0.125, 0.25],
+    "threshold": 0.02
+  },
+  "conclusion": "NO_TESTED_OPTION_SATISFIES_ORIGINAL_FULL_GAUGE_PLAN_AND_ALL_FROZEN_THRESHOLDS",
+  "corrected_omit_gate_control": {
+    "bf16_max_abs": 190.25,
+    "fp32_max_abs": 189.95943069458008,
+    "producer_control_design": "VACUOUS_ONLY_OMITTED_GATE_FROM_WEIGHT_MEAN_BUT_STILL_SCALED_GATE",
+    "repaired": true
+  },
+  "fp16_rescue": {
+    "layer0_all_combined_max_abs": 0.02734375,
+    "layer0_single_arms": "PASS_BARELY_0.015625_TO_0.01953125",
+    "layer3_all_combined_max_abs": 0.03125,
+    "layer3_u128_only_max_abs": 0.0234375,
+    "passed_all_required_arms": false,
+    "threshold": 0.02
+  },
+  "fp32_positive_arms": {
+    "passed": true,
+    "producer_combined_layer0": 1.7642974853515625e-05,
+    "producer_combined_layer3": 3.0517578125e-05,
+    "threshold": 0.0001
+  },
+  "owner_decision_required": true,
+  "power_of_two_rescues": {
+    "d_mlp": {"ceil_nonidentity_channels": 7824, "floor_nonidentity_channels": 12144, "max_abs": 0.0, "total_channels": 19968},
+    "d_v": {"ceil_nonidentity_channels": 148, "floor_nonidentity_channels": 108, "max_abs": 0.0, "total_channels": 256},
+    "g1_exact_search": {"bit_exact": true, "chosen_nonidentity_channels": 2301, "full_fold_channels": 6656, "max_abs": 0.0, "scope": "PARTIAL_FOLD_NOT_FROZEN_FULL_G1_PLAN"},
+    "u128_resolution": "NOT_SOLVED"
+  },
+  "producer_peak_rss_bytes": 8194949120,
+  "producer_peak_within_cap": true,
+  "scope": "FAIL_LIVE_GAUGE_GATE_A_AND_INDEPENDENT_RESCUE_EVIDENCE_ONLY",
+  "status": "FAIL_FROZEN_BF16_GATE_WITH_TESTED_RESCUES",
+  "thresholds_changed": false
+}

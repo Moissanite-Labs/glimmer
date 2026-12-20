@@ -1,0 +1,56 @@
+1bf96bf826bf10be06af25e4184dd6f4f72a7e96665d888a294ba5ae0e7d6d2c  <TMP>/muse-baseline-audit-1.json
+1bf96bf826bf10be06af25e4184dd6f4f72a7e96665d888a294ba5ae0e7d6d2c  <TMP>/muse-baseline-audit-2.json
+1bf96bf826bf10be06af25e4184dd6f4f72a7e96665d888a294ba5ae0e7d6d2c  <TMP>/muse-baseline-audit-3.json
+R4_3X_ISOLATED_PARITY_PASS=1
+{
+  "bench_entries": 3,
+  "bench_samples_per_entry": 3,
+  "coding_exact_match": true,
+  "coding_prefix_match": true,
+  "dflash_baseline_target_met": false,
+  "dflash_minimum_speedup": 1.8,
+  "dflash_speedup": 1.450263668494034,
+  "dflash_speedup_target_met": false,
+  "evidence_class": "sampled_local_anchor",
+  "final_publish_gates": "NOT_RUN",
+  "model_sha256_recomputed_by_this_audit": false,
+  "negative_controls": [
+    {
+      "name": "draft_output_changed",
+      "rejected": true
+    },
+    {
+      "name": "speedup_receipt_changed",
+      "rejected": true
+    },
+    {
+      "name": "vision_receipt_changed",
+      "rejected": true
+    },
+    {
+      "name": "parity_threshold_changed",
+      "rejected": true
+    },
+    {
+      "name": "vision_image_changed",
+      "rejected": true
+    },
+    {
+      "name": "bench_sample_removed",
+      "rejected": true
+    },
+    {
+      "name": "binary_path_changed",
+      "rejected": true
+    }
+  ],
+  "schema": "muse-glimmer-baseline-audit-v1",
+  "scope": "one uncontrolled local baseline; final G3 and G5 quant evaluations were not run",
+  "status": "COMPLETE_TARGETS_NOT_MET",
+  "vision_expected_code_in_content": false,
+  "vision_expected_code_in_reasoning": true,
+  "vision_finish_reason": "length",
+  "vision_predicted_tokens": 64,
+  "vision_token_cap": 64,
+  "vision_truncated_at_cap": true
+}

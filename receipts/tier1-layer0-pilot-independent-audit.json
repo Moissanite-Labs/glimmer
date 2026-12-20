@@ -1,0 +1,41 @@
+{
+  "artifact_sha256": "dc48e03d4dee4bf23817b6ce9183ee15ed0fda43e91d6859609cef80b64f1b04",
+  "checks": {
+    "bf16_exact_copies": 6,
+    "config_and_index": "PASS",
+    "finite_dequantized_shapes": 6,
+    "output_bytes_recomputed": 517410816,
+    "output_tensor_keys": 24,
+    "pilot_effective_bpw_recomputed": 8.553226605050339,
+    "sha256sums": "PASS",
+    "source_tensors": 12,
+    "uint32_lsb_first_group64_affine_matrices": 6
+  },
+  "independent_method": "Clean-room safetensors header/range parser and numpy decoding; producer packer neither imported nor called",
+  "mean_error_discrepancy": {
+    "down_proj": {
+      "bit_exact_alternative_float32_order_reproduced": false,
+      "float64_reference": 3.364179195829112e-05,
+      "producer_float32": 3.364179428899661e-05,
+      "relative_difference": 6.928e-08,
+      "within_one_float32_ulp": true
+    },
+    "gate_proj": {
+      "bit_exact_alternative_float32_order_reproduced": true,
+      "float64_reference": 3.423922569464374e-05,
+      "producer_float32": 3.4239226806676015e-05,
+      "relative_difference": 3.248e-08,
+      "within_one_float32_ulp": true
+    },
+    "resolution": "ANNOTATE_FLOAT32_REDUCTION_ORDER_DEPENDENCE_NOT_DATA_ERROR",
+    "max_abs_error_matched_exactly": "6/6"
+  },
+  "peak_rss": {
+    "bound_check": "2553724928 < 8589934592",
+    "declared_bytes": 2553724928,
+    "independent_remeasurement": "NOT_SHOWN_PROCESS_EXITED"
+  },
+  "producer_receipt_changed": false,
+  "scope": "PASS_PILOT_FORMAT_ONLY_NOT_FINAL_TIER1_ALLOCATION_OR_QUALITY",
+  "status": "PASS"
+}

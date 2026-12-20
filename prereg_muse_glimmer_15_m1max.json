@@ -1,0 +1,452 @@
+{
+  "cal_eval_overlap": {
+    "image_overlap": 0,
+    "python_overlap": 0,
+    "tool_trace_overlap": 0,
+    "total": 0,
+    "wikitext_overlap": 0
+  },
+  "calibration": {
+    "multi_turn_tool_traces": 16,
+    "python_files": 16,
+    "synthetic_ocr_chart_images": 16,
+    "wikitext_validation_passages": 16
+  },
+  "created_utc": "2026-12-20T04:24:46.213595+00:00",
+  "files": [
+    {
+      "bytes": 11532,
+      "path": "eval/data/calibration/images/cal-00.png",
+      "sha256": "e03e765a4657ae6296eda305817612802215cb1a443c0add3bcdcd50361b7435"
+    },
+    {
+      "bytes": 7222,
+      "path": "eval/data/calibration/images/cal-01.png",
+      "sha256": "5f04c26101b0d702c85822f703cf954449838903df73e771c42243d589fe74bc"
+    },
+    {
+      "bytes": 11828,
+      "path": "eval/data/calibration/images/cal-02.png",
+      "sha256": "a60f0f2e9d9c33c1f883ca5875fd2ddb2aff06040e099dd31fa6954ba67b6843"
+    },
+    {
+      "bytes": 7517,
+      "path": "eval/data/calibration/images/cal-03.png",
+      "sha256": "82ae6083a8d8f5109ec8dc90e7aba6032dda0a0c501512ecba9a87c8713f6502"
+    },
+    {
+      "bytes": 11747,
+      "path": "eval/data/calibration/images/cal-04.png",
+      "sha256": "985f195d084baf9bcf4be272c99990c7686c57fbf251274780680341c1c506ff"
+    },
+    {
+      "bytes": 7448,
+      "path": "eval/data/calibration/images/cal-05.png",
+      "sha256": "0566e40783855977c57d382e20f53b164d17c5d41a478c75dbee0826aded5d24"
+    },
+    {
+      "bytes": 11957,
+      "path": "eval/data/calibration/images/cal-06.png",
+      "sha256": "ec649d6952961772bb2062bcc8951861dd2e3ee6ce33c32639ebfe48f377b18e"
+    },
+    {
+      "bytes": 7334,
+      "path": "eval/data/calibration/images/cal-07.png",
+      "sha256": "614e95ffd3702fb1ecf195a1c092accb2d5dfab94dfe014f20f3bb0b260439a4"
+    },
+    {
+      "bytes": 11970,
+      "path": "eval/data/calibration/images/cal-08.png",
+      "sha256": "a9a9a9ca8689214ddf6499d7d771beaccc348c3c7fe7e0fe086fa6b31ec6ab5d"
+    },
+    {
+      "bytes": 7556,
+      "path": "eval/data/calibration/images/cal-09.png",
+      "sha256": "8f1e96d7bc2a7b2906325ff809d3cdcb6f6b11d971bf4748e7dcc7896d713e91"
+    },
+    {
+      "bytes": 11531,
+      "path": "eval/data/calibration/images/cal-10.png",
+      "sha256": "fb663b0138e07bffdfc24a2cb275ff1298b0d4ea08587a9d8c07ae0357d6c33d"
+    },
+    {
+      "bytes": 6872,
+      "path": "eval/data/calibration/images/cal-11.png",
+      "sha256": "f032ca8958cadc574a90ae27d2e3811c444499d26124f963f663157b4556d39e"
+    },
+    {
+      "bytes": 11811,
+      "path": "eval/data/calibration/images/cal-12.png",
+      "sha256": "bea5d51257ce9a22c912318fb7f82a244471a767a2771cfbb0b8b12eba7b40ca"
+    },
+    {
+      "bytes": 7326,
+      "path": "eval/data/calibration/images/cal-13.png",
+      "sha256": "e631ff15fc3ad8a46f1f5ebcad739eed2590bb250bf79229370f8e50bb61a1c6"
+    },
+    {
+      "bytes": 11802,
+      "path": "eval/data/calibration/images/cal-14.png",
+      "sha256": "b134a86805f93822730705eba8c656b2e8dbf59e1977536f2c32b5f4504b96ee"
+    },
+    {
+      "bytes": 7247,
+      "path": "eval/data/calibration/images/cal-15.png",
+      "sha256": "12f853b28680af0c2b1beb32859c38309e3cb174dc136c3cafdb38c5c68fa5dd"
+    },
+    {
+      "bytes": 1832,
+      "path": "eval/data/calibration/images.jsonl",
+      "sha256": "0a252e32194707437cf2b0576482d992e3200868a0a4180cc965c6baba9f67bf"
+    },
+    {
+      "bytes": 17304,
+      "path": "eval/data/calibration/python/00__bounds.py",
+      "sha256": "ed3886b347b38eacc270b0c0f62aa8da8b360f0a3a9eed7c47caf1a447c34cc7"
+    },
+    {
+      "bytes": 7335,
+      "path": "eval/data/calibration/python/01__claim_ledger.py",
+      "sha256": "f2f1fc2a911a5cde2a8bd97054f5823e333e5139098e5945303a77abd4365b51"
+    },
+    {
+      "bytes": 10204,
+      "path": "eval/data/calibration/python/02__number_trace.py",
+      "sha256": "b05728953dd21bad066e28ec01ff050d9b49a4e802cd2c0a3f6d9649f9fd8598"
+    },
+    {
+      "bytes": 7008,
+      "path": "eval/data/calibration/python/03__plan_before_data.py",
+      "sha256": "5745a35e755f957ec23ee53927d9d39b4d2d3d7a1a91d3ca061882b3a0643d98"
+    },
+    {
+      "bytes": 3914,
+      "path": "eval/data/calibration/python/04__detail.py",
+      "sha256": "a6440de0626bc7ecb389b9060cf335612276e4a89891bb5a7fff78c888f9c903"
+    },
+    {
+      "bytes": 22166,
+      "path": "eval/data/calibration/python/05__run.py",
+      "sha256": "c36025c5d1ab73785f2d70c8fb637cec39e53ad1f78f9cccfc9041af4ec51c75"
+    },
+    {
+      "bytes": 1063,
+      "path": "eval/data/calibration/python/06__run.py",
+      "sha256": "35287ea3536e7660722bdcdab41c3fda62d1a99a9b564c3f5ab9e5e1b6b3438b"
+    },
+    {
+      "bytes": 5742,
+      "path": "eval/data/calibration/python/07__summary.py",
+      "sha256": "ecdd1ef1dfdb27e8188ae272476db110e4e49151364b277edfd5aa3958fdd406"
+    },
+    {
+      "bytes": 2731,
+      "path": "eval/data/calibration/python/08__columns.py",
+      "sha256": "025508f96ffe26e56147dd444992fa4c67408ae22d909c91c237d561e491b122"
+    },
+    {
+      "bytes": 8078,
+      "path": "eval/data/calibration/python/09__run.py",
+      "sha256": "736ab5218b3e969c3a4b279dbbdf76a2675ce7c7db8270087e5c8270f2d8ad96"
+    },
+    {
+      "bytes": 5313,
+      "path": "eval/data/calibration/python/10__summary.py",
+      "sha256": "1a1fbc8648d9e8aa923aed61549e2231b759c4c5526cf96be1abe312e2e43644"
+    },
+    {
+      "bytes": 5841,
+      "path": "eval/data/calibration/python/11__run.py",
+      "sha256": "bf22a91446594154f175a1bc0aeabc48f215dc3978355d8ed33e5cc8e45b9dd3"
+    },
+    {
+      "bytes": 5129,
+      "path": "eval/data/calibration/python/12__summary.py",
+      "sha256": "99e233e4415e551f7e552503ecdb9a3d2b5dd03d03892d0b4e34d452d5ed7b87"
+    },
+    {
+      "bytes": 9588,
+      "path": "eval/data/calibration/python/13__detail.py",
+      "sha256": "f185a584f4f1ca8098f9fc234be997ae77c40686395bd1545cc2be13817c7050"
+    },
+    {
+      "bytes": 14334,
+      "path": "eval/data/calibration/python/14__run.py",
+      "sha256": "7cfe305575ed27883ba666f5ade9cfdd81400fd997886b7fe9c6ec4365634392"
+    },
+    {
+      "bytes": 10736,
+      "path": "eval/data/calibration/python/15__run.py",
+      "sha256": "abf49c9a81b3be0e6c244153783ac0ffa596c01d7beba3a4b9edcbf1515ab399"
+    },
+    {
+      "bytes": 3609,
+      "path": "eval/data/calibration/python_manifest.json",
+      "sha256": "cf2b1b2a972df5c6f9cbffae6e7637f2f64970c05e3a3b33d2b81f26fa44014b"
+    },
+    {
+      "bytes": 13024,
+      "path": "eval/data/calibration/tool_traces.jsonl",
+      "sha256": "8cfe0ab65430b82b17ecffee049a496aeba1baeb208bbffe6d6418686b68856d"
+    },
+    {
+      "bytes": 6550,
+      "path": "eval/data/calibration/wikitext.jsonl",
+      "sha256": "cca5febc085cd2f609faa76c3ae62e7cfc4101d4a9c69cdbd4a351d62faf900b"
+    },
+    {
+      "bytes": 236,
+      "path": "eval/data/heldout/dflash_parity.json",
+      "sha256": "dfc0cf8fda35d0d9ecc2c3e21a3ae00e8106aa8a10fb1a05f301bf08663465c0"
+    },
+    {
+      "bytes": 10730,
+      "path": "eval/data/heldout/images/held-00-text.png",
+      "sha256": "196efd9110bfeb74bd17c84603e36085268da49d055ba9ab59e42418c6febdd2"
+    },
+    {
+      "bytes": 7789,
+      "path": "eval/data/heldout/images/held-01-layout.png",
+      "sha256": "8f2cd76666159bb5f79a0f89e15efe022b9e4b6d5053d634fb3c66fb3ac12d3f"
+    },
+    {
+      "bytes": 7094,
+      "path": "eval/data/heldout/images/held-02-chart.png",
+      "sha256": "0d482cc55233157cbfe781407f6ad2a21accd167e549f6f3365073ad4f9afc85"
+    },
+    {
+      "bytes": 7092,
+      "path": "eval/data/heldout/images/held-03-wide.png",
+      "sha256": "2b75e1247c94a394876c2dc185acaae31c56e123bb8dd152d05167aa4e1e07c2"
+    },
+    {
+      "bytes": 607,
+      "path": "eval/data/heldout/images.jsonl",
+      "sha256": "bb19eeaf3718dce8cf4471672d951688e2e6b8ea54ccf8c814371675d18c3804"
+    },
+    {
+      "bytes": 1318710,
+      "path": "eval/data/heldout/needle_131072.json",
+      "sha256": "4871c51b01c1f42a27d34f7afdaa4d9046cbf1f59d2678586721c5e72c273fce"
+    },
+    {
+      "bytes": 660249,
+      "path": "eval/data/heldout/needle_65536.json",
+      "sha256": "b4ae644201db64cd68271320ec5d63967e274ed3a546cfa18c5452d5d65e77a4"
+    },
+    {
+      "bytes": 5960,
+      "path": "eval/data/heldout/prompts.jsonl",
+      "sha256": "68d84ab174c5190e0d092f9ffada25474fb91be48dea68a5a0f0097993beb1e9"
+    },
+    {
+      "bytes": 11866,
+      "path": "eval/data/heldout/python_sources/00__summary.py",
+      "sha256": "d544e0ede2a93c538635e6519078ad9fec0a9f4dbbc0d36d15b452f1e5d47786"
+    },
+    {
+      "bytes": 10541,
+      "path": "eval/data/heldout/python_sources/01__test_turn.py",
+      "sha256": "fbf40ca1514dcdaa73ffff9cb963ad7bba19af4629e57b45afa69c6580707c89"
+    },
+    {
+      "bytes": 888,
+      "path": "eval/data/heldout/python_sources/02__turned.py",
+      "sha256": "1f11368dd2f62f47e0e21ec7fcd5f807ae3b0b77409dfa145be2d3d2a350092d"
+    },
+    {
+      "bytes": 26272,
+      "path": "eval/data/heldout/python_sources/03__run.py",
+      "sha256": "4ab85116775a78a351475e45dc0c1940914b2eb778b3718b48bcc663a9ad4f5b"
+    },
+    {
+      "bytes": 7284,
+      "path": "eval/data/heldout/python_sources/04__baselines.py",
+      "sha256": "17e2906bddb89313a3c1e2b4e1d014047bf79836c35f8c2fdf4ec38113499502"
+    },
+    {
+      "bytes": 3017,
+      "path": "eval/data/heldout/python_sources/05__cell_check.py",
+      "sha256": "d9397c6ca76a28dbec507aef545f3aab65571dc674371803fd391c5ca0e54139"
+    },
+    {
+      "bytes": 8605,
+      "path": "eval/data/heldout/python_sources/06__hamming.py",
+      "sha256": "483e073257f09a6d4917e9dffb71cd67edf0b86f9930be6704de2e2119070f5f"
+    },
+    {
+      "bytes": 1067,
+      "path": "eval/data/heldout/python_sources/07__pilot.py",
+      "sha256": "f14c1b19bb0beb06868a58a9241af3de369fee19f288dcc2e64d2335793e446b"
+    },
+    {
+      "bytes": 9935,
+      "path": "eval/data/heldout/python_sources/08__run.py",
+      "sha256": "1fd8f0b15469360195ee6e3b9ed1395a71295fa04fe40688ba71fae2c61a6dd5"
+    },
+    {
+      "bytes": 12974,
+      "path": "eval/data/heldout/python_sources/09__summary.py",
+      "sha256": "e591fdfdfa1783b5d1c8da00dffb7995ba4e55a166e16908b40a8c180ae0167c"
+    },
+    {
+      "bytes": 12612,
+      "path": "eval/data/heldout/python_sources/10__test_hamming.py",
+      "sha256": "e9459736067fcda0c4840688cb72820fed7e61a6f6bdc8b2f6129823621178c1"
+    },
+    {
+      "bytes": 10828,
+      "path": "eval/data/heldout/python_sources/11__summary.py",
+      "sha256": "60da4f7ef218068f0e213fc132273ffbc8426bd832fb80162fa1b5d6ff40612c"
+    },
+    {
+      "bytes": 5050,
+      "path": "eval/data/heldout/python_sources/12__guess.py",
+      "sha256": "227c6908dbd24e3d2d7da9bbf0aa0715319d4dfc5c9b9928aadce1ee2e037589"
+    },
+    {
+      "bytes": 2660,
+      "path": "eval/data/heldout/python_sources/13__randtext.py",
+      "sha256": "e4563a9fd5738c035f0cb3cc90e6b7391bb5797c2d76b4ee88fac7e34f9f2531"
+    },
+    {
+      "bytes": 11016,
+      "path": "eval/data/heldout/python_sources/14__run.py",
+      "sha256": "13c981fe4214f47cb5ba7c7401cf465ac99c174a67fcdf245d3ea4bb222e2d06"
+    },
+    {
+      "bytes": 9105,
+      "path": "eval/data/heldout/python_sources/15__summary.py",
+      "sha256": "ef8c50719fb90e7c301a5fb12ea4cb24eca05a9ae447703456d1613632706d0f"
+    },
+    {
+      "bytes": 83168,
+      "path": "eval/data/heldout/python_tokens.json",
+      "sha256": "e73cd3fe8f2ee4fcb2ae08522e908a2519ddf842f70cd709fe4b717cda9d6354"
+    },
+    {
+      "bytes": 9820,
+      "path": "eval/data/heldout/tool_traces.jsonl",
+      "sha256": "b18c6a72bb88907ddbae4b772d803c23f69d5f6b280298a792e53411c28ef43b"
+    },
+    {
+      "bytes": 148112,
+      "path": "eval/data/heldout/wikitext.txt",
+      "sha256": "85eb95030232e9df5bab10efeed6ebabbcc6b81b4748f9f52c472220839ce4f0"
+    },
+    {
+      "bytes": 343562,
+      "path": "eval/data/heldout/wikitext_tokens.json",
+      "sha256": "d96e0c97cc4c56ccb71a1e04c5e3f7a261ec65f435a531c16b361fa5d02febe6"
+    },
+    {
+      "bytes": 10464,
+      "path": "eval/data/source/wikitext/README.md",
+      "sha256": "d5aabf145d341366745ac703b5844c442c143943b6c77929481395c822b1c28c"
+    },
+    {
+      "bytes": 732610,
+      "path": "eval/data/source/wikitext/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+    },
+    {
+      "bytes": 657209,
+      "path": "eval/data/source/wikitext/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+      "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+    }
+  ],
+  "held_out": {
+    "dflash_greedy_prefix_check": true,
+    "image_probes": 4,
+    "needle_context_tokens": [
+      65536,
+      131072
+    ],
+    "python_tokens": 8192,
+    "reasoning_tool_prompts": 12,
+    "wikitext_test_tokens": 32768
+  },
+  "local_only": true,
+  "memory_safety": {
+    "quantization_peak_ram_max_bytes": 8589934592,
+    "serving_wired_limit_mb_current": 0,
+    "serving_wired_limit_mb_planned": 53248,
+    "streaming": "O(1 layer)",
+    "sudo_sysctl_applied": false,
+    "unified_memory_bytes": 68719476736
+  },
+  "model_repositories": {
+    "assistant_bf16": {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-assistant",
+      "revision": "f8417c127ef82fd30337acd210ea2a89c9f9f65c"
+    },
+    "assistant_int4": {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant",
+      "revision": "1966a87abdb368b106ae19d1382667ecf6d0b928"
+    },
+    "bf16": {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B",
+      "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa"
+    },
+    "gguf": {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa"
+    },
+    "int4": {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-INT4",
+      "revision": "a40eef960bfbb0afd41ced4ba1fc168f46d968bf"
+    }
+  },
+  "paid_cloud_runs_allowed": false,
+  "publish_gates": {
+    "G0_integrity": "100% SHA256SUMS match; cold reload; zero meta tensors; zero NaN/Inf",
+    "G1_tier1_kld_vs_local_tier2_q8": 0.0055,
+    "G1_tier3b_kld_vs_local_tier2_q8": 0.015,
+    "G2_tier1_top1_agreement_min": 0.97,
+    "G2_tier3b_top1_agreement_min": 0.945,
+    "G3_vision_exact_probes": "4/4",
+    "G4_long_context_needle": "64K and 128K must both pass",
+    "G5_dflash": "Exact greedy prefix match up to BF16 tie and speedup >= 1.8x",
+    "G6_telemetry_tag": "UNCONTROLLED_LAPTOP_NOT_CLAIMED"
+  },
+  "random_seed": 20261220,
+  "schema": "muse-glimmer-15-prereg-v1",
+  "status": "FROZEN_BEFORE_QUANTIZATION",
+  "tier1_allocation": {
+    "decision": "Keep 6.51 bpw",
+    "decision_utc": "2026-12-20T04:34:06.838Z",
+    "critical_layer_count": 17,
+    "critical_layers": [0, 1, 3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 47, 49, 50, 51],
+    "added_unique_layer": 49,
+    "added_layer_reason": "DFlash-2 reads target layer 49",
+    "double_counted_layer_removed": 51,
+    "quantization_axis": -1,
+    "quantization_axis_meaning": "Input dimension; do not assume 256-row vocabulary tiles",
+    "vocab_shapes": [[202048, 6656], [202048, 6656]],
+    "effective_bpw": 6.510018,
+    "effective_bpw_exact": "189303088/29078737",
+    "total_bits_exact": "193846362112",
+    "total_weights_gib": 22.566687,
+    "total_weights_gib_exact": "11831443/524288",
+    "q8_kv_128k_gib_exact": "481/512",
+    "peak_128k_gib_with_assumptions": 31.30614,
+    "quality_effect": "UNMEASURED_UNTIL_FROZEN_EVALUATION",
+    "base_prereg_commit": "413f6246d2e322ec6bb3cc6b2aca7f9507f22e7e",
+    "header_audit_commit": "fd28b78b46801649b55b6393a8e0c5906aa239ee",
+    "budget_audit_output_sha256": "2143cec2db134797c4bfe97d03888ec0621aa22dc8c0834b0dcd7dbce848d571",
+    "budget_audit_payload_sha256": "5ba31356acb055dffcdab8d4feab844a15cdcb2f2df2548d68607e50c6b47d4c"
+  },
+  "tokenizer_sha256": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+  "upstream_commits": {
+    "llama_server_build": "11146",
+    "llama_server_commit": "7fe450e19",
+    "mlx_vlm_pr_3022": "fe418e09cfbade5e3629ef0c4b3961571c6c8ebf",
+    "siliquant": "016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef",
+    "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "verification_script": {
+    "expected_payload_sha256": "c643726f2b5fcd7cf1e0abd8836b2466b689e77b0f43f719f28ed500513a24ed",
+    "file_sha256": "cacb1aee8b398349e8863203755e7dade054e17e46f046136c72007fb9638972",
+    "path": "verification/verify_muse_glimmer_15_plan.py"
+  }
+}

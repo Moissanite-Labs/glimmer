@@ -1,0 +1,238 @@
+{
+  "created_utc": "2026-12-20T09:01:50.329984+00:00",
+  "files": [
+    {
+      "bytes": 19611,
+      "declared_sha": "4dafca807934133e6381dca9b42d3e557df7445f",
+      "git_blob_sha1": "f35ff7665ca1ee5a1afbbcb2c7bf178ece765da9",
+      "path": "reference/readmes/sili-vertical.md",
+      "sha256": "13478fbc96f6479ed0bb2448ff33851209b99ea15c72dd0264cca463a3f59c50",
+      "source": "https://github.com/Moissanite-Labs/sili-vertical/blob/4dafca807934133e6381dca9b42d3e557df7445f/README.md"
+    },
+    {
+      "bytes": 33212,
+      "declared_sha": "016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef",
+      "git_blob_sha1": "d82889d5fafb166398023d9098e16e97d4ba4ebe",
+      "path": "reference/readmes/siliquant.md",
+      "sha256": "6506c1eafbb1518a716099380605cd37811530546dca095b133444a07f5b20f1",
+      "source": "https://github.com/Moissanite-Labs/siliquant/blob/016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef/README.md"
+    },
+    {
+      "bytes": 10174,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "dd1757b3abdfa68f3d8303da9a827fa47fec99e2",
+      "path": "reference/readmes/silistack.md",
+      "sha256": "f9319ea7084ca9dd14640653f8aa6f666c66f8404e58c839e05843dec80a8a39",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/README.md"
+    },
+    {
+      "bytes": 26636,
+      "declared_sha": "6f6548e693b351d5d13af09ad6fe9bc549fc5603",
+      "git_blob_sha1": "502af51eb1cb98e8d966a1a081de713cf16bf54b",
+      "path": "reference/readmes/silikernels.md",
+      "sha256": "08b81fb6023eed3320a5311b128a821fcc08f84b7092367c9830acbb0a042d15",
+      "source": "https://github.com/Moissanite-Labs/silikernels/blob/6f6548e693b351d5d13af09ad6fe9bc549fc5603/README.md"
+    },
+    {
+      "bytes": 17696,
+      "declared_sha": "2b32f0b9af38dbe06e2625c54d5a99b9853b2b82",
+      "git_blob_sha1": "f0bdbf4afdd79df2d8fbf3c205175d826f31a727",
+      "path": "reference/readmes/siligemma.md",
+      "sha256": "cb60345f6fd98cde96d0544530de27bd331710c62dbd60c20fac74ee43500358",
+      "source": "https://github.com/Moissanite-Labs/siligemma/blob/2b32f0b9af38dbe06e2625c54d5a99b9853b2b82/README.md"
+    },
+    {
+      "bytes": 14225,
+      "declared_sha": "061f72909caf988bbe0632c04b318bd6dca91bb9",
+      "git_blob_sha1": "8687a2bc23ee7f02878bdd66fc449fa7ea9f4529",
+      "path": "reference/readmes/silqing.md",
+      "sha256": "3001e0069241716db7641a60416e114684c2bbb5516cafe2328c0960630f5405",
+      "source": "https://github.com/Moissanite-Labs/silqing/blob/061f72909caf988bbe0632c04b318bd6dca91bb9/README.md"
+    },
+    {
+      "bytes": 7838,
+      "declared_sha": "732a7b6296f60face136ebbd72ad0b6da9eccbe1",
+      "git_blob_sha1": "c52b3e2c86fdf4883ba6e105ba61a023422c4fa2",
+      "path": "reference/readmes/silitrain.md",
+      "sha256": "3a24612f63db58fddd93f829691b0d2d8477a5279b7173c02bc830f75d56a2b0",
+      "source": "https://github.com/Moissanite-Labs/silitrain/blob/732a7b6296f60face136ebbd72ad0b6da9eccbe1/README.md"
+    },
+    {
+      "bytes": 5438,
+      "declared_sha": "bfad53c5f93808063878ecdd92c2bedfa09cd909",
+      "git_blob_sha1": "397fbfa4c255bbb03dc1d73642d6df304107e327",
+      "path": "reference/readmes/sililoop.md",
+      "sha256": "b510848c350fababe8177f3fcc81d8d65e327c96558f98ecda525438bd071b4b",
+      "source": "https://github.com/Moissanite-Labs/sililoop/blob/bfad53c5f93808063878ecdd92c2bedfa09cd909/README.md"
+    },
+    {
+      "bytes": 18145,
+      "declared_sha": "60a5be1210af40ee0c30eaa5169d8e6506ae2006",
+      "git_blob_sha1": "309cd04cc2183d934028c723cda263f047cebba1",
+      "path": "reference/readmes/silisense.md",
+      "sha256": "1e1075467c256a7c61ba81e84831f6f588be8679071bd9b0e7b94bc539b0bc47",
+      "source": "https://github.com/Moissanite-Labs/silisense/blob/60a5be1210af40ee0c30eaa5169d8e6506ae2006/README.md"
+    },
+    {
+      "bytes": 4954,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "0d3842ea289bd30e29a78130766bfbc3da4e2ea6",
+      "path": "reference/certs/awq-salient-channel-scaling.md",
+      "sha256": "26d3efa874d4ce0d21a07e9f3b88aaf7699012a9f8b8b3f98f90e16846ce90c2",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/quantisation/awq-salient-channel-scaling/README.md"
+    },
+    {
+      "bytes": 4634,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "13cf82973dc253c5eba70be3144eb7c882ff7f4a",
+      "path": "reference/certs/batchnorm-layernorm-groupnorm-invariance.md",
+      "sha256": "85c16e489982efcfee16a31f3caccaa8d6221a5cda70befda03b77216145f753",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/architecture/batchnorm-layernorm-groupnorm-invariance/README.md"
+    },
+    {
+      "bytes": 9004,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "6557c824011c1caf05fb72d0720cb0d9255d47b8",
+      "path": "reference/certs/bfloat16-tf32-mixed-precision.md",
+      "sha256": "9ee5539c82a01074629216bc40a9e6762bc60a92cdf6524ed90a0ad17fd984dd",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/arithmetic/bfloat16-tf32-mixed-precision/README.md"
+    },
+    {
+      "bytes": 5849,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "ab87a4023dacca576a202af3c71538b51051f918",
+      "path": "reference/certs/hadamard-incoherence.md",
+      "sha256": "383e59c125364277886b010506c59e08231b1022c25a33f0614c25c75d2890fe",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/quantisation/hadamard-incoherence/README.md"
+    },
+    {
+      "bytes": 8579,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "6e9531edea76e274da15eceb62bc112e183dcd36",
+      "path": "reference/certs/lora-dora-magnitude-direction.md",
+      "sha256": "9dc55a5560513534e24ad47a6dc49a7b147ff8fce81b10c0fb649d4f5dbd829e",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/training/lora-dora-magnitude-direction/README.md"
+    },
+    {
+      "bytes": 3282,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "8bd6a03acbf3907bff3df265e8743595b7e15a79",
+      "path": "reference/certs/quarot-spinquant-cayley-rotation.md",
+      "sha256": "f849968ec23a7d24a0f5d66c2a11949d71c12dcc63606129a9e4acbd7ff785bf",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/quantisation/quarot-spinquant-cayley-rotation/README.md"
+    },
+    {
+      "bytes": 9771,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "ff51f4cfaab7f5bc6a67b0f8f754a52459f1bbab",
+      "path": "reference/certs/rmsnorm-residual-drift.md",
+      "sha256": "3b135fc74159149368e2a14e4deec477af5a0b81792cea4bb66f3e338e5cb8c7",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/architecture/rmsnorm-residual-drift/README.md"
+    },
+    {
+      "bytes": 8553,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "74d460dda4cad356bda714be909c78115644c548",
+      "path": "reference/certs/smoothquant-activation-migration.md",
+      "sha256": "9f9f89a613bda9e97f1006be2c4201cbb589632fc8f8a175a9f6bd463ccff4b5",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/certs/quantisation/smoothquant-activation-migration/README.md"
+    },
+    {
+      "bytes": 5648,
+      "declared_sha": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+      "git_blob_sha1": "703c9e3018b4dffbabbd40cba9ff737b200ccb02",
+      "path": "reference/certs/sub2bit-mix.md",
+      "sha256": "f2ec5c810c3c5be038c94f7346b17e8e465f4478afbeb46abb0af9d18de4f068",
+      "source": "https://github.com/Moissanite-Labs/silistack/blob/40eb9ef1a1b227d52cf408700904a47f4a16bc72/research/sub2bit-mix/README.md"
+    },
+    {
+      "bytes": 323975,
+      "declared_sha": "4dafca807934133e6381dca9b42d3e557df7445f",
+      "git_blob_sha1": "de316c9a3abf9730b5f237a048c2f384bcfe2b73",
+      "path": "reference/sili-vertical/muse_sili_v5_hf_packer.py",
+      "sha256": "5cf4bd611f5e4cdb8a092ee36684aa7f2f46d960e63d55b0323fab1768b708b5",
+      "source": "https://github.com/Moissanite-Labs/sili-vertical/blob/4dafca807934133e6381dca9b42d3e557df7445f/src/sili_vertical/v5_hf_packer.py"
+    },
+    {
+      "bytes": 66583,
+      "declared_sha": "4dafca807934133e6381dca9b42d3e557df7445f",
+      "git_blob_sha1": "96e089845cb2baacd75a4d3a01049599967f92e2",
+      "path": "reference/sili-vertical/muse_codecs_ref.py",
+      "sha256": "786f7685d754d4749e57a313d6c230ec8a0a3730d7abd439b19e0e01c997c0ed",
+      "source": "https://github.com/Moissanite-Labs/sili-vertical/blob/4dafca807934133e6381dca9b42d3e557df7445f/src/sili_vertical/codecs_ref.py"
+    },
+    {
+      "bytes": 75545,
+      "declared_sha": "4dafca807934133e6381dca9b42d3e557df7445f",
+      "git_blob_sha1": "af04f5b8f00e370225ac5c71193532363c2b8ea0",
+      "path": "reference/sili-vertical/muse_native_bridge.py",
+      "sha256": "97ef03b59a0d9957f1f219ca8f0e4c591c16c9ce9c18c9d9b3c4e5fcc9c2e90f",
+      "source": "https://github.com/Moissanite-Labs/sili-vertical/blob/4dafca807934133e6381dca9b42d3e557df7445f/src/sili_vertical/native_bridge.py"
+    },
+    {
+      "bytes": 154761,
+      "declared_sha": "4dafca807934133e6381dca9b42d3e557df7445f",
+      "git_blob_sha1": "c5948d5d50c6284b889c929a35cde5c6508454dd",
+      "path": "reference/sili-vertical/muse_slqw4_native_runtime.py",
+      "sha256": "84abbdeca68f736523f921d90cd684938bae79db28bcbcb21c13b48da039741d",
+      "source": "https://github.com/Moissanite-Labs/sili-vertical/blob/4dafca807934133e6381dca9b42d3e557df7445f/src/sili_vertical/slqw4_native_runtime.py"
+    },
+    {
+      "bytes": 21396,
+      "declared_sha": "016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef",
+      "git_blob_sha1": "eb062032399608b6d69771b7ef22f6503950c1af",
+      "path": "reference/siliquant/gauges.py",
+      "sha256": "1273d15d50755454cc00f1725a15a46ccb10e9351edcf2f5ffd98c4812b3142d",
+      "source": "https://github.com/Moissanite-Labs/siliquant/blob/016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef/siliquant/codecs/gauges.py"
+    },
+    {
+      "bytes": 47903,
+      "declared_sha": "6b07447a844f7125a6f3acfce74d6caea8e29dcb",
+      "git_blob_sha1": "f668b9818a221f47d1fd4685410891bc85c1dff8",
+      "path": "reference/online-fwht/modeling_qwen4_fwht.py",
+      "sha256": "098652e0fce22db3256ebcd0510fbc12ebf10c43ccbe31b7487122383ceeb701",
+      "source": "https://huggingface.co/ahrazzle/SiliQwen-4-35B-A3B-v3-OnlineFWHT-4bit/blob/6b07447a844f7125a6f3acfce74d6caea8e29dcb/modeling_qwen4_fwht.py"
+    },
+    {
+      "bytes": 32745,
+      "declared_sha": "6b07447a844f7125a6f3acfce74d6caea8e29dcb",
+      "git_blob_sha1": "ab094b2bfaa3c499007664ae8722eeaac3740ed6",
+      "path": "reference/online-fwht/encoding_qwen4.py",
+      "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+      "source": "https://huggingface.co/ahrazzle/SiliQwen-4-35B-A3B-v3-OnlineFWHT-4bit/blob/6b07447a844f7125a6f3acfce74d6caea8e29dcb/encoding_qwen4.py"
+    },
+    {
+      "bytes": 34166,
+      "declared_sha": null,
+      "git_blob_sha1": "f3d7910e841f8d10d2793c1d6c1871fc72f4b30c",
+      "path": "reference/runbook/muse_glimmer_1_5_m1_max_quantization_guide.md",
+      "sha256": "2c2b1b52e518026bb1493a6db6b571dccfa6dfbf6dccde641e23fed65f1ea019",
+      "source": "Owner-supplied local runbook; original absolute path redacted"
+    },
+    {
+      "bytes": 23856,
+      "declared_sha": null,
+      "git_blob_sha1": "aa605d00dc818e13ce09ac8c4463b6443c379543",
+      "path": "reference/runbook/verify_muse_glimmer_15_plan.py",
+      "sha256": "cacb1aee8b398349e8863203755e7dade054e17e46f046136c72007fb9638972",
+      "source": "Owner-supplied local runbook; original absolute path redacted"
+    }
+  ],
+  "notes": [
+    "Git blob SHA-1 and SHA-256 are recomputed from the copied bytes.",
+    "Open-PR heads and mechanisms are recorded in analyses/org-research-results-2026-12-20.md.",
+    "The runbook verifier file SHA-256 is cacb1aee8b398349e8863203755e7dade054e17e46f046136c72007fb9638972; its expected three-mode payload SHA-256 is c643726f2b5fcd7cf1e0abd8836b2466b689e77b0f43f719f28ed500513a24ed."
+  ],
+  "repository_main_heads": {
+    "sili-vertical": "4dafca807934133e6381dca9b42d3e557df7445f",
+    "siligemma": "2b32f0b9af38dbe06e2625c54d5a99b9853b2b82",
+    "silikernels": "6f6548e693b351d5d13af09ad6fe9bc549fc5603",
+    "sililoop": "bfad53c5f93808063878ecdd92c2bedfa09cd909",
+    "siliquant": "016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef",
+    "silisense": "60a5be1210af40ee0c30eaa5169d8e6506ae2006",
+    "silistack": "40eb9ef1a1b227d52cf408700904a47f4a16bc72",
+    "silitrain": "732a7b6296f60face136ebbd72ad0b6da9eccbe1",
+    "silqing": "061f72909caf988bbe0632c04b318bd6dca91bb9"
+  },
+  "schema": "siliglimmer-reference-pins-v1"
+}

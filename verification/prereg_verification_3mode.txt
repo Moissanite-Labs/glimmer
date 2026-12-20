@@ -1,0 +1,55 @@
+{
+  "cal_eval_overlap": {
+    "image_overlap": 0,
+    "python_overlap": 0,
+    "tool_trace_overlap": 0,
+    "total": 0,
+    "wikitext_overlap": 0
+  },
+  "calibration_counts": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "files_checked": 68,
+  "held_out_counts": [
+    12,
+    4
+  ],
+  "held_out_tokens": [
+    32768,
+    8192
+  ],
+  "needle_tokens": [
+    65536,
+    131072
+  ],
+  "quantization_directory_empty": true,
+  "status": "PASS",
+  "tier1_allocation": {
+    "critical_layer_count": 17,
+    "critical_layers": [
+      0,
+      1,
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39,
+      43,
+      47,
+      49,
+      50,
+      51
+    ],
+    "quantization_axis": -1,
+    "total_bits_exact": "193846362112"
+  }
+}
+PAYLOAD_SHA256=a6287fab2d15e347feecd1f7ff14b00fc005ebdac4d09d4504c024dc066f542a

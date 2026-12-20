@@ -1,0 +1,30 @@
+{
+  "consistency_checks_passed": "42/42",
+  "historical_peak_rss": {
+    "bound_check": "6133055488 < 8589934592",
+    "declared_bytes": 6133055488,
+    "independent_remeasurement": "NOT_SHOWN_PROCESS_EXITED",
+    "verifier_own_peak_rss_bytes_not_a_remeasurement": 4568383488
+  },
+  "independent_method": "Clean-room strict load of one installed DecoderLayer with temporary nn.Linear.__call__ identity-map capture on the untouched forward; producer script neither imported nor called",
+  "N": 1384,
+  "passages": 16,
+  "producer_script_changed": false,
+  "scope": "PASS_CALIBRATION_PILOT_ONLY_NOT_FINAL_TIER1_OR_QUALITY",
+  "status": "PASS",
+  "tap_fidelity": {
+    "A": {"elements": 44302336, "bitwise_match_fraction": 1.0, "different_order_max_block_scaled_relative": 2.083e-06},
+    "B": {"elements": 16777216, "bitwise_match_fraction": 1.0, "different_order_max_block_scaled_relative": 1.944e-06},
+    "C": {"elements": 44302336, "bitwise_match_fraction": 1.0, "different_order_max_block_scaled_relative": 1.934e-06},
+    "D": {"elements": 398721024, "bitwise_match_fraction": 1.0, "different_order_max_block_scaled_relative": 2.152e-06},
+    "construction": "Independent X captured from untouched installed layer; producer tiling reproduced 100% bitwise on every element",
+    "total_elements_bitwise_matched": 503567936
+  },
+  "verification": {
+    "all_elements_finite": true,
+    "file_bytes_total": 2016412160,
+    "hashes_match": true,
+    "symmetry_max_abs_all_taps": 0.0,
+    "token_counts_match": true
+  }
+}

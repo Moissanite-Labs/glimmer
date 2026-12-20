@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+models/
+quant/
+eval/data/
+receipts/*.log
+siliquant/
+llama.cpp/

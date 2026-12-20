@@ -1,0 +1,333 @@
+{
+  "schema": "raw-handoff-large-artifacts/v1",
+  "generated_at": "2026-12-20T09:04:40.874159+00:00",
+  "note": "Large files and third-party checkouts are NOT copied and NOT hashed. Hash status is NOT_COMPUTED_LARGE_ARTIFACT by design; hashing 95 GiB of models would take hours. Verify via the download/prereg receipts pointed to below.",
+  "excluded_files": [
+    {
+      "path": "quant/calibration-layers0-3-text/layer1/hessian_tapA_post_input_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer1/hessian_tapB_post_sigmoid_gate_attn_output.npy",
+      "size_bytes": 67108992,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer1/hessian_tapC_post_pre_feedforward_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer1/hessian_tapD_post_swiglu.npy",
+      "size_bytes": 1594884224,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer0/hessian_tapA_post_input_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer0/hessian_tapB_post_sigmoid_gate_attn_output.npy",
+      "size_bytes": 67108992,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer0/hessian_tapC_post_pre_feedforward_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer0/hessian_tapD_post_swiglu.npy",
+      "size_bytes": 1594884224,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer2/hessian_tapA_post_input_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer2/hessian_tapB_post_sigmoid_gate_attn_output.npy",
+      "size_bytes": 67108992,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer2/hessian_tapC_post_pre_feedforward_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer2/hessian_tapD_post_swiglu.npy",
+      "size_bytes": 1594884224,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer3/hessian_tapA_post_input_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer3/hessian_tapB_post_sigmoid_gate_attn_output.npy",
+      "size_bytes": 67108992,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer3/hessian_tapC_post_pre_feedforward_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layers0-3-text/layer3/hessian_tapD_post_swiglu.npy",
+      "size_bytes": 1594884224,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layer0-text/hessian_tapA_post_input_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layer0-text/hessian_tapB_post_sigmoid_gate_attn_output.npy",
+      "size_bytes": 67108992,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layer0-text/hessian_tapC_post_pre_feedforward_layernorm.npy",
+      "size_bytes": 177209472,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/calibration-layer0-text/hessian_tapD_post_swiglu.npy",
+      "size_bytes": 1594884224,
+      "reason": "large artifact extension .npy",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "quant/tier1-layer0-pilot/model.safetensors",
+      "size_bytes": 517413936,
+      "reason": "large artifact extension .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/int4/model-00001-of-00004.safetensors",
+      "size_bytes": 5365367904,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/int4/model-00002-of-00004.safetensors",
+      "size_bytes": 5325425088,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/int4/model-00003-of-00004.safetensors",
+      "size_bytes": 3674087016,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/int4/model-00004-of-00004.safetensors",
+      "size_bytes": 1655356584,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/int4/tokenizer.json",
+      "size_bytes": 28129897,
+      "reason": "over 20 MiB models limit",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/assistant-bf16/model.safetensors",
+      "size_bytes": 5544328424,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/gguf-official/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "size_bytes": 15686273440,
+      "reason": "model weight/large artifact .gguf",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/gguf-official/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "size_bytes": 1883980192,
+      "reason": "model weight/large artifact .gguf",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/gguf-official/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+      "size_bytes": 1664293760,
+      "reason": "model weight/large artifact .gguf",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/assistant-int4/model.safetensors",
+      "size_bytes": 1750416504,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00001-of-00012.safetensors",
+      "size_bytes": 2689663104,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00002-of-00012.safetensors",
+      "size_bytes": 5157085800,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00003-of-00012.safetensors",
+      "size_bytes": 5275714584,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00004-of-00012.safetensors",
+      "size_bytes": 5105266576,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00005-of-00012.safetensors",
+      "size_bytes": 5105266600,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00006-of-00012.safetensors",
+      "size_bytes": 5275714656,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00007-of-00012.safetensors",
+      "size_bytes": 5105266600,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00008-of-00012.safetensors",
+      "size_bytes": 5105266600,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00009-of-00012.safetensors",
+      "size_bytes": 5275714656,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00010-of-00012.safetensors",
+      "size_bytes": 5105266600,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00011-of-00012.safetensors",
+      "size_bytes": 5105266600,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/model-00012-of-00012.safetensors",
+      "size_bytes": 5247940376,
+      "reason": "model weight/large artifact .safetensors",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    },
+    {
+      "path": "models/bf16/tokenizer.json",
+      "size_bytes": 28129897,
+      "reason": "over 20 MiB models limit",
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT"
+    }
+  ],
+  "large_directories": [
+    {
+      "path": "<PROJECT_ROOT>/models",
+      "total_bytes": 102160060839,
+      "total_files": 201,
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT",
+      "verification_pointer": "See receipts/download-gguf.log, receipts/download-remaining.log, receipts/*summary.json, and quant/*/SHA256SUMS for download/prereg verification of these artifacts."
+    },
+    {
+      "path": "<PROJECT_ROOT>/quant",
+      "total_bytes": 10599551627,
+      "total_files": 29,
+      "hash_status": "NOT_COMPUTED_LARGE_ARTIFACT",
+      "verification_pointer": "See receipts/download-gguf.log, receipts/download-remaining.log, receipts/*summary.json, and quant/*/SHA256SUMS for download/prereg verification of these artifacts."
+    }
+  ],
+  "third_party_checkouts": [
+    {
+      "name": "llama.cpp",
+      "path": "<PROJECT_ROOT>/llama.cpp",
+      "present": true,
+      "head": "cd2112da81ab533ee19315bb1dc94c128f368a44",
+      "remote": "https://github.com/ggml-org/llama.cpp.git",
+      "clean": true,
+      "status_porcelain": [],
+      "file_count": 7518,
+      "total_bytes": 449389234,
+      "hash_status": "NOT_COMPUTED_THIRD_PARTY_CHECKOUT",
+      "note": "Clean third-party checkout. Not copied. Re-clone from remote at the pinned HEAD to reproduce."
+    },
+    {
+      "name": "siliquant",
+      "path": "<PROJECT_ROOT>/siliquant",
+      "present": true,
+      "head": "016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef",
+      "remote": "https://github.com/Moissanite-Labs/siliquant.git",
+      "clean": true,
+      "status_porcelain": [],
+      "file_count": 1471,
+      "total_bytes": 42086005,
+      "hash_status": "NOT_COMPUTED_THIRD_PARTY_CHECKOUT",
+      "note": "Clean third-party checkout. Not copied. Re-clone from remote at the pinned HEAD to reproduce."
+    }
+  ],
+  "verification_pointers": {
+    "model_downloads": [
+      "receipts/download-gguf.log",
+      "receipts/download-remaining.log"
+    ],
+    "model_summaries": [
+      "receipts/baseline-summary.json",
+      "receipts/local-smoke-summary.json",
+      "receipts/failed-homebrew-baseline-summary.json"
+    ],
+    "quant_sha256sums": [
+      "quant/tier1-layer0-pilot/SHA256SUMS",
+      "verification/independent/gate-a-rescues-2026-12-20/SHA256SUMS",
+      "verification/independent/gate10-floor-ceil-2026-12-20/SHA256SUMS"
+    ],
+    "safetensors_headers": "verification/safetensors_headers/fetch_manifest.json"
+  },
+  "finalized_at": "2026-12-20T09:04:40.874159+00:00"
+}

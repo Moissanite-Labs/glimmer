@@ -1,0 +1,82 @@
+[
+  {
+    "frozen_path": "eval/data/calibration/python/00__bounds.py",
+    "sha256": "ed3886b347b38eacc270b0c0f62aa8da8b360f0a3a9eed7c47caf1a447c34cc7",
+    "source_path": "bounds/bounds.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/01__claim_ledger.py",
+    "sha256": "f2f1fc2a911a5cde2a8bd97054f5823e333e5139098e5945303a77abd4365b51",
+    "source_path": "checks/claim_ledger.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/02__number_trace.py",
+    "sha256": "b05728953dd21bad066e28ec01ff050d9b49a4e802cd2c0a3f6d9649f9fd8598",
+    "source_path": "checks/number_trace.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/03__plan_before_data.py",
+    "sha256": "5745a35e755f957ec23ee53927d9d39b4d2d3d7a1a91d3ca061882b3a0643d98",
+    "source_path": "checks/plan_before_data.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/04__detail.py",
+    "sha256": "a6440de0626bc7ecb389b9060cf335612276e4a89891bb5a7fff78c888f9c903",
+    "source_path": "experiments/ball-dimension-no-clip-rule-2026-11-17/detail.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/05__run.py",
+    "sha256": "c36025c5d1ab73785f2d70c8fb637cec39e53ad1f78f9cccfc9041af4ec51c75",
+    "source_path": "experiments/ball-dimension-no-clip-rule-2026-11-17/run.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/06__run.py",
+    "sha256": "35287ea3536e7660722bdcdab41c3fda62d1a99a9b564c3f5ab9e5e1b6b3438b",
+    "source_path": "experiments/bit-split-held-out-qwen25-2026-11-18/run.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/07__summary.py",
+    "sha256": "ecdd1ef1dfdb27e8188ae272476db110e4e49151364b277edfd5aa3958fdd406",
+    "source_path": "experiments/bit-split-held-out-qwen25-2026-11-18/summary.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/08__columns.py",
+    "sha256": "025508f96ffe26e56147dd444992fa4c67408ae22d909c91c237d561e491b122",
+    "source_path": "experiments/clip-by-layer-qwen25-2026-11-18/columns.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/09__run.py",
+    "sha256": "736ab5218b3e969c3a4b279dbbdf76a2675ce7c7db8270087e5c8270f2d8ad96",
+    "source_path": "experiments/clip-by-layer-qwen25-2026-11-18/run.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/10__summary.py",
+    "sha256": "1a1fbc8648d9e8aa923aed61549e2231b759c4c5526cf96be1abe312e2e43644",
+    "source_path": "experiments/clip-by-layer-qwen25-2026-11-18/summary.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/11__run.py",
+    "sha256": "bf22a91446594154f175a1bc0aeabc48f215dc3978355d8ed33e5cc8e45b9dd3",
+    "source_path": "experiments/clip-by-layer-smollm2-2026-11-18/run.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/12__summary.py",
+    "sha256": "99e233e4415e551f7e552503ecdb9a3d2b5dd03d03892d0b4e34d452d5ed7b87",
+    "source_path": "experiments/clip-by-layer-smollm2-2026-11-18/summary.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/13__detail.py",
+    "sha256": "f185a584f4f1ca8098f9fc234be997ae77c40686395bd1545cc2be13817c7050",
+    "source_path": "experiments/e8-gain-largest-entry-rule-2026-11-17/detail.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/14__run.py",
+    "sha256": "7cfe305575ed27883ba666f5ade9cfdd81400fd997886b7fe9c6ec4365634392",
+    "source_path": "experiments/e8-gain-largest-entry-rule-2026-11-17/run.py"
+  },
+  {
+    "frozen_path": "eval/data/calibration/python/15__run.py",
+    "sha256": "abf49c9a81b3be0e6c244153783ac0ffa596c01d7beba3a4b9edcbf1515ab399",
+    "source_path": "experiments/e8-hadamard-real-weights-2026-11-22/run.py"
+  }
+]

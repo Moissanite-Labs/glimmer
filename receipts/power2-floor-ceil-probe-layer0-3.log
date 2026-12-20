@@ -1,0 +1,427 @@
+[     0.0s][peak  0.374 GiB] === THREE-MODE COMPARISON + FINAL RECEIPT (FLOOR/CEIL PROBE) ===
+[     0.0s][peak  0.374 GiB] EXPLORATORY_NOT_FROZEN_GATE_A / NO_PLAN_CHANGE
+[     0.0s][peak  0.374 GiB] mode labels: ['I-B', 'I-O-B', 'I-B-Werror']
+[     0.0s][peak  0.382 GiB] prereg verified: tokenizer + wikitext SHA-256 match (data not yet read)
+[     1.0s][peak  0.385 GiB] layer 0: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.1s][peak  0.385 GiB] layer 3: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.1s][peak  0.385 GiB] integrity, candidate rule, and layer-0 anchors identical across modes and fresh-verified
+[     2.1s][peak  0.385 GiB] compared 299 fields; mismatches=1 (measurement mismatches=0, peak_rss match=False)
+[     2.1s][peak  0.385 GiB] MISMATCH peak_rss_bytes: {'I-B': 7162167296, 'I-O-B': 7189577728, 'I-B-Werror': 7161298944}
+[     2.1s][peak  0.385 GiB] === FINAL SUMMARY ===
+[     2.1s][peak  0.385 GiB] {
+  "failed_checks_union": [],
+  "key_results": {
+    "0": {
+      "arbitrary_control_correctly_fails": true,
+      "arbitrary_d_combined_bf16_control_max_abs": 0.1875,
+      "bitexact_ceil_total_bit_mismatches": 0,
+      "bitexact_floor_total_bit_mismatches": 0,
+      "candidate_ceil_bf16_max_abs": 0.0,
+      "candidate_ceil_bf16_max_rel": 0.0,
+      "candidate_ceil_fp32_max_abs": 0.0,
+      "candidate_ceil_fp32_max_rel": 0.0,
+      "candidate_floor_bf16_max_abs": 0.0,
+      "candidate_floor_bf16_max_rel": 0.0,
+      "candidate_floor_fp32_max_abs": 0.0,
+      "candidate_floor_fp32_max_rel": 0.0,
+      "d_mlp_ceil_histogram": {
+        "1.0": 12144,
+        "2.0": 7824
+      },
+      "d_mlp_ceil_nonidentity": 7824,
+      "d_mlp_floor_histogram": {
+        "0.5": 12144,
+        "1.0": 7824
+      },
+      "d_mlp_floor_nonidentity": 12144,
+      "d_v_ceil_histogram": {
+        "1.0": 108,
+        "2.0": 148
+      },
+      "d_v_ceil_nonidentity": 148,
+      "d_v_floor_histogram": {
+        "0.5": 108,
+        "1.0": 148
+      },
+      "d_v_floor_nonidentity": 108,
+      "noop_bf16_max_abs": 0.0
+    },
+    "3": {
+      "arbitrary_control_correctly_fails": true,
+      "arbitrary_d_combined_bf16_control_max_abs": 0.25,
+      "bitexact_ceil_total_bit_mismatches": 0,
+      "bitexact_floor_total_bit_mismatches": 0,
+      "candidate_ceil_bf16_max_abs": 0.0,
+      "candidate_ceil_bf16_max_rel": 0.0,
+      "candidate_ceil_fp32_max_abs": 0.0,
+      "candidate_ceil_fp32_max_rel": 0.0,
+      "candidate_floor_bf16_max_abs": 0.0,
+      "candidate_floor_bf16_max_rel": 0.0,
+      "candidate_floor_fp32_max_abs": 0.0,
+      "candidate_floor_fp32_max_rel": 0.0,
+      "d_mlp_ceil_histogram": {
+        "1.0": 11575,
+        "2.0": 8393
+      },
+      "d_mlp_ceil_nonidentity": 8393,
+      "d_mlp_floor_histogram": {
+        "0.5": 11575,
+        "1.0": 8393
+      },
+      "d_mlp_floor_nonidentity": 11575,
+      "d_v_ceil_histogram": {
+        "1.0": 123,
+        "2.0": 133
+      },
+      "d_v_ceil_nonidentity": 133,
+      "d_v_floor_histogram": {
+        "0.5": 123,
+        "1.0": 133
+      },
+      "d_v_floor_nonidentity": 123,
+      "noop_bf16_max_abs": 0.0
+    }
+  },
+  "peak_rss_bytes_per_mode": {
+    "I-B": 7162167296,
+    "I-B-Werror": 7161298944,
+    "I-O-B": 7189577728
+  },
+  "status": "PROBE_FINAL_ALL_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A",
+  "three_mode_comparison": {
+    "all_fields_match": false,
+    "compared_field_count": 299,
+    "informational_mismatch_fields": [
+      "peak_rss_bytes"
+    ],
+    "measurement_fields_match": true,
+    "method": "exact equality (==) on every numeric result field: arm metrics and per-passage lists, arbitrary d ranges, floor/ceil counts, histograms and exponents, bit-exact storage counts, anchor matches, required-check outcomes",
+    "mismatches": [
+      {
+        "field": "peak_rss_bytes",
+        "values": {
+          "I-B": 7162167296,
+          "I-B-Werror": 7161298944,
+          "I-O-B": 7189577728
+        }
+      }
+    ],
+    "mode_labels": [
+      "I-B",
+      "I-O-B",
+      "I-B-Werror"
+    ],
+    "note": "peak RSS is a process high-water mark and may legitimately vary between runs; all measurement fields are expected bit-identical",
+    "peak_rss_match_informational": false
+  }
+}
+[     2.1s][peak  0.385 GiB] === PROBE_FINAL_ALL_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A ===
+
+===== BEGIN <TMP>/power2-floorceil-probe/mode-I-B.log =====
+[     0.0s][peak  0.374 GiB] === EXPLORATORY COMBINED FLOOR/CEIL POWER-OF-TWO GAUGE PROBE (layers 0 and 3) ===
+[     0.0s][peak  0.374 GiB] EXPLORATORY_NOT_FROZEN_GATE_A / NO_PLAN_CHANGE: real use needs owner approval and fresh preregistration
+[     0.0s][peak  0.374 GiB] mode_label=I-B argv=['scripts/probe_power2_floor_ceil_gauges.py', '--mode-label', 'I-B', '--receipt', '<TMP>/power2-floorceil-probe/mode-I-B.json', '--log', '<TMP>/power2-floorceil-probe/mode-I-B.log']
+[     0.0s][peak  0.374 GiB] python=3.12.15 mlx=0.33.0 numpy=2.5.5 platform=macOS-27.2.1-arm64-arm-64bit
+[     0.0s][peak  0.374 GiB] sys.flags: isolated=1 optimize=0 dont_write_bytecode=1 warnoptions=[]
+[     0.0s][peak  0.381 GiB] prereg verified: tokenizer + wikitext SHA-256 match (data not yet read)
+[     1.1s][peak  0.384 GiB] layer 0: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.1s][peak  0.384 GiB] layer 3: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.4s][peak  0.677 GiB] 16 frozen passages tokenized; N=1384
+[     2.4s][peak  0.677 GiB] config facts verified: layers 0-2 sliding+RoPE, layer 3 full NoPE
+[     2.5s][peak  0.677 GiB] all layer 0-3 tensor keys + embed key located across 12 shards
+[     3.8s][peak  3.183 GiB] embed full-key SHA-256 verified: 629fb9df82150286...
+[     3.8s][peak  3.196 GiB] gathered 514 unique embed rows
+[     4.0s][peak  3.196 GiB] layer-0 inputs ready (16 passages BF16); MLX active: 17.7 MiB
+[     4.0s][peak  3.196 GiB] === layer 0 floor/ceil probe (sliding=True, rope=True) ===
+[     4.5s][peak  3.398 GiB] L0 arbitrary D_v d[0.7142,1.0760]; D_mlp d[0.6451,1.2792]
+[     4.6s][peak  3.398 GiB] layer-0 anchors verified: D_v floor 108/256 ceil 148/256; D_mlp floor 12144/19968 ceil 7824/19968
+[     4.6s][peak  3.398 GiB] L0 floor d_v: nonidentity 108/256 exponents=[-1, 0] hist={'0.5': 108, '1.0': 148}
+[     4.6s][peak  3.398 GiB] L0 ceil d_v: nonidentity 148/256 exponents=[0, 1] hist={'1.0': 108, '2.0': 148}
+[     4.6s][peak  3.398 GiB] L0 floor d_mlp: nonidentity 12144/19968 exponents=[-1, 0] hist={'0.5': 12144, '1.0': 7824}
+[     4.6s][peak  3.398 GiB] L0 ceil d_mlp: nonidentity 7824/19968 exponents=[0, 1] hist={'1.0': 12144, '2.0': 7824}
+[     5.1s][peak  3.398 GiB] L0 bitexact mlp.down_proj.weight: n=132907008 changed=80830464 bit_mismatch=0 underflow0=0
+[     5.7s][peak  3.519 GiB] L0 bitexact mlp.up_proj.weight: n=132907008 changed=80830464 bit_mismatch=0 underflow0=0
+[     5.9s][peak  3.675 GiB] L0 bitexact self_attn.o_proj.weight: n=27262976 changed=11501568 bit_mismatch=0 underflow0=0
+[     5.9s][peak  3.729 GiB] L0 bitexact self_attn.v_proj.weight: n=1703936 changed=718848 bit_mismatch=0 underflow0=0
+[     6.5s][peak  3.913 GiB] L0 bitexact mlp.down_proj.weight: n=132907008 changed=52076544 bit_mismatch=0 underflow0=0
+[     7.1s][peak  3.913 GiB] L0 bitexact mlp.up_proj.weight: n=132907008 changed=52076544 bit_mismatch=0 underflow0=0
+[     7.3s][peak  3.913 GiB] L0 bitexact self_attn.o_proj.weight: n=27262976 changed=15761408 bit_mismatch=0 underflow0=0
+[     7.3s][peak  3.913 GiB] L0 bitexact self_attn.v_proj.weight: n=1703936 changed=985088 bit_mismatch=0 underflow0=0
+[     8.0s][peak  4.630 GiB] L0: original BF16 reference forward done
+[     8.9s][peak  6.523 GiB] L0: original FP32 reference forward done
+[     9.5s][peak  6.523 GiB] L0 no-op BF16: max_abs=0.000e+00 (exactly zero, hard require passed)
+[    10.2s][peak  6.523 GiB] L0 candidate floor bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    11.2s][peak  6.599 GiB] L0 candidate floor fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    11.8s][peak  6.601 GiB] L0 candidate ceil bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    12.9s][peak  6.601 GiB] L0 candidate ceil fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    13.5s][peak  6.601 GiB] L0 arbitrary-d combined BF16 must-fail control: max_abs=1.875e-01 [OK(must-fail)]
+[    13.7s][peak  6.601 GiB] layer 0: module released
+[    13.7s][peak  6.601 GiB] === layer 1 plain forward (handoff only) ===
+[    14.3s][peak  6.601 GiB] layer 1: plain forward done, module released
+[    14.3s][peak  6.601 GiB] === layer 2 plain forward (handoff only) ===
+[    14.8s][peak  6.601 GiB] layer 2: plain forward done, module released
+[    14.8s][peak  6.601 GiB] === layer 3 floor/ceil probe (sliding=False, rope=False) ===
+[    15.4s][peak  6.601 GiB] L3 arbitrary D_v d[0.9091,1.3195]; D_mlp d[0.8806,1.1772]
+[    15.4s][peak  6.601 GiB] L3 floor d_v: nonidentity 123/256 exponents=[-1, 0] hist={'0.5': 123, '1.0': 133}
+[    15.4s][peak  6.601 GiB] L3 ceil d_v: nonidentity 133/256 exponents=[0, 1] hist={'1.0': 123, '2.0': 133}
+[    15.4s][peak  6.601 GiB] L3 floor d_mlp: nonidentity 11575/19968 exponents=[-1, 0] hist={'0.5': 11575, '1.0': 8393}
+[    15.4s][peak  6.601 GiB] L3 ceil d_mlp: nonidentity 8393/19968 exponents=[0, 1] hist={'1.0': 11575, '2.0': 8393}
+[    15.9s][peak  6.601 GiB] L3 bitexact mlp.down_proj.weight: n=132907008 changed=77043200 bit_mismatch=0 underflow0=0
+[    16.5s][peak  6.601 GiB] L3 bitexact mlp.up_proj.weight: n=132907008 changed=77043200 bit_mismatch=0 underflow0=0
+[    16.7s][peak  6.601 GiB] L3 bitexact self_attn.o_proj.weight: n=27262976 changed=13099008 bit_mismatch=0 underflow0=0
+[    16.8s][peak  6.601 GiB] L3 bitexact self_attn.v_proj.weight: n=1703936 changed=818688 bit_mismatch=0 underflow0=0
+[    17.3s][peak  6.601 GiB] L3 bitexact mlp.down_proj.weight: n=132907008 changed=55863808 bit_mismatch=0 underflow0=0
+[    17.9s][peak  6.601 GiB] L3 bitexact mlp.up_proj.weight: n=132907008 changed=55863808 bit_mismatch=0 underflow0=0
+[    18.1s][peak  6.601 GiB] L3 bitexact self_attn.o_proj.weight: n=27262976 changed=14163968 bit_mismatch=0 underflow0=0
+[    18.2s][peak  6.601 GiB] L3 bitexact self_attn.v_proj.weight: n=1703936 changed=885248 bit_mismatch=0 underflow0=0
+[    18.7s][peak  6.601 GiB] L3: original BF16 reference forward done
+[    19.6s][peak  6.670 GiB] L3: original FP32 reference forward done
+[    20.2s][peak  6.670 GiB] L3 no-op BF16: max_abs=0.000e+00 (exactly zero, hard require passed)
+[    20.8s][peak  6.670 GiB] L3 candidate floor bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    21.9s][peak  6.670 GiB] L3 candidate floor fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    22.5s][peak  6.670 GiB] L3 candidate ceil bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    23.5s][peak  6.670 GiB] L3 candidate ceil fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    24.2s][peak  6.670 GiB] L3 arbitrary-d combined BF16 must-fail control: max_abs=2.500e-01 [OK(must-fail)]
+[    24.3s][peak  6.670 GiB] layer 3: module released
+[    24.4s][peak  6.670 GiB] === PROBE SUMMARY ===
+[    24.4s][peak  6.670 GiB] {
+  "anchor_all_match": true,
+  "failed_required_checks": [],
+  "layers": {
+    "0": {
+      "arbitrary_control_bf16_max_abs": 0.1875,
+      "ceil_bf16_max_abs": 0.0,
+      "ceil_fp32_max_abs": 0.0,
+      "d_mlp_ceil_nonidentity": 7824,
+      "d_mlp_floor_nonidentity": 12144,
+      "d_v_ceil_nonidentity": 148,
+      "d_v_floor_nonidentity": 108,
+      "floor_bf16_max_abs": 0.0,
+      "floor_fp32_max_abs": 0.0,
+      "noop_bf16_max_abs": 0.0
+    },
+    "3": {
+      "arbitrary_control_bf16_max_abs": 0.25,
+      "ceil_bf16_max_abs": 0.0,
+      "ceil_fp32_max_abs": 0.0,
+      "d_mlp_ceil_nonidentity": 8393,
+      "d_mlp_floor_nonidentity": 11575,
+      "d_v_ceil_nonidentity": 133,
+      "d_v_floor_nonidentity": 123,
+      "floor_bf16_max_abs": 0.0,
+      "floor_fp32_max_abs": 0.0,
+      "noop_bf16_max_abs": 0.0
+    }
+  },
+  "mode_label": "I-B",
+  "peak_rss_bytes": 7162167296,
+  "status": "PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A"
+}
+[    24.4s][peak  6.670 GiB] === PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A ===
+===== END <TMP>/power2-floorceil-probe/mode-I-B.log =====
+
+===== BEGIN <TMP>/power2-floorceil-probe/mode-I-O-B.log =====
+[     0.0s][peak  0.398 GiB] === EXPLORATORY COMBINED FLOOR/CEIL POWER-OF-TWO GAUGE PROBE (layers 0 and 3) ===
+[     0.0s][peak  0.398 GiB] EXPLORATORY_NOT_FROZEN_GATE_A / NO_PLAN_CHANGE: real use needs owner approval and fresh preregistration
+[     0.0s][peak  0.398 GiB] mode_label=I-O-B argv=['scripts/probe_power2_floor_ceil_gauges.py', '--mode-label', 'I-O-B', '--receipt', '<TMP>/power2-floorceil-probe/mode-I-O-B.json', '--log', '<TMP>/power2-floorceil-probe/mode-I-O-B.log']
+[     0.0s][peak  0.398 GiB] python=3.12.15 mlx=0.33.0 numpy=2.5.5 platform=macOS-27.2.1-arm64-arm-64bit
+[     0.0s][peak  0.398 GiB] sys.flags: isolated=1 optimize=1 dont_write_bytecode=1 warnoptions=[]
+[     0.0s][peak  0.405 GiB] prereg verified: tokenizer + wikitext SHA-256 match (data not yet read)
+[     1.1s][peak  0.408 GiB] layer 0: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.1s][peak  0.408 GiB] layer 3: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.4s][peak  0.700 GiB] 16 frozen passages tokenized; N=1384
+[     2.4s][peak  0.700 GiB] config facts verified: layers 0-2 sliding+RoPE, layer 3 full NoPE
+[     2.5s][peak  0.701 GiB] all layer 0-3 tensor keys + embed key located across 12 shards
+[     3.8s][peak  3.207 GiB] embed full-key SHA-256 verified: 629fb9df82150286...
+[     3.9s][peak  3.220 GiB] gathered 514 unique embed rows
+[     4.0s][peak  3.220 GiB] layer-0 inputs ready (16 passages BF16); MLX active: 17.7 MiB
+[     4.0s][peak  3.220 GiB] === layer 0 floor/ceil probe (sliding=True, rope=True) ===
+[     4.5s][peak  3.435 GiB] L0 arbitrary D_v d[0.7142,1.0760]; D_mlp d[0.6451,1.2792]
+[     4.6s][peak  3.435 GiB] layer-0 anchors verified: D_v floor 108/256 ceil 148/256; D_mlp floor 12144/19968 ceil 7824/19968
+[     4.6s][peak  3.435 GiB] L0 floor d_v: nonidentity 108/256 exponents=[-1, 0] hist={'0.5': 108, '1.0': 148}
+[     4.6s][peak  3.435 GiB] L0 ceil d_v: nonidentity 148/256 exponents=[0, 1] hist={'1.0': 108, '2.0': 148}
+[     4.6s][peak  3.435 GiB] L0 floor d_mlp: nonidentity 12144/19968 exponents=[-1, 0] hist={'0.5': 12144, '1.0': 7824}
+[     4.6s][peak  3.435 GiB] L0 ceil d_mlp: nonidentity 7824/19968 exponents=[0, 1] hist={'1.0': 12144, '2.0': 7824}
+[     5.2s][peak  3.435 GiB] L0 bitexact mlp.down_proj.weight: n=132907008 changed=80830464 bit_mismatch=0 underflow0=0
+[     5.7s][peak  3.541 GiB] L0 bitexact mlp.up_proj.weight: n=132907008 changed=80830464 bit_mismatch=0 underflow0=0
+[     5.9s][peak  3.697 GiB] L0 bitexact self_attn.o_proj.weight: n=27262976 changed=11501568 bit_mismatch=0 underflow0=0
+[     6.0s][peak  3.751 GiB] L0 bitexact self_attn.v_proj.weight: n=1703936 changed=718848 bit_mismatch=0 underflow0=0
+[     6.6s][peak  3.792 GiB] L0 bitexact mlp.down_proj.weight: n=132907008 changed=52076544 bit_mismatch=0 underflow0=0
+[     7.2s][peak  3.792 GiB] L0 bitexact mlp.up_proj.weight: n=132907008 changed=52076544 bit_mismatch=0 underflow0=0
+[     7.4s][peak  3.792 GiB] L0 bitexact self_attn.o_proj.weight: n=27262976 changed=15761408 bit_mismatch=0 underflow0=0
+[     7.5s][peak  3.792 GiB] L0 bitexact self_attn.v_proj.weight: n=1703936 changed=985088 bit_mismatch=0 underflow0=0
+[     8.1s][peak  4.653 GiB] L0: original BF16 reference forward done
+[     9.0s][peak  6.545 GiB] L0: original FP32 reference forward done
+[     9.7s][peak  6.545 GiB] L0 no-op BF16: max_abs=0.000e+00 (exactly zero, hard require passed)
+[    10.3s][peak  6.545 GiB] L0 candidate floor bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    11.4s][peak  6.621 GiB] L0 candidate floor fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    12.1s][peak  6.627 GiB] L0 candidate ceil bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    13.1s][peak  6.627 GiB] L0 candidate ceil fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    13.8s][peak  6.627 GiB] L0 arbitrary-d combined BF16 must-fail control: max_abs=1.875e-01 [OK(must-fail)]
+[    13.9s][peak  6.627 GiB] layer 0: module released
+[    13.9s][peak  6.627 GiB] === layer 1 plain forward (handoff only) ===
+[    14.5s][peak  6.627 GiB] layer 1: plain forward done, module released
+[    14.5s][peak  6.627 GiB] === layer 2 plain forward (handoff only) ===
+[    15.1s][peak  6.627 GiB] layer 2: plain forward done, module released
+[    15.1s][peak  6.627 GiB] === layer 3 floor/ceil probe (sliding=False, rope=False) ===
+[    15.6s][peak  6.627 GiB] L3 arbitrary D_v d[0.9091,1.3195]; D_mlp d[0.8806,1.1772]
+[    15.7s][peak  6.627 GiB] L3 floor d_v: nonidentity 123/256 exponents=[-1, 0] hist={'0.5': 123, '1.0': 133}
+[    15.7s][peak  6.627 GiB] L3 ceil d_v: nonidentity 133/256 exponents=[0, 1] hist={'1.0': 123, '2.0': 133}
+[    15.7s][peak  6.627 GiB] L3 floor d_mlp: nonidentity 11575/19968 exponents=[-1, 0] hist={'0.5': 11575, '1.0': 8393}
+[    15.7s][peak  6.627 GiB] L3 ceil d_mlp: nonidentity 8393/19968 exponents=[0, 1] hist={'1.0': 11575, '2.0': 8393}
+[    16.2s][peak  6.627 GiB] L3 bitexact mlp.down_proj.weight: n=132907008 changed=77043200 bit_mismatch=0 underflow0=0
+[    16.8s][peak  6.627 GiB] L3 bitexact mlp.up_proj.weight: n=132907008 changed=77043200 bit_mismatch=0 underflow0=0
+[    16.9s][peak  6.627 GiB] L3 bitexact self_attn.o_proj.weight: n=27262976 changed=13099008 bit_mismatch=0 underflow0=0
+[    17.0s][peak  6.627 GiB] L3 bitexact self_attn.v_proj.weight: n=1703936 changed=818688 bit_mismatch=0 underflow0=0
+[    17.6s][peak  6.627 GiB] L3 bitexact mlp.down_proj.weight: n=132907008 changed=55863808 bit_mismatch=0 underflow0=0
+[    18.2s][peak  6.627 GiB] L3 bitexact mlp.up_proj.weight: n=132907008 changed=55863808 bit_mismatch=0 underflow0=0
+[    18.4s][peak  6.627 GiB] L3 bitexact self_attn.o_proj.weight: n=27262976 changed=14163968 bit_mismatch=0 underflow0=0
+[    18.5s][peak  6.627 GiB] L3 bitexact self_attn.v_proj.weight: n=1703936 changed=885248 bit_mismatch=0 underflow0=0
+[    19.1s][peak  6.627 GiB] L3: original BF16 reference forward done
+[    20.0s][peak  6.696 GiB] L3: original FP32 reference forward done
+[    20.6s][peak  6.696 GiB] L3 no-op BF16: max_abs=0.000e+00 (exactly zero, hard require passed)
+[    21.2s][peak  6.696 GiB] L3 candidate floor bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    22.3s][peak  6.696 GiB] L3 candidate floor fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    22.9s][peak  6.696 GiB] L3 candidate ceil bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    23.9s][peak  6.696 GiB] L3 candidate ceil fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    24.6s][peak  6.696 GiB] L3 arbitrary-d combined BF16 must-fail control: max_abs=2.500e-01 [OK(must-fail)]
+[    24.7s][peak  6.696 GiB] layer 3: module released
+[    24.8s][peak  6.696 GiB] === PROBE SUMMARY ===
+[    24.8s][peak  6.696 GiB] {
+  "anchor_all_match": true,
+  "failed_required_checks": [],
+  "layers": {
+    "0": {
+      "arbitrary_control_bf16_max_abs": 0.1875,
+      "ceil_bf16_max_abs": 0.0,
+      "ceil_fp32_max_abs": 0.0,
+      "d_mlp_ceil_nonidentity": 7824,
+      "d_mlp_floor_nonidentity": 12144,
+      "d_v_ceil_nonidentity": 148,
+      "d_v_floor_nonidentity": 108,
+      "floor_bf16_max_abs": 0.0,
+      "floor_fp32_max_abs": 0.0,
+      "noop_bf16_max_abs": 0.0
+    },
+    "3": {
+      "arbitrary_control_bf16_max_abs": 0.25,
+      "ceil_bf16_max_abs": 0.0,
+      "ceil_fp32_max_abs": 0.0,
+      "d_mlp_ceil_nonidentity": 8393,
+      "d_mlp_floor_nonidentity": 11575,
+      "d_v_ceil_nonidentity": 133,
+      "d_v_floor_nonidentity": 123,
+      "floor_bf16_max_abs": 0.0,
+      "floor_fp32_max_abs": 0.0,
+      "noop_bf16_max_abs": 0.0
+    }
+  },
+  "mode_label": "I-O-B",
+  "peak_rss_bytes": 7189577728,
+  "status": "PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A"
+}
+[    24.8s][peak  6.696 GiB] === PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A ===
+===== END <TMP>/power2-floorceil-probe/mode-I-O-B.log =====
+
+===== BEGIN <TMP>/power2-floorceil-probe/mode-I-B-Werror.log =====
+[     0.0s][peak  0.374 GiB] === EXPLORATORY COMBINED FLOOR/CEIL POWER-OF-TWO GAUGE PROBE (layers 0 and 3) ===
+[     0.0s][peak  0.374 GiB] EXPLORATORY_NOT_FROZEN_GATE_A / NO_PLAN_CHANGE: real use needs owner approval and fresh preregistration
+[     0.0s][peak  0.374 GiB] mode_label=I-B-Werror argv=['scripts/probe_power2_floor_ceil_gauges.py', '--mode-label', 'I-B-Werror', '--receipt', '<TMP>/power2-floorceil-probe/mode-I-B-Werror.json', '--log', '<TMP>/power2-floorceil-probe/mode-I-B-Werror.log']
+[     0.0s][peak  0.374 GiB] python=3.12.15 mlx=0.33.0 numpy=2.5.5 platform=macOS-27.2.1-arm64-arm-64bit
+[     0.0s][peak  0.374 GiB] sys.flags: isolated=1 optimize=0 dont_write_bytecode=1 warnoptions=['error']
+[     0.0s][peak  0.382 GiB] prereg verified: tokenizer + wikitext SHA-256 match (data not yet read)
+[     1.1s][peak  0.385 GiB] layer 0: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.1s][peak  0.385 GiB] layer 3: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.5s][peak  0.677 GiB] 16 frozen passages tokenized; N=1384
+[     2.5s][peak  0.677 GiB] config facts verified: layers 0-2 sliding+RoPE, layer 3 full NoPE
+[     2.5s][peak  0.678 GiB] all layer 0-3 tensor keys + embed key located across 12 shards
+[     3.9s][peak  3.184 GiB] embed full-key SHA-256 verified: 629fb9df82150286...
+[     3.9s][peak  3.197 GiB] gathered 514 unique embed rows
+[     4.0s][peak  3.197 GiB] layer-0 inputs ready (16 passages BF16); MLX active: 17.7 MiB
+[     4.0s][peak  3.197 GiB] === layer 0 floor/ceil probe (sliding=True, rope=True) ===
+[     4.6s][peak  3.399 GiB] L0 arbitrary D_v d[0.7142,1.0760]; D_mlp d[0.6451,1.2792]
+[     4.6s][peak  3.399 GiB] layer-0 anchors verified: D_v floor 108/256 ceil 148/256; D_mlp floor 12144/19968 ceil 7824/19968
+[     4.6s][peak  3.399 GiB] L0 floor d_v: nonidentity 108/256 exponents=[-1, 0] hist={'0.5': 108, '1.0': 148}
+[     4.6s][peak  3.399 GiB] L0 ceil d_v: nonidentity 148/256 exponents=[0, 1] hist={'1.0': 108, '2.0': 148}
+[     4.6s][peak  3.399 GiB] L0 floor d_mlp: nonidentity 12144/19968 exponents=[-1, 0] hist={'0.5': 12144, '1.0': 7824}
+[     4.6s][peak  3.399 GiB] L0 ceil d_mlp: nonidentity 7824/19968 exponents=[0, 1] hist={'1.0': 12144, '2.0': 7824}
+[     5.1s][peak  3.399 GiB] L0 bitexact mlp.down_proj.weight: n=132907008 changed=80830464 bit_mismatch=0 underflow0=0
+[     5.7s][peak  3.520 GiB] L0 bitexact mlp.up_proj.weight: n=132907008 changed=80830464 bit_mismatch=0 underflow0=0
+[     5.9s][peak  3.675 GiB] L0 bitexact self_attn.o_proj.weight: n=27262976 changed=11501568 bit_mismatch=0 underflow0=0
+[     6.0s][peak  3.729 GiB] L0 bitexact self_attn.v_proj.weight: n=1703936 changed=718848 bit_mismatch=0 underflow0=0
+[     6.6s][peak  3.912 GiB] L0 bitexact mlp.down_proj.weight: n=132907008 changed=52076544 bit_mismatch=0 underflow0=0
+[     7.2s][peak  3.912 GiB] L0 bitexact mlp.up_proj.weight: n=132907008 changed=52076544 bit_mismatch=0 underflow0=0
+[     7.3s][peak  3.912 GiB] L0 bitexact self_attn.o_proj.weight: n=27262976 changed=15761408 bit_mismatch=0 underflow0=0
+[     7.4s][peak  3.912 GiB] L0 bitexact self_attn.v_proj.weight: n=1703936 changed=985088 bit_mismatch=0 underflow0=0
+[     8.0s][peak  4.631 GiB] L0: original BF16 reference forward done
+[     8.9s][peak  6.524 GiB] L0: original FP32 reference forward done
+[     9.6s][peak  6.524 GiB] L0 no-op BF16: max_abs=0.000e+00 (exactly zero, hard require passed)
+[    10.2s][peak  6.524 GiB] L0 candidate floor bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    11.3s][peak  6.600 GiB] L0 candidate floor fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    11.9s][peak  6.600 GiB] L0 candidate ceil bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    13.0s][peak  6.600 GiB] L0 candidate ceil fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    13.6s][peak  6.600 GiB] L0 arbitrary-d combined BF16 must-fail control: max_abs=1.875e-01 [OK(must-fail)]
+[    13.7s][peak  6.600 GiB] layer 0: module released
+[    13.7s][peak  6.600 GiB] === layer 1 plain forward (handoff only) ===
+[    14.3s][peak  6.600 GiB] layer 1: plain forward done, module released
+[    14.3s][peak  6.600 GiB] === layer 2 plain forward (handoff only) ===
+[    14.9s][peak  6.600 GiB] layer 2: plain forward done, module released
+[    14.9s][peak  6.600 GiB] === layer 3 floor/ceil probe (sliding=False, rope=False) ===
+[    15.4s][peak  6.600 GiB] L3 arbitrary D_v d[0.9091,1.3195]; D_mlp d[0.8806,1.1772]
+[    15.5s][peak  6.600 GiB] L3 floor d_v: nonidentity 123/256 exponents=[-1, 0] hist={'0.5': 123, '1.0': 133}
+[    15.5s][peak  6.600 GiB] L3 ceil d_v: nonidentity 133/256 exponents=[0, 1] hist={'1.0': 123, '2.0': 133}
+[    15.5s][peak  6.600 GiB] L3 floor d_mlp: nonidentity 11575/19968 exponents=[-1, 0] hist={'0.5': 11575, '1.0': 8393}
+[    15.5s][peak  6.600 GiB] L3 ceil d_mlp: nonidentity 8393/19968 exponents=[0, 1] hist={'1.0': 11575, '2.0': 8393}
+[    16.0s][peak  6.600 GiB] L3 bitexact mlp.down_proj.weight: n=132907008 changed=77043200 bit_mismatch=0 underflow0=0
+[    16.6s][peak  6.600 GiB] L3 bitexact mlp.up_proj.weight: n=132907008 changed=77043200 bit_mismatch=0 underflow0=0
+[    16.8s][peak  6.600 GiB] L3 bitexact self_attn.o_proj.weight: n=27262976 changed=13099008 bit_mismatch=0 underflow0=0
+[    16.8s][peak  6.600 GiB] L3 bitexact self_attn.v_proj.weight: n=1703936 changed=818688 bit_mismatch=0 underflow0=0
+[    17.4s][peak  6.600 GiB] L3 bitexact mlp.down_proj.weight: n=132907008 changed=55863808 bit_mismatch=0 underflow0=0
+[    18.0s][peak  6.600 GiB] L3 bitexact mlp.up_proj.weight: n=132907008 changed=55863808 bit_mismatch=0 underflow0=0
+[    18.2s][peak  6.600 GiB] L3 bitexact self_attn.o_proj.weight: n=27262976 changed=14163968 bit_mismatch=0 underflow0=0
+[    18.2s][peak  6.600 GiB] L3 bitexact self_attn.v_proj.weight: n=1703936 changed=885248 bit_mismatch=0 underflow0=0
+[    18.8s][peak  6.600 GiB] L3: original BF16 reference forward done
+[    19.7s][peak  6.669 GiB] L3: original FP32 reference forward done
+[    20.3s][peak  6.669 GiB] L3 no-op BF16: max_abs=0.000e+00 (exactly zero, hard require passed)
+[    20.9s][peak  6.669 GiB] L3 candidate floor bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    22.0s][peak  6.669 GiB] L3 candidate floor fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    22.6s][peak  6.669 GiB] L3 candidate ceil bf16: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.02)
+[    23.7s][peak  6.669 GiB] L3 candidate ceil fp32: max_abs=0.000e+00 rel=0.000e+00 (reference threshold 0.0001)
+[    24.3s][peak  6.669 GiB] L3 arbitrary-d combined BF16 must-fail control: max_abs=2.500e-01 [OK(must-fail)]
+[    24.4s][peak  6.669 GiB] layer 3: module released
+[    24.5s][peak  6.669 GiB] === PROBE SUMMARY ===
+[    24.5s][peak  6.669 GiB] {
+  "anchor_all_match": true,
+  "failed_required_checks": [],
+  "layers": {
+    "0": {
+      "arbitrary_control_bf16_max_abs": 0.1875,
+      "ceil_bf16_max_abs": 0.0,
+      "ceil_fp32_max_abs": 0.0,
+      "d_mlp_ceil_nonidentity": 7824,
+      "d_mlp_floor_nonidentity": 12144,
+      "d_v_ceil_nonidentity": 148,
+      "d_v_floor_nonidentity": 108,
+      "floor_bf16_max_abs": 0.0,
+      "floor_fp32_max_abs": 0.0,
+      "noop_bf16_max_abs": 0.0
+    },
+    "3": {
+      "arbitrary_control_bf16_max_abs": 0.25,
+      "ceil_bf16_max_abs": 0.0,
+      "ceil_fp32_max_abs": 0.0,
+      "d_mlp_ceil_nonidentity": 8393,
+      "d_mlp_floor_nonidentity": 11575,
+      "d_v_ceil_nonidentity": 133,
+      "d_v_floor_nonidentity": 123,
+      "floor_bf16_max_abs": 0.0,
+      "floor_fp32_max_abs": 0.0,
+      "noop_bf16_max_abs": 0.0
+    }
+  },
+  "mode_label": "I-B-Werror",
+  "peak_rss_bytes": 7161298944,
+  "status": "PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A"
+}
+[    24.5s][peak  6.669 GiB] === PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A ===
+===== END <TMP>/power2-floorceil-probe/mode-I-B-Werror.log =====

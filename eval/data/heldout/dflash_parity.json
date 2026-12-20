@@ -1,0 +1,8 @@
+{
+  "draft_tokens": 15,
+  "max_tokens": 128,
+  "minimum_speedup": 1.8,
+  "prompt": "Implement a zero-copy ring buffer in C11 with explicit overflow guards. Return only the code.",
+  "required_prefix_match": true,
+  "temperature": 0.0
+}

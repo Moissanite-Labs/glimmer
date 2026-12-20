@@ -1,0 +1,90 @@
+{
+  "bf16_independent_census": {
+    "adapter_projection_count": 3,
+    "categories": {
+      "lm_attention_k_v": {
+        "parameters": 177209344,
+        "tensors": 104
+      },
+      "lm_attention_q_gate_o": {
+        "parameters": 4253024256,
+        "tensors": 156
+      },
+      "lm_dense_mlps": {
+        "parameters": 20733493248,
+        "tensors": 156
+      },
+      "lm_embed_and_head": {
+        "parameters": 2689662976,
+        "tensors": 2
+      },
+      "lm_norms": {
+        "parameters": 1391104,
+        "tensors": 209
+      },
+      "vision_total": {
+        "parameters": 1921845760,
+        "tensors": 809
+      }
+    },
+    "grand_total_parameters": 29776626688,
+    "lm_linear_count": 418,
+    "non_vocab_output_dimension_gcd": 256,
+    "one_layer_bf16_bytes": 967888896,
+    "one_layer_bf16_mib": 923.05078125,
+    "quantization_input_dimension_gcd": 256,
+    "vision_linear_count": 300,
+    "vocab_dimension_gcd_with_256": 64,
+    "vocab_dimensions": [
+      202048,
+      202048
+    ]
+  },
+  "source_audits": {
+    "assistant_bf16": {
+      "data_bytes": 5544319488,
+      "file_bytes_including_headers": 5544328424,
+      "logical_bytes": 5544319488,
+      "logical_parameters": 2772159744,
+      "shards": 1,
+      "tensor_count": 81
+    },
+    "assistant_int4": {
+      "data_bytes": 1750399488,
+      "file_bytes_including_headers": 1750416504,
+      "group_sizes": {
+        "assistant": [
+          256
+        ]
+      },
+      "packed_matrix_count": 36,
+      "shards": 1,
+      "tensor_count": 153
+    },
+    "bf16": {
+      "data_bytes": 59553253376,
+      "file_bytes_including_headers": 59553432752,
+      "logical_bytes": 59553253376,
+      "logical_parameters": 29776626688,
+      "shards": 12,
+      "tensor_count": 1436
+    },
+    "int4": {
+      "data_bytes": 16019885056,
+      "file_bytes_including_headers": 16020236592,
+      "group_sizes": {
+        "language_model": [
+          256
+        ],
+        "vision_encoder": [
+          32
+        ]
+      },
+      "packed_matrix_count": 618,
+      "shards": 4,
+      "tensor_count": 2772
+    }
+  },
+  "status": "PASS"
+}
+PAYLOAD_SHA256=4d4f96aa175754294c09ac8d806aa0ee1b82627c59574d845703f00ea700ae34
