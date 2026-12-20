@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT=<PROJECT_ROOT>
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+if [[ ${1:-} == --sweep ]]; then
+  exec python3 -I -B "$ROOT/scripts/dflash_sweep.py" "${@:2}"
+fi
 MODEL_DIR="$ROOT/models/gguf-official"
 MODEL="$MODEL_DIR/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
 DRAFT="$MODEL_DIR/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
@@ -112,7 +115,7 @@ llama-bench \
   2>"$RECEIPTS/baseline-bench.log"
 
 start_server plain
-/usr/local/bin/python3 -I -B "$ROOT/scripts/baseline_request.py" \
+python3 -I -B "$ROOT/scripts/baseline_request.py" \
   --port "$PORT" \
   --output-dir "$RECEIPTS" \
   --prefix plain \
@@ -120,7 +123,7 @@ start_server plain
 stop_server
 
 start_server draft
-/usr/local/bin/python3 -I -B "$ROOT/scripts/baseline_request.py" \
+python3 -I -B "$ROOT/scripts/baseline_request.py" \
   --port "$PORT" \
   --output-dir "$RECEIPTS" \
   --prefix draft 2>&1 | tee "$RECEIPTS/baseline-draft-requests.log"
@@ -129,7 +132,7 @@ stop_server
 grep -i -E 'accept|draft|speculative' "$RECEIPTS/baseline-draft-server.log" \
   >"$RECEIPTS/baseline-draft-acceptance.log" || true
 
-/usr/local/bin/python3 - "$ROOT" <<'PY'
+python3 - "$ROOT" <<'PY'
 from pathlib import Path
 import hashlib
 import json
@@ -184,7 +187,7 @@ summary = {
     "draft_coding_timings": draft_timings,
     "dflash_speedup": speedup,
     "dflash_greedy_exact_match": plain_text == draft_text,
-    "vision_expected_code_present": "MG15-7429" in (vision_text or ""),
+    "vision_expected_code_present": vision_text == "MG15-7429",
     "vision_response": vision_text,
     "model_files": model_files,
     "acceptance_log": "receipts/baseline-draft-acceptance.log",

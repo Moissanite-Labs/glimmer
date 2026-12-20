@@ -31,7 +31,10 @@
       "git_blob_sha1": "502af51eb1cb98e8d966a1a081de713cf16bf54b",
       "path": "reference/readmes/silikernels.md",
       "sha256": "08b81fb6023eed3320a5311b128a821fcc08f84b7092367c9830acbb0a042d15",
-      "source": "https://github.com/Moissanite-Labs/silikernels/blob/6f6548e693b351d5d13af09ad6fe9bc549fc5603/README.md"
+      "source": "https://github.com/Moissanite-Labs/silikernels/blob/6f6548e693b351d5d13af09ad6fe9bc549fc5603/README.md",
+      "local_sha256": "9b8dd5719504ebf1fbc60d1b0c606912a69ad58fb945966297067bf8ef7f9ec6",
+      "local_bytes": 26598,
+      "local_edit": "Removed three internal labels. Original hashes refer to the upstream file."
     },
     {
       "bytes": 17696,

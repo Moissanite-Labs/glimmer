@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-import base64
+import sys
 import json
 from pathlib import Path
 import urllib.request
@@ -71,20 +71,17 @@ def main() -> None:
     save(args.output_dir, f"{args.prefix}-coding", coding, post(args.port, coding))
 
     if args.vision:
-        image_path = ROOT / "eval" / "data" / "heldout" / "images" / "held-00-text.png"
-        encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
-        vision = {
-            **common,
-            "messages": [{
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": "Read the code in this image. Return only the code."},
-                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{encoded}"}},
-                ],
-            }],
-            "max_tokens": 64,
-        }
-        save(args.output_dir, f"{args.prefix}-vision", vision, post(args.port, vision))
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import vision_smoke
+
+        def answer(i):
+            payload = vision_smoke.request(i)
+            response = post(args.port, payload)
+            name = f"{args.prefix}-vision" + (f"-{i:02}" if i else "")
+            save(args.output_dir, name, payload, response)
+            return vision_smoke.final_text(response)
+
+        print(json.dumps(vision_smoke.evaluate(answer)))
 
 
 if __name__ == "__main__":
