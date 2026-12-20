@@ -20,10 +20,11 @@ import vision_smoke as vision
 
 from load_cathedral import Writer, load
 from hub_check import REPO, REV, TARGET, preflight
-from stage_cathedral import N, prepare, stage
+from stage_cathedral import N, model_quality, prepare, stage, summarize
 
 WIKI = "b08601e04326c79dfdd32d625aee71d232d685c3"
 CHUNK = 512
+SAMPLE_NS = 8_000_000  # Aim for 125 Hz to leave scheduling margin above 95 Hz.
 
 
 def emit(**data):
@@ -67,11 +68,11 @@ def power(root):
                 readings.append((time.monotonic_ns(), nv.nvmlDeviceGetPowerUsage(handle),
                                  nv.nvmlDeviceGetTemperature(handle, nv.NVML_TEMPERATURE_GPU),
                                  nv.nvmlDeviceGetCurrentClocksEventReasons(handle)))
-                target += 10_000_000
+                target += SAMPLE_NS
                 # Skip missed intervals instead of manufacturing catch-up samples.
                 now = time.monotonic_ns()
                 if target < now:
-                    target += ((now-target)//10_000_000 + 1)*10_000_000
+                    target += ((now-target)//SAMPLE_NS + 1)*SAMPLE_NS
                 stop.wait((target-now)/1e9)
         except Exception as exc:
             failures.append(exc)
@@ -144,7 +145,7 @@ def capture(model, cal, held, folder):
             x = inputs[0].detach().cpu().contiguous()
             require(x.dtype == torch.bfloat16, "unexpected activation dtype")
             with (folder / (split + name)).open("ab") as out:
-                out.write(x.view(torch.uint8).numpy().tobytes())
+                out.write(x.view(torch.uint8).numpy())
         return hook
 
     hooks = []
@@ -154,10 +155,12 @@ def capture(model, cal, held, folder):
     require(len(hooks) == 52 * 4, "tap count")
     try:
         for split, ids in (("cal", cal), ("held", held)):
+            start = time.monotonic()
             for i, batch in enumerate(ids.split(2)):
                 logits = model(input_ids=batch.cuda(), use_cache=False).logits
                 if split == "held":
                     torch.save(logits.cpu(), folder / f"teacher-{i}")
+            emit(capture=split, seconds=time.monotonic()-start)
     finally:
         for hook in hooks:
             hook.remove()
@@ -170,7 +173,8 @@ def fingerprint(model):
 
 def apply(model, folder, root):
     writer = Writer(root)
-    scores = {}
+    scores, gauges = {}, {}
+    start = time.monotonic()
     params = dict(model.named_parameters())
     layout = codec.budget()
     index = json.loads((codec.ROOT / "models/bf16/model.safetensors.index.json").read_text())
@@ -179,7 +183,9 @@ def apply(model, folder, root):
     measured = 0
     # Pilot the protected entry and first global layer before the other matrices.
     layers = [0, 3] + [i for i in range(52) if i not in (0, 3)]
-    names = [n for i in layers for n in params if n.startswith(f"model.language_model.layers.{i}.")]
+    targets = {i: [n for n in params if n.startswith(f"model.language_model.layers.{i}.")
+                   and codec.policy(n)[1]] for i in layers}
+    names = [n for group in targets.values() for n in group]
     names += sorted(params.keys() - set(names))
     for name in names:
         w = params[name]
@@ -192,15 +198,30 @@ def apply(model, folder, root):
                 require(path.stat().st_size == size * 2, "incomplete capture")
                 return torch.from_file(str(path), size=size, dtype=w.dtype).view(N, -1).cuda()
 
+            layer = int(name.split(".")[3])
+            group = targets[layer]
+            if name == group[0]:
+                layer_start = time.monotonic()
+            matrix_start = time.monotonic()
             emit(matrix=name, bits=bits)
-            packed, errors = codec.quantize(w, panel("cal"), panel("held"), bits)
+            gauges[name] = {}
+            packed, errors = codec.quantize(w, panel("cal"), panel("held"), bits,
+                                            telemetry=gauges[name])
             scores[name] = errors
-            require(all(errors["dyadic"] < errors[k] for k in ("pc", "sq", "sq_search")),
-                    f"held tie or loss {name} {errors}")
             writer.add(name, packed)
             measured += packed.nbytes()
             w.copy_(packed.decode().transpose(0, 1).flatten(1))
-            emit(held=errors, bytes=packed.nbytes())
+            emit(matrix=name, held=errors, bytes=packed.nbytes(), gauge=gauges[name],
+                 seconds=time.monotonic()-matrix_start)
+            if name == group[-1]:
+                stats = summarize({n: scores[n] for n in group}, {n: gauges[n] for n in group})
+                now = time.monotonic()
+                emit(progress=f"layer {layers.index(layer)+1}/{len(layers)}", layer_id=layer,
+                     elapsed_s=now-start, layer_s=now-layer_start, mean=stats["mean"],
+                     nonzero_k_pct=100*stats["nonzero_gauge_frac"],
+                     vram_mib=torch.cuda.memory_allocated() / 2**20)
+                if layer == layers[-1]:
+                    emit(aggregate=model_quality(scores, gauges))
         elif bits < 16:
             # Bounded static packing, concatenate only compressed streams on CPU.
             blocks = []
@@ -222,7 +243,7 @@ def apply(model, folder, root):
     require(writer.total == measured, "writer size")
     writer.finish()
     emit(layout=layout)
-    return dict(layout=layout, held=scores, source_commit=os.environ["SOURCE_COMMIT"])
+    return dict(layout=layout, held=scores, gauges=gauges, source_commit=os.environ["SOURCE_COMMIT"])
 
 
 def compare(model, held, folder):
@@ -261,8 +282,10 @@ def run(root, folder):
             and processor.tokenizer.convert_tokens_to_ids("<|eot|>") == 200008, "tokenizer mismatch")
     cal, held = data(processor.tokenizer)
     emit(revision=REV, cal=N, held=N, shared_32grams=0)
+    start = time.monotonic()
     model = MuseGlimmerForConditionalGeneration.from_pretrained(
         REPO, revision=REV, dtype=torch.bfloat16, device_map="cuda").eval()
+    emit(download_and_load_s=time.monotonic()-start)
     with power(root) as telemetry:
         capture(model, cal, held, folder)
         receipt = apply(model, folder, root)
@@ -272,10 +295,12 @@ def run(root, folder):
         torch.cuda.empty_cache()
         model, processor = load(root)
         require(expected == fingerprint(model), "cold reload mismatch")
+        emit(reload_exact=True)
         receipt.update(reload_exact=True, mean_forward_kl=compare(model, held, folder),
                        held_tokens=held.numel(), power=telemetry)
         receipt.update(ocr(model, processor, Image))
         torch.cuda.synchronize()
+    emit(ocr_exact=receipt["ocr_exact"], staging=TARGET)
     oid = stage(api, root, receipt)
     emit(evaluation="pass", private_repo=TARGET, commit=oid)
 

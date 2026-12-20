@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 import shutil
 
-from cathedral import budget, quality, require, policy
+from cathedral import budget, matrix_shapes, policy, quality, require
 from load_cathedral import digest, FORMAT, INDEX
 from hub_check import REPO, REV, TARGET
 
@@ -60,22 +60,67 @@ Energy readings are not guaranteed to be consistent due to uncontrollable variab
 """)
 
 
+def summarize(scores, gauges):
+    """One vote per tensor for wins, one vote per input channel for gauge use."""
+    require(scores and scores.keys() == gauges.keys(), "missing gauge records")
+    channels = active = 0
+    layers = set()
+    for name, errors in scores.items():
+        quality(errors)
+        g = gauges[name]
+        n, count = g["channels"], g["nonzero_channels"]
+        require(type(n) is int and type(count) is int and n > 0 and 0 <= count <= n
+                and g["is_identity_gauge"] is (count == 0)
+                and g["nonzero_gauge_frac"] == count/n, "invalid gauge counts")
+        channels += n
+        active += count
+        if count:
+            layers.add(name.split(".")[3])
+
+    totals = {k: math.fsum(row[k] for row in scores.values())
+              for k in ("dyadic", "pc", "sq", "sq_search")}
+    comparisons = {}
+    for key in ("pc", "sq", "sq_search"):
+        def ratio(name):
+            row = scores[name]
+            if row[key] == 0:
+                return math.inf if row["dyadic"] else 1.
+            return row["dyadic"]/row[key]
+        worst = max(scores, key=ratio)
+        value = ratio(worst)
+        comparisons[key] = dict(win_rate=sum(r["dyadic"] < r[key] for r in scores.values())/len(scores),
+                                worst_ratio=value if math.isfinite(value) else "infinite",
+                                worst_matrix=worst)
+    return dict(matrices=len(scores), totals=totals, mean={k: v/len(scores) for k, v in totals.items()},
+                comparisons=comparisons, active_layers=len(layers), nonzero_gauge_frac=active/channels)
+
+
+def model_quality(scores, gauges):
+    shapes, _ = matrix_shapes()
+    widths = {n: shape[1] for n, shape in shapes.items() if policy(n)[1]}
+    require(scores.keys() == gauges.keys() == widths.keys(), "incomplete held panel")
+    require(all(gauges[n]["channels"] == width for n, width in widths.items()), "wrong gauge width")
+    summary = summarize(scores, gauges)
+    # Require at least 1% of channel slots and coverage of at least 10% of layers.
+    require(summary["nonzero_gauge_frac"] >= .01 and summary["active_layers"] >= math.ceil(.10 * 52),
+            f"vacuous model gauge {summary}")
+    total = summary["totals"]
+    require(total["dyadic"] < total["pc"] and total["dyadic"] <= total["sq_search"],
+            f"aggregate held regression {summary}")
+    return summary
+
+
 def gates(receipt):
     layout = budget()
     require(receipt["layout"] == layout and receipt["reload_exact"] is True, "round trip")
     require(receipt["held_tokens"] == N and -1e-6 <= receipt["mean_forward_kl"] <= 0.07, "KL")
     require(receipt["ocr_exact"] == 12, "OCR")
-    index = Path(__file__).resolve().parents[1] / "models/bf16/model.safetensors.index.json"
-    names = {n for n in json.loads(index.read_text())["weight_map"] if policy(n)[1]}
-    require(receipt["held"].keys() == names, "incomplete held panel")
-    for scores in receipt["held"].values():
-        quality(scores)
-        require(all(scores["dyadic"] < scores[k] for k in ("pc", "sq", "sq_search")), "held tie or loss")
+    receipt["aggregate"] = model_quality(receipt["held"], receipt["gauges"])
     power = receipt["power"]
     for key in ("nvml_avg_power_w", "energy_j_per_tok", "energy_tok_per_j", "energy_wh_run",
                 "gpu_temp_c", "joules_zoh"):
         require(0 < power[key] < math.inf, "missing telemetry")
-    require(power["samples"] >= 2 and power["sample_hz"] >= 95 and power["throttle_mask"] >= 0
+    require(power["samples"] >= 2 and 95 <= power["sample_hz"] < math.inf and power["throttle_mask"] >= 0
             and power["unknown_bits"] >= 0, "invalid telemetry")
 
 

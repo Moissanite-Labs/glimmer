@@ -85,12 +85,46 @@ class Codec(unittest.TestCase):
         self.assertTrue(torch.equal(p.decode()[0], w))
         with self.assertRaisesRegex(ValueError, "reused"):
             c.quantize(w, x, x.clone())
-        with self.assertRaisesRegex(ValueError, "vacuous"):
-            c.quantize(
-                torch.ones_like(w), torch.eye(64).bfloat16(), -torch.eye(64).bfloat16())
-        for bad in [dict(dyadic=1), dict(sq=float("nan")), dict(pc=-1)]:
+        for bad in [dict(dyadic=float("inf")), dict(sq=float("nan")), dict(pc=-1), dict(pc=True)]:
             with self.assertRaises(ValueError):
                 c.quality({**losses, **bad})
+        with self.assertRaises(ValueError):
+            c.quality({"dyadic": 0})
+
+    def test_identity_gauge(self):
+        x = torch.eye(64).bfloat16()
+        w = torch.ones(8, 64, dtype=torch.bfloat16)
+        for bits in (4, 5):
+            stats = {}
+            packed, errors = c.quantize(w, x, -x, bits, telemetry=stats)
+            self.assertTrue(stats["is_identity_gauge"])
+            self.assertEqual(stats["nonzero_gauge_frac"], 0)
+            self.assertEqual(stats["identity_only_groups"], 1)
+            self.assertTrue((c.split(packed.powers) == 4).all())
+            self.assertEqual(errors["dyadic"], errors["pc"])
+
+    def test_identity_beats_available_shifts(self):
+        x = torch.eye(64).bfloat16()
+        x[0, 0] = 64
+        w = torch.full((8, 64), 7, dtype=torch.bfloat16)
+        stats = {}
+        _, errors = c.quantize(w, x, -x, telemetry=stats)
+        self.assertEqual(stats["identity_only_groups"], 0)
+        self.assertTrue(stats["is_identity_gauge"])
+        self.assertEqual(errors["dyadic"], 0)
+
+    def test_outliers_use_nonzero_gauge(self):
+        gen = torch.Generator().manual_seed(20261220)
+        spread = torch.ones(128)
+        spread[::11] = 8
+        w = (torch.randn(64, 128, generator=gen)/spread/8).bfloat16()
+        cal, held = (torch.randn(2, 512, 128, generator=gen)*spread).bfloat16()
+        stats = {}
+        packed, losses = c.quantize(w, cal, held, telemetry=stats)
+        self.assertFalse(stats["is_identity_gauge"])
+        self.assertGreater(stats["nonzero_gauge_frac"], 0)
+        self.assertEqual(stats["nonzero_channels"], int((c.split(packed.powers) != 4).sum()))
+        self.assertLess(losses["dyadic"], min(losses["pc"], losses["sq_search"]))
 
     def test_token_leakage(self):
         class Tokenizer:

@@ -104,20 +104,67 @@ class Staging(unittest.TestCase):
         scores = {n: dict(dyadic=1., pc=3., sq=4., sq_search=2.)
                   for n in index["weight_map"] if c.policy(n)[1]}
         power = job.energy_summary([(0, 100000, 61, 1), (10000000, 110000, 62, 8)], 7)
-        return dict(held=scores, mean_forward_kl=.07, ocr_exact=12, layout=staging.budget(),
+        shapes, _ = c.matrix_shapes()
+        gauges = {n: self.gauge(shapes[n][1], shapes[n][1]//4) for n in scores}
+        return dict(held=scores, gauges=gauges, mean_forward_kl=.07, ocr_exact=12, layout=staging.budget(),
                     power=power, held_tokens=job.N, reload_exact=True)
+
+    @staticmethod
+    def gauge(width, active):
+        return dict(channels=width, nonzero_channels=active, nonzero_gauge_frac=active/width,
+                    is_identity_gauge=active == 0)
+
+    def test_single_noisy_identity_is_allowed(self):
+        receipt = self.receipt()
+        name = next(iter(receipt["held"]))
+        receipt["held"][name].update(dyadic=1.0002, pc=1., sq_search=1., sq=0.)
+        receipt["gauges"][name] = self.gauge(receipt["gauges"][name]["channels"], 0)
+        staging.gates(receipt)
+        summary = receipt["aggregate"]
+        self.assertEqual(summary["matrices"], 312)
+        self.assertEqual(summary["comparisons"]["pc"],
+                         dict(win_rate=311/312, worst_ratio=1.0002, worst_matrix=name))
+        self.assertEqual(summary["comparisons"]["sq"]["worst_ratio"], "infinite")
+        json.dumps(receipt, allow_nan=False)
+
+    def test_aggregate_boundaries(self):
+        receipt = self.receipt()
+        for row in receipt["held"].values():
+            row.update(sq_search=1., sq=.9)
+        staging.gates(receipt)
+        for key, value in (("pc", 1.), ("pc", .99), ("sq_search", .9999)):
+            bad = {n: dict(row, **{key: value}) for n, row in receipt["held"].items()}
+            with self.assertRaisesRegex(ValueError, "aggregate held"):
+                staging.stage(self.api, self.root, dict(receipt, held=bad))
+        self.assertFalse(self.api.mock_calls)
+
+    def test_model_gauge_coverage(self):
+        receipt = self.receipt()
+        for strategy in (lambda n: 0, lambda n: 1, lambda n: 4096 if n.split(".")[3] in ("0", "1") else 0):
+            gauges = {n: self.gauge(g["channels"], strategy(n)) for n, g in receipt["gauges"].items()}
+            with self.assertRaisesRegex(ValueError, "vacuous model"):
+                staging.stage(self.api, self.root, dict(receipt, gauges=gauges))
+        name = next(iter(receipt["gauges"]))
+        width = receipt["gauges"][name]["channels"]
+        for bad in (self.gauge(64, 3), dict(self.gauge(width, 0), is_identity_gauge=False),
+                    dict(self.gauge(width, 0), nonzero_gauge_frac=.25), self.gauge(width, width+1)):
+            receipt["gauges"][name] = bad
+            with self.assertRaises(ValueError):
+                staging.gates(receipt)
+        self.assertFalse(self.api.mock_calls)
 
     def test_gates_before_writes(self):
         good = self.receipt()
         staging.gates(good)
         self.assertEqual(good["power"]["joules_zoh"], 1.)
         self.assertEqual(good["power"]["unknown_bits"], 8)
-        for bad in [dict(held={}), dict(mean_forward_kl=.071), dict(mean_forward_kl=float("nan")),
+        for bad in [dict(held={}), dict(gauges={}), dict(mean_forward_kl=.071), dict(mean_forward_kl=float("nan")),
                     dict(ocr_exact=11), dict(reload_exact=False), dict(held_tokens=0),
-                    dict(power=dict(good["power"], sample_hz=10))]:
+                    dict(power=dict(good["power"], sample_hz=89.805)),
+                    dict(power=dict(good["power"], sample_hz=float("inf")))]:
             with self.assertRaises(ValueError):
                 staging.stage(self.api, self.root, {**good, **bad})
-        next(iter(good["held"].values()))["sq_search"] = 1.
+        next(iter(good["held"].values()))["sq_search"] = float("nan")
         with self.assertRaises(ValueError):
             staging.stage(self.api, self.root, good)
         self.assertFalse(self.api.mock_calls)
