@@ -8,6 +8,7 @@ import shutil
 from cathedral import budget, matrix_shapes, policy, quality, require
 from load_cathedral import digest, FORMAT, INDEX
 from hub_check import REPO, REV, TARGET
+import vision_smoke as vision
 
 FILES = ("config.json", "generation_config.json", "processor_config.json", "chat_template.jinja",
          "tokenizer.json", "tokenizer_config.json", "LICENSE", "USAGE_POLICY.md")
@@ -117,7 +118,11 @@ def gates(receipt):
     layout = budget()
     require(receipt["layout"] == layout and receipt["reload_exact"] is True, "round trip")
     require(receipt["held_tokens"] == N and -1e-6 <= receipt["mean_forward_kl"] <= 0.07, "KL")
-    require(receipt["bf16_ocr_exact"] == receipt["ocr_exact"] == 12, "OCR")
+    rows = receipt.get("ocr_cases", [])
+    require(type(rows) is list and len(rows) == 12 and all(type(r) is dict for r in rows), "OCR cases")
+    metrics = vision.paired_gate([r.get("bf16_parsed") for r in rows],
+                                 [r.get("quant_parsed") for r in rows])
+    require(all(receipt.get(key) == value for key, value in metrics.items()), "OCR metrics")
     receipt["aggregate"] = model_quality(receipt["held"], receipt["gauges"])
     power = receipt["power"]
     for key in ("nvml_avg_power_w", "energy_j_per_tok", "energy_tok_per_j", "energy_wh_run",

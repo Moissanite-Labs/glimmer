@@ -84,3 +84,37 @@ def evaluate(answer):
     if failed or len(CASES) != 12:
         raise ValueError(f"OCR failed cases {failed}")
     return {"ocr_exact": 12}
+
+
+def validate_records(records):
+    if len(records) != 12 or len(CASES) != 12:
+        raise ValueError("OCR requires all 12 cases")
+    if any(type(value) is not str or not re.fullmatch(r"[A-Za-z0-9-]+", value)
+           for value in records):
+        raise ValueError("OCR has incomplete or invalid final turn")
+
+
+def baseline_gate(records):
+    validate_records(records)
+    exact = sum(value == expected for value, expected in zip(records, CASES))
+    if records[0] != CASES[0] or exact < 9:
+        raise ValueError("BF16 OCR sanity gate failed")
+    return exact
+
+
+def paired_gate(bf16, quant):
+    bf16_exact = baseline_gate(bf16)
+    validate_records(quant)
+    cases = [dict(index=i, expected=expected, bf16_parsed=b, quant_parsed=q,
+                  bf16_exact=b == expected, quant_exact=q == expected, paired_match=b == q)
+             for i, (expected, b, q) in enumerate(zip(CASES, bf16, quant))]
+    result = dict(bf16_exact=bf16_exact, quant_exact=sum(r["quant_exact"] for r in cases),
+                  paired_identical=sum(r["paired_match"] for r in cases),
+                  bf16_correct_retained=sum(r["bf16_exact"] and r["quant_exact"] for r in cases),
+                  case0_exact_bf16=cases[0]["bf16_exact"], case0_exact_quant=cases[0]["quant_exact"],
+                  ocr_cases=cases)
+    if (not result["case0_exact_quant"] or result["quant_exact"] < 9
+            or result["quant_exact"] < bf16_exact - 1
+            or result["bf16_correct_retained"] < bf16_exact - 1):
+        raise ValueError("quantized OCR fidelity gate failed")
+    return result

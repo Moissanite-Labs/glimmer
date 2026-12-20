@@ -68,14 +68,17 @@ class Vision(unittest.TestCase):
         model.generate.return_value = torch.tensor([vision.FINAL_IDS + [123, 200008]])
         answers = [s + "<|eot|>" for s in vision.CASES]
         processor.tokenizer.decode.side_effect = answers
-        self.assertEqual(job.ocr(model, processor, Mock(), "bf16"), {"ocr_exact": 12})
+        self.assertEqual(job.ocr(model, processor, Mock(), "bf16"), list(vision.CASES))
         model.generate.assert_called_with(do_sample=False, max_new_tokens=512, eos_token_id=[200001, 200008])
         self.assertEqual(processor.apply_chat_template.call_args.kwargs["reasoning_effort"], "low")
         answers[0:2] = ["incomplete\n", "wrong<|eot|>"]
         processor.tokenizer.decode.side_effect = answers
         log = StringIO()
-        with redirect_stdout(log), self.assertRaisesRegex(ValueError, r"failed cases \[0, 1\]"):
-            job.ocr(model, processor, Mock(), "reload")
+        with redirect_stdout(log):
+            records = job.ocr(model, processor, Mock(), "reload")
+        self.assertEqual(len(records), 12)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            vision.paired_gate(list(vision.CASES), records)
         rows = [json.loads(s) for s in log.getvalue().splitlines()]
         self.assertEqual([r["parsed"] for r in rows], [None, "wrong"])
         self.assertEqual([r["decoded"] for r in rows], list(map(repr, answers[:2])))
@@ -85,3 +88,36 @@ class Vision(unittest.TestCase):
         Batch.input_ids = torch.tensor([[1]])
         with self.assertRaisesRegex(ValueError, "final prompt"):
             job.ocr(model, processor, Mock(), "bf16")
+
+    def test_paired_gate_boundaries(self):
+        exact = list(vision.CASES)
+        self.assertEqual(vision.paired_gate(exact, exact)["paired_identical"], 12)
+        baseline = exact.copy()
+        baseline[6] = "43-987"
+        metrics = vision.paired_gate(baseline, baseline.copy())
+        self.assertEqual((metrics["bf16_exact"], metrics["quant_exact"], metrics["bf16_correct_retained"]), (11, 11, 11))
+        quant = baseline.copy()
+        quant[1] = "wrong"
+        self.assertEqual(vision.paired_gate(baseline, quant)["bf16_correct_retained"], 10)
+        quant[2] = "wrong"
+        with self.assertRaisesRegex(ValueError, "fidelity"):
+            vision.paired_gate(baseline, quant)
+        for side in (0, 1):
+            pair = [exact.copy(), exact.copy()]
+            pair[side][0] = "wrong"
+            with self.assertRaises(ValueError):
+                vision.paired_gate(*pair)
+        bad = exact.copy()
+        bad[1:5] = ["wrong"] * 4
+        with self.assertRaisesRegex(ValueError, "sanity"):
+            vision.baseline_gate(bad)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            vision.baseline_gate(exact[:-1] + [None])
+
+    def test_retained_gate_independent_of_total(self):
+        baseline = list(vision.CASES)
+        baseline[6] = "43-987"
+        quant = list(vision.CASES)
+        quant[1:3] = ["wrong", "wrong"]
+        with self.assertRaisesRegex(ValueError, "fidelity"):
+            vision.paired_gate(baseline, quant)

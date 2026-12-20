@@ -107,8 +107,9 @@ class Staging(unittest.TestCase):
         power = job.energy_summary([(0, 100000, 61, 1), (10000000, 110000, 62, 8)], 7)
         shapes, _ = c.matrix_shapes()
         gauges = {n: self.gauge(shapes[n][1], shapes[n][1]//4) for n in scores}
-        return dict(held=scores, gauges=gauges, mean_forward_kl=.07, ocr_exact=12, layout=staging.budget(),
-                    power=power, held_tokens=job.N, reload_exact=True, bf16_ocr_exact=12,
+        metrics = staging.vision.paired_gate(list(staging.vision.CASES), list(staging.vision.CASES))
+        return dict(**metrics, held=scores, gauges=gauges, mean_forward_kl=.07, layout=staging.budget(),
+                    power=power, held_tokens=job.N, reload_exact=True,
                     layer_stats=[dict(layer_id=i) for i in range(52)], source_commit="a"*40)
 
     @staticmethod
@@ -161,7 +162,7 @@ class Staging(unittest.TestCase):
         self.assertEqual(good["power"]["joules_zoh"], 1.)
         self.assertEqual(good["power"]["unknown_bits"], 8)
         for bad in [dict(held={}), dict(gauges={}), dict(mean_forward_kl=.071), dict(mean_forward_kl=float("nan")),
-                    dict(ocr_exact=11), dict(bf16_ocr_exact=11), dict(reload_exact=False), dict(held_tokens=0),
+                    dict(quant_exact=11), dict(bf16_exact=11), dict(reload_exact=False), dict(held_tokens=0),
                     dict(power=dict(good["power"], sample_hz=89.805)),
                     dict(power=dict(good["power"], sample_hz=float("inf")))]:
             with self.assertRaises(ValueError):

@@ -290,7 +290,9 @@ def run(root, folder):
         REPO, revision=REV, dtype=torch.bfloat16, device_map="cuda").eval()
     emit(download_and_load_s=time.monotonic()-start)
     baseline = ocr(model, processor, Image, "bf16")
-    emit(bf16_ocr_exact=baseline["ocr_exact"])
+    emit(bf16_exact=sum(a == b for a, b in zip(baseline, vision.CASES)),
+         total=len(baseline), case0_exact=baseline[0] == vision.CASES[0])
+    vision.baseline_gate(baseline)
     with power(root) as telemetry:
         capture(model, cal, held, folder)
         receipt = apply(model, folder, root)
@@ -302,12 +304,13 @@ def run(root, folder):
         require(expected == fingerprint(model), "cold reload mismatch")
         emit(reload_exact=True)
         receipt.update(reload_exact=True, parameter_sha256=expected, mean_forward_kl=compare(model, held, folder),
-                       held_tokens=held.numel(), bf16_ocr_exact=baseline["ocr_exact"],
+                       held_tokens=held.numel(),
                        ocr_prompt="prefill assistant to=user", ocr_max_new_tokens=vision.MAX_NEW_TOKENS)
-        receipt.update(ocr(model, processor, Image, "reload"))
+        quant_records = ocr(model, processor, Image, "reload")
+        receipt.update(vision.paired_gate(baseline, quant_records))
         torch.cuda.synchronize()
     receipt["power"] = telemetry
-    emit(ocr_exact=receipt["ocr_exact"], staging=TARGET)
+    emit(quant_exact=receipt["quant_exact"], staging=TARGET)
     oid = stage(api, root, receipt)
     emit(evaluation="pass", private_repo=TARGET, commit=oid)
 
@@ -341,7 +344,7 @@ def ocr(model, processor, Image, phase):
                  max_new_tokens=vision.MAX_NEW_TOKENS, hit_limit=len(ids) == vision.MAX_NEW_TOKENS)
         return text
 
-    return vision.evaluate(answer)
+    return [answer(i) for i in range(len(vision.CASES))]
 
 
 if __name__ == "__main__":
