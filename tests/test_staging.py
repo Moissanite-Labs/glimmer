@@ -1,5 +1,6 @@
 """Small CPU wire, gating and private upload checks. No external calls."""
 import ast
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -107,7 +108,8 @@ class Staging(unittest.TestCase):
         shapes, _ = c.matrix_shapes()
         gauges = {n: self.gauge(shapes[n][1], shapes[n][1]//4) for n in scores}
         return dict(held=scores, gauges=gauges, mean_forward_kl=.07, ocr_exact=12, layout=staging.budget(),
-                    power=power, held_tokens=job.N, reload_exact=True)
+                    power=power, held_tokens=job.N, reload_exact=True, bf16_ocr_exact=12,
+                    layer_stats=[dict(layer_id=i) for i in range(52)], source_commit="a"*40)
 
     @staticmethod
     def gauge(width, active):
@@ -159,7 +161,7 @@ class Staging(unittest.TestCase):
         self.assertEqual(good["power"]["joules_zoh"], 1.)
         self.assertEqual(good["power"]["unknown_bits"], 8)
         for bad in [dict(held={}), dict(gauges={}), dict(mean_forward_kl=.071), dict(mean_forward_kl=float("nan")),
-                    dict(ocr_exact=11), dict(reload_exact=False), dict(held_tokens=0),
+                    dict(ocr_exact=11), dict(bf16_ocr_exact=11), dict(reload_exact=False), dict(held_tokens=0),
                     dict(power=dict(good["power"], sample_hz=89.805)),
                     dict(power=dict(good["power"], sample_hz=float("inf")))]:
             with self.assertRaises(ValueError):
@@ -184,8 +186,10 @@ class Staging(unittest.TestCase):
         for name in (*staging.FILES, "power.jsonl", "quantization_config.json", "load_cathedral.py",
                      "cathedral.py", "NOTICE_UPSTREAM_LICENSE.txt", "README.md"):
             (self.root / name).write_text("fixture")
-        writer = loader.Writer(self.root)
-        writer.add("norm.weight", torch.ones(8, dtype=torch.bfloat16))
+        (self.root / "config.json").write_text('{"model_type":"muse_glimmer"}')
+        writer = loader.Writer(self.root, limit=16)
+        for i in range(2):
+            writer.add(f"norm{i}.weight", torch.ones(8, dtype=torch.bfloat16))
         writer.finish()
         return dict(parameters=1024, bytes=writer.total)
 
@@ -198,20 +202,68 @@ class Staging(unittest.TestCase):
                                                     private=True, exist_ok=False)
         self.api.upload_folder.assert_not_called()
 
-    def test_private_commit(self):
-        def info(repo, files_metadata=False):
+    def remote(self, corrupt=None):
+        def info(repo, files_metadata=False, timeout=None):
             self.assertEqual(repo, hub.TARGET)
-            files = [SimpleNamespace(rfilename=p.name, size=p.stat().st_size,
-                                     lfs=SimpleNamespace(sha256=loader.digest(p)))
-                     for p in self.root.iterdir()]
+            files = [SimpleNamespace(rfilename=".gitattributes")]
+            for p in self.root.iterdir():
+                data = p.read_bytes()
+                blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data, usedforsecurity=False).hexdigest()
+                lfs = SimpleNamespace(sha256=loader.digest(p)) if p.suffix == ".safetensors" else None
+                if p.name == corrupt:
+                    if lfs:
+                        lfs.sha256 = "0"*64
+                    else:
+                        blob = "0"*40
+                files.append(SimpleNamespace(rfilename=p.name, size=len(data), lfs=lfs, blob_id=blob))
             return SimpleNamespace(private=True, sha="new" if files_metadata else "old", siblings=files)
         self.api.model_info.side_effect = info
         self.api.upload_folder.return_value.oid = "new"
+
+    def test_private_commit(self):
+        self.remote()
         with patch.object(staging, "budget", return_value=self.fixture()):
             self.assertEqual(staging.stage(self.api, self.root, self.receipt()), "new")
         self.api.upload_folder.assert_called_once()
         self.assertEqual(self.api.upload_folder.call_args.kwargs["parent_commit"], "old")
         self.assertEqual(self.api.upload_folder.call_args.kwargs["repo_id"], hub.TARGET)
+
+        receipt = json.loads((self.root / "receipt.json").read_text())
+        self.assertEqual(receipt, json.loads((self.root / "verification.json").read_text()))
+        self.assertEqual(receipt["layer_stats"], json.loads((self.root / "layer_stats.json").read_text()))
+        self.assertEqual(receipt["aggregate"]["matrices"], 312)
+        manifest = json.loads((self.root / "cathedral_manifest.json").read_text())
+        self.assertEqual(len(manifest["shards"]), 2)
+        self.assertLessEqual(manifest["weight_file_bpw"], 4.5)
+        for k in ("nvml_avg_power_w", "energy_j_per_tok", "energy_tok_per_j", "energy_wh_run",
+                  "gpu_temp_c", "throttle_mask", "unknown_bits", "energy_power_status"):
+            self.assertEqual(receipt[k], receipt["power"][k])
+        lines = (self.root / "SHA256SUMS").read_text().splitlines()
+        sums = {name: h for h, name in (line.split() for line in lines)}
+        self.assertEqual(sums, {p.name: loader.digest(p) for p in self.root.iterdir() if p.name != "SHA256SUMS"})
+        self.assertEqual(receipt["file_sha256"], {k: v for k, v in sums.items()
+                                                 if k not in ("receipt.json", "verification.json")})
+
+    def test_bad_git_blob(self):
+        self.remote("receipt.json")
+        with patch.object(staging, "budget", return_value=self.fixture()):
+            with self.assertRaisesRegex(ValueError, "blob mismatch"):
+                staging.stage(self.api, self.root, self.receipt())
+
+    def test_bad_lfs_digest(self):
+        self.remote("model-00001.safetensors")
+        with patch.object(staging, "budget", return_value=self.fixture()):
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                staging.stage(self.api, self.root, self.receipt())
+
+    def test_missing_layer_or_shard(self):
+        with patch.object(staging, "budget", return_value=self.fixture()):
+            with self.assertRaisesRegex(ValueError, "layer stats"):
+                staging.stage(self.api, self.root, dict(self.receipt(), layer_stats=[]))
+            (self.root / "model-00001.safetensors").unlink()
+            with self.assertRaisesRegex(ValueError, "shard inventory"):
+                staging.stage(self.api, self.root, self.receipt())
+        self.assertFalse(self.api.mock_calls)
 
     def test_no_assert(self):
         for module in (staging, hub, loader, rotation_probe, sys.modules[__name__]):

@@ -59,12 +59,23 @@ def final_text(response):
     return msg["content"]
 
 
+# Render inside a Jinja expression so the template's final whitespace trim
+# preserves the space between "assistant" and "to=user".
+FINAL_HEADER = " to=user<|message|>"
+FINAL_IDS = [200022, 140680, 328, 76976, 200023]
+MAX_NEW_TOKENS = 512
+
+
+def direct_template(template):
+    return template.rstrip() + "{{ '" + FINAL_HEADER + "' }}"
+
+
 def generated_text(text):
     # The generation prompt already ends in <|start|>assistant.
-    match = re.fullmatch(r"(?: to=self<\|message\|>(?:(?!<\|).)*<\|eom\|><\|start\|>assistant)?"
+    match = re.fullmatch(r"(?: to=(?:self|commentary)<\|message\|>(?:(?!<\|).)*<\|eom\|><\|start\|>assistant)*"
                          r" to=user<\|message\|>([^<]+)<\|eot\|>", text, re.S)
     if not match:
-        raise ValueError("incomplete Muse final turn")
+        raise ValueError(f"incomplete Muse final turn decoded={text!r}")
     return match[1]
 
 

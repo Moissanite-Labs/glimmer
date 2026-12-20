@@ -1,4 +1,4 @@
-"""Evaluate a cold reload before a single private staging commit."""
+"""Evaluate a cold reload before private staging."""
 from contextlib import contextmanager
 import gc
 import hashlib
@@ -173,7 +173,7 @@ def fingerprint(model):
 
 def apply(model, folder, root):
     writer = Writer(root)
-    scores, gauges = {}, {}
+    scores, gauges, layer_stats = {}, {}, []
     start = time.monotonic()
     params = dict(model.named_parameters())
     layout = codec.budget()
@@ -216,10 +216,12 @@ def apply(model, folder, root):
             if name == group[-1]:
                 stats = summarize({n: scores[n] for n in group}, {n: gauges[n] for n in group})
                 now = time.monotonic()
-                emit(progress=f"layer {layers.index(layer)+1}/{len(layers)}", layer_id=layer,
-                     elapsed_s=now-start, layer_s=now-layer_start, mean=stats["mean"],
-                     nonzero_k_pct=100*stats["nonzero_gauge_frac"],
-                     vram_mib=torch.cuda.memory_allocated() / 2**20)
+                record = dict(progress=f"layer {len(layer_stats)+1}/{len(layers)}", layer_id=layer,
+                              elapsed_s=now-start, layer_s=now-layer_start, mean=stats["mean"],
+                              nonzero_k_pct=100*stats["nonzero_gauge_frac"],
+                              vram_mib=torch.cuda.memory_allocated() / 2**20)
+                layer_stats.append(stats | record)
+                emit(**record)
                 if layer == layers[-1]:
                     emit(aggregate=model_quality(scores, gauges))
         elif bits < 16:
@@ -243,7 +245,8 @@ def apply(model, folder, root):
     require(writer.total == measured, "writer size")
     writer.finish()
     emit(layout=layout)
-    return dict(layout=layout, held=scores, gauges=gauges, source_commit=os.environ["SOURCE_COMMIT"])
+    return dict(layout=layout, held=scores, gauges=gauges, layer_stats=layer_stats,
+                source_commit=os.environ["SOURCE_COMMIT"])
 
 
 def compare(model, held, folder):
@@ -286,6 +289,8 @@ def run(root, folder):
     model = MuseGlimmerForConditionalGeneration.from_pretrained(
         REPO, revision=REV, dtype=torch.bfloat16, device_map="cuda").eval()
     emit(download_and_load_s=time.monotonic()-start)
+    baseline = ocr(model, processor, Image, "bf16")
+    emit(bf16_ocr_exact=baseline["ocr_exact"])
     with power(root) as telemetry:
         capture(model, cal, held, folder)
         receipt = apply(model, folder, root)
@@ -296,26 +301,46 @@ def run(root, folder):
         model, processor = load(root)
         require(expected == fingerprint(model), "cold reload mismatch")
         emit(reload_exact=True)
-        receipt.update(reload_exact=True, mean_forward_kl=compare(model, held, folder),
-                       held_tokens=held.numel(), power=telemetry)
-        receipt.update(ocr(model, processor, Image))
+        receipt.update(reload_exact=True, parameter_sha256=expected, mean_forward_kl=compare(model, held, folder),
+                       held_tokens=held.numel(), bf16_ocr_exact=baseline["ocr_exact"],
+                       ocr_prompt="prefill assistant to=user", ocr_max_new_tokens=vision.MAX_NEW_TOKENS)
+        receipt.update(ocr(model, processor, Image, "reload"))
         torch.cuda.synchronize()
+    receipt["power"] = telemetry
     emit(ocr_exact=receipt["ocr_exact"], staging=TARGET)
     oid = stage(api, root, receipt)
     emit(evaluation="pass", private_repo=TARGET, commit=oid)
 
 
-def ocr(model, processor, Image):
+def ocr(model, processor, Image, phase):
+    # Glimmer has no thinking switch. Prefill only the template's final
+    # recipient header. All answer bytes and the end of turn must be generated.
+    template = vision.direct_template(processor.chat_template)
+
     def answer(i):
         pic = Image.open(BytesIO(vision.image(i))).convert("RGB")
         messages = [dict(role="user", content=[dict(type="text", text=vision.PROMPT),
                                                dict(type="image", image=pic)])]
-        batch = processor.apply_chat_template(messages, reasoning_effort="low", add_generation_prompt=True,
-                                               tokenize=True, return_dict=True, return_tensors="pt").to("cuda")
-        output = model.generate(**batch, do_sample=False, max_new_tokens=512)
-        ids = output[0, batch.input_ids.size(1):]
-        return vision.generated_text(processor.tokenizer.decode(ids, skip_special_tokens=False,
-                                                                  clean_up_tokenization_spaces=False))
+        batch = processor.apply_chat_template(
+            messages, chat_template=template, reasoning_effort="low", add_generation_prompt=True,
+            tokenize=True, return_dict=True, return_tensors="pt").to(model.device)
+        require(batch.input_ids[0, -len(vision.FINAL_IDS):].tolist() == vision.FINAL_IDS,
+                "unexpected Muse final prompt")
+        output = model.generate(**batch, do_sample=False, max_new_tokens=vision.MAX_NEW_TOKENS,
+                                eos_token_id=[200001, 200008])
+        ids = output[0, batch.input_ids.size(1):].tolist()
+        decoded = processor.tokenizer.decode(ids, skip_special_tokens=False,
+                                             clean_up_tokenization_spaces=False)
+        try:
+            text = vision.generated_text(vision.FINAL_HEADER + decoded)
+        except ValueError:
+            text = None
+        if text != vision.CASES[i]:
+            emit(ocr_phase=phase, case=i, expected=vision.CASES[i], parsed=text,
+                 decoded=repr(decoded), generated=len(ids), last_id=ids[-1] if ids else None,
+                 max_new_tokens=vision.MAX_NEW_TOKENS, hit_limit=len(ids) == vision.MAX_NEW_TOKENS)
+        return text
+
     return vision.evaluate(answer)
 
 

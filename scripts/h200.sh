@@ -36,6 +36,6 @@ exec hf jobs run "${flags[@]}" --flavor h200 --timeout 90m --attempts 1 \
   python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu126 torchvision==0.27.1+cu126
   # The disposable image includes an unused build tool requiring click<8.4.
   python -m pip uninstall -y spin
-  python -m pip install transformers==5.24.0 huggingface-hub==2.4.0 safetensors==0.8.0 jinja2==3.1.6 \
+  python -m pip install transformers==5.24.0 huggingface-hub==2.4.0 hf-xet==1.8.2 safetensors==0.8.0 jinja2==3.1.6 \
     accelerate==1.11.0 nvidia-ml-py==13.620.70 pyarrow==26.0.1 pillow==13.0.0
   exec python -I -B -u scripts/evaluate_cathedral.py"

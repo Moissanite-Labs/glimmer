@@ -1,4 +1,5 @@
-"""Private staging only, with one creation and one upload after evaluation."""
+"""Private staging only, with one creation and one folder upload after evaluation."""
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -35,10 +36,12 @@ pipeline_tag: image-text-to-text
 
 This checkpoint stores mixed four-bit and five-bit weights with BF16 exceptions.
 The supplied Python loader expands them to BF16 for inference. Allow at least
-60 GB for the parameters alone. See verification.json for the measured scope.
+60 GB for the parameters alone. See receipt.json for both OCR checks, energy
+measurements and parameter digests. See layer_stats.json for all 52 layers
+and cathedral_manifest.json for the shard inventory.
 
 Download the entire repository with `hf download {TARGET} --local-dir muse`.
-Review the Python files, then run from that directory with PyTorch 2.12.1,
+Check the download with `sha256sum -c SHA256SUMS`. Review the Python files, then run from that directory with PyTorch 2.12.1,
 torchvision 0.27.1, Transformers 5.24.0, Pillow 13.0.0, Jinja2 3.1.6,
 Accelerate 1.11.0 and safetensors 0.8.0.
 
@@ -114,7 +117,7 @@ def gates(receipt):
     layout = budget()
     require(receipt["layout"] == layout and receipt["reload_exact"] is True, "round trip")
     require(receipt["held_tokens"] == N and -1e-6 <= receipt["mean_forward_kl"] <= 0.07, "KL")
-    require(receipt["ocr_exact"] == 12, "OCR")
+    require(receipt["bf16_ocr_exact"] == receipt["ocr_exact"] == 12, "OCR")
     receipt["aggregate"] = model_quality(receipt["held"], receipt["gauges"])
     power = receipt["power"]
     for key in ("nvml_avg_power_w", "energy_j_per_tok", "energy_tok_per_j", "energy_wh_run",
@@ -130,32 +133,54 @@ def stage(api, root, receipt):
     index = json.loads((root / INDEX).read_text())
     shards = set(index["weight_map"].values())
     require(shards and index["metadata"]["total_size"] == layout["bytes"], "incomplete index")
-    size = sum(p.stat().st_size for p in root.glob("*.safetensors"))
+    require(shards == {p.name for p in root.glob("*.safetensors")}, "shard inventory")
+    size = sum((root / name).stat().st_size for name in shards)
     require(layout["bytes"] <= size and size * 8 <= 4.5 * layout["parameters"], "on-disk weight budget")
     expected = {*FILES, "power.jsonl", INDEX, "quantization_config.json", "load_cathedral.py",
                 "cathedral.py", "NOTICE_UPSTREAM_LICENSE.txt", "README.md", *shards}
     require({p.name for p in root.iterdir()} == expected, "unexpected staging contents")
     require(all(p.is_file() and not p.is_symlink() and p.stat().st_size for p in root.iterdir()),
             "invalid staging file")
-    receipt["weight_file_bytes"] = size
+    config = json.loads((root / "config.json").read_text())
+    require(config.get("model_type") == "muse_glimmer", "wrong model config")
+    layers = receipt["layer_stats"]
+    require(len(layers) == 52 and {r["layer_id"] for r in layers} == set(range(52)), "layer stats")
+    (root / "layer_stats.json").write_text(json.dumps(layers, allow_nan=False, indent=2))
     hashes = {p.name: digest(p) for p in sorted(root.iterdir())}
-    (root / "verification.json").write_text(json.dumps(
-        dict(receipt, file_sha256=hashes, format=FORMAT, base=REPO, revision=REV),
-        allow_nan=False, indent=2))
-    hashes["verification.json"] = digest(root / "verification.json")
+    manifest = dict(format=FORMAT, base=REPO, revision=REV, source_commit=receipt["source_commit"],
+                    index=INDEX, layout=layout, weight_file_bytes=size, weight_file_bpw=8*size/layout["parameters"],
+                    shards={name: hashes[name] for name in sorted(shards)})
+    (root / "cathedral_manifest.json").write_text(json.dumps(manifest, allow_nan=False, indent=2))
+    hashes["cathedral_manifest.json"] = digest(root / "cathedral_manifest.json")
+    # Keep the prior verification filename and expose the power fields at
+    # the top level for release tooling. Both files cover the same payload.
+    report = dict(receipt, **manifest, file_sha256=hashes)
+    report.update(receipt["power"])
+    encoded = json.dumps(report, allow_nan=False, indent=2)
+    for name in ("receipt.json", "verification.json"):
+        (root / name).write_text(encoded)
+        hashes[name] = digest(root / name)
     (root / "SHA256SUMS").write_text("".join(f"{h}  {name}\n" for name, h in hashes.items()))
     hashes["SHA256SUMS"] = digest(root / "SHA256SUMS")
     api.create_repo(TARGET, repo_type="model", private=True, exist_ok=False)
-    before = api.model_info(TARGET)
+    before = api.model_info(TARGET, timeout=120)
     require(before.private is True and before.sha, "destination is not private")
     result = api.upload_folder(repo_id=TARGET, repo_type="model", folder_path=str(root),
                                parent_commit=before.sha, commit_message="Stage evaluated Muse checkpoint")
-    after = api.model_info(TARGET, files_metadata=True)
+    after = api.model_info(TARGET, files_metadata=True, timeout=120)
     require(after.private is True and after.sha == result.oid, "unexpected staging revision")
     remote = {f.rfilename: f for f in after.siblings}
-    for p in root.iterdir():
-        f = remote[p.name]
+    require(remote.keys() - {".gitattributes"} == hashes.keys(), "upload inventory mismatch")
+    for name, sha256 in hashes.items():
+        p, f = root / name, remote[name]
         require(f.size == p.stat().st_size, "upload size mismatch")
         if f.lfs:
-            require(f.lfs.sha256 == hashes[p.name], "upload digest mismatch")
+            require(f.lfs.sha256 == sha256, f"upload digest mismatch {name}")
+        else:
+            # Regular Hub files carry Git object IDs, including the blob header.
+            blob = hashlib.sha1(f"blob {f.size}\0".encode(), usedforsecurity=False)
+            with p.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(8 << 20), b""):
+                    blob.update(chunk)
+            require(f.blob_id == blob.hexdigest(), f"upload blob mismatch {name}")
     return result.oid
