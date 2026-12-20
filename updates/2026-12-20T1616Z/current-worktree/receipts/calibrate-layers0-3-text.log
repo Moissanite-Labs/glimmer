@@ -1,0 +1,326 @@
+[     0.0s][peak  0.372 GiB] === layers 0-3 frozen-text calibration/Hessian pilot starting ===
+[     0.0s][peak  0.372 GiB] python=3.12.15 mlx=0.33.0 numpy=2.5.5 torch=2.16.0 platform=macOS-27.2.1-arm64-arm-64bit
+[     0.0s][peak  0.372 GiB] mx.default_device=Device(gpu, 0) metal_available=True
+[     0.0s][peak  0.380 GiB] prereg verified: tokenizer + wikitext.jsonl SHA-256 match (data not yet read)
+[     0.4s][peak  0.675 GiB] 16 frozen passages tokenized; all token counts match frozen rows; N=1384
+[     0.4s][peak  0.675 GiB] config facts verified: layers 0-2 sliding+RoPE, layer 3 full-attention NoPE; window=2048
+[     0.4s][peak  0.676 GiB] layer 0: 12 tensors located in ['model-00002-of-00012.safetensors']
+[     0.4s][peak  0.676 GiB] layer 1: 12 tensors located in ['model-00002-of-00012.safetensors']
+[     0.4s][peak  0.676 GiB] layer 2: 12 tensors located in ['model-00002-of-00012.safetensors', 'model-00003-of-00012.safetensors']
+[     0.4s][peak  0.676 GiB] layer 3: 12 tensors located in ['model-00003-of-00012.safetensors']
+[     0.4s][peak  0.676 GiB] embed_tokens located in model-00002-of-00012.safetensors
+[     2.5s][peak  5.687 GiB] embed_tokens full key loaded via safe_open handoff: (202048, 6656) sha256=629fb9df82150286...
+[     2.6s][peak  5.687 GiB] embed handoff spot-check exact on 32 re-read rows; gathering 514 rows
+[     2.8s][peak  5.687 GiB] initial hidden states ready (16 passages, BF16); MLX active after embed release: 17.7 MiB
+[     2.8s][peak  5.687 GiB] created output dir <PROJECT_ROOT>/quant/calibration-layers0-3-text
+[     3.7s][peak  5.687 GiB] layer 0: strict-loaded 12 BF16 tensors; is_sliding=True use_rope=True rope=EagerRoPE mask_path=create_attention_mask(h, None, window_size=sliding_window) [sliding]
+[     3.7s][peak  5.687 GiB] layer 0: all 12 tensors verified BF16 + exact vs independent fresh safe_open re-read
+[     4.4s][peak  5.687 GiB] layer 0: all 16 passages parity-exact (max_abs_diff=0.0); taps captured; outputs handed to next layer
+[     4.5s][peak  5.687 GiB] layer 0 released (one-resident-at-a-time); MLX active: 35.4 MiB
+[     4.7s][peak  5.687 GiB] layer 0 tap A: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[     5.0s][peak  5.687 GiB] layer 0 tap A: verified in 0.3s sha256=c4b43a04c4f3d8bc... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.075e-05 f64_ref_max_rel_block=8.566e-07
+[     5.2s][peak  5.687 GiB] layer 0 tap B: H 4096x4096 FP32 written in 0.1s (67108992 bytes)
+[     5.3s][peak  5.687 GiB] layer 0 tap B: verified in 0.1s sha256=012311fecd1917e6... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=4.767e-07 f64_ref_max_rel_block=6.855e-07
+[     5.5s][peak  5.687 GiB] layer 0 tap C: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[     5.8s][peak  5.687 GiB] layer 0 tap C: verified in 0.3s sha256=9f3e9013eeceb62d... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.303e-05 f64_ref_max_rel_block=9.814e-07
+[     7.5s][peak  5.687 GiB] layer 0 tap D: H 19968x19968 FP32 written in 1.6s (1594884224 bytes)
+[    10.0s][peak  5.687 GiB] layer 0 tap D: verified in 2.5s sha256=80bd6a448533b8b3... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.172e-05 f64_ref_max_rel_block=4.547e-07
+[    10.1s][peak  5.687 GiB] === layer 0 complete ===
+[    11.0s][peak  5.687 GiB] layer 1: strict-loaded 12 BF16 tensors; is_sliding=True use_rope=True rope=EagerRoPE mask_path=create_attention_mask(h, None, window_size=sliding_window) [sliding]
+[    11.0s][peak  5.687 GiB] layer 1: all 12 tensors verified BF16 + exact vs independent fresh safe_open re-read
+[    11.7s][peak  5.687 GiB] layer 1: all 16 passages parity-exact (max_abs_diff=0.0); taps captured; outputs handed to next layer
+[    11.8s][peak  5.687 GiB] layer 1 released (one-resident-at-a-time); MLX active: 36.1 MiB
+[    12.0s][peak  5.687 GiB] layer 1 tap A: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[    12.3s][peak  5.687 GiB] layer 1 tap A: verified in 0.3s sha256=50d62b3847b980d5... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=7.410e-05 f64_ref_max_rel_block=1.046e-06
+[    12.4s][peak  5.687 GiB] layer 1 tap B: H 4096x4096 FP32 written in 0.1s (67108992 bytes)
+[    12.6s][peak  5.687 GiB] layer 1 tap B: verified in 0.1s sha256=2f81976a5fa286ef... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=7.701e-07 f64_ref_max_rel_block=1.258e-06
+[    12.8s][peak  5.687 GiB] layer 1 tap C: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[    13.1s][peak  5.687 GiB] layer 1 tap C: verified in 0.3s sha256=b305ac4ae76aa953... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.909e-05 f64_ref_max_rel_block=8.436e-07
+[    14.8s][peak  5.687 GiB] layer 1 tap D: H 19968x19968 FP32 written in 1.6s (1594884224 bytes)
+[    17.3s][peak  5.687 GiB] layer 1 tap D: verified in 2.5s sha256=c6844c29f9c3f89f... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=2.438e-06 f64_ref_max_rel_block=1.460e-06
+[    17.4s][peak  5.687 GiB] === layer 1 complete ===
+[    18.2s][peak  5.687 GiB] layer 2: strict-loaded 12 BF16 tensors; is_sliding=True use_rope=True rope=EagerRoPE mask_path=create_attention_mask(h, None, window_size=sliding_window) [sliding]
+[    18.2s][peak  5.687 GiB] layer 2: all 12 tensors verified BF16 + exact vs independent fresh safe_open re-read
+[    18.9s][peak  5.687 GiB] layer 2: all 16 passages parity-exact (max_abs_diff=0.0); taps captured; outputs handed to next layer
+[    19.0s][peak  5.687 GiB] layer 2 released (one-resident-at-a-time); MLX active: 36.1 MiB
+[    19.1s][peak  5.687 GiB] layer 2 tap A: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[    19.4s][peak  5.687 GiB] layer 2 tap A: verified in 0.3s sha256=f3c9a9f0d6a6b8f9... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=2.629e-05 f64_ref_max_rel_block=7.456e-07
+[    19.6s][peak  5.687 GiB] layer 2 tap B: H 4096x4096 FP32 written in 0.1s (67108992 bytes)
+[    19.7s][peak  5.687 GiB] layer 2 tap B: verified in 0.1s sha256=de3206b29a718814... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.709e-06 f64_ref_max_rel_block=6.125e-07
+[    20.0s][peak  5.687 GiB] layer 2 tap C: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[    20.2s][peak  5.687 GiB] layer 2 tap C: verified in 0.3s sha256=a3a71d0863e20d06... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.562e-05 f64_ref_max_rel_block=7.104e-07
+[    22.0s][peak  5.687 GiB] layer 2 tap D: H 19968x19968 FP32 written in 1.6s (1594884224 bytes)
+[    24.5s][peak  5.687 GiB] layer 2 tap D: verified in 2.5s sha256=11a9907bb507b7cd... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=2.067e-06 f64_ref_max_rel_block=8.084e-07
+[    24.5s][peak  5.687 GiB] === layer 2 complete ===
+[    25.3s][peak  5.687 GiB] layer 3: strict-loaded 12 BF16 tensors; is_sliding=False use_rope=False rope=EagerRoPE mask_path=create_attention_mask(h, None) [full]
+[    25.3s][peak  5.687 GiB] layer 3: all 12 tensors verified BF16 + exact vs independent fresh safe_open re-read
+[    26.0s][peak  5.687 GiB] layer 3: all 16 passages parity-exact (max_abs_diff=0.0); taps captured; outputs handed to next layer
+[    26.0s][peak  5.687 GiB] layer 3 released (one-resident-at-a-time); MLX active: 36.1 MiB
+[    26.2s][peak  5.687 GiB] layer 3 tap A: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[    26.5s][peak  5.687 GiB] layer 3 tap A: verified in 0.3s sha256=a5bc23d833421610... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=2.052e-05 f64_ref_max_rel_block=1.006e-06
+[    26.7s][peak  5.687 GiB] layer 3 tap B: H 4096x4096 FP32 written in 0.1s (67108992 bytes)
+[    26.8s][peak  5.687 GiB] layer 3 tap B: verified in 0.1s sha256=5547a3e443c68af0... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=4.321e-08 f64_ref_max_rel_block=8.621e-07
+[    27.0s][peak  5.687 GiB] layer 3 tap C: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[    27.3s][peak  5.687 GiB] layer 3 tap C: verified in 0.3s sha256=8f4d2781e73202a6... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.367e-05 f64_ref_max_rel_block=1.072e-06
+[    29.0s][peak  5.687 GiB] layer 3 tap D: H 19968x19968 FP32 written in 1.6s (1594884224 bytes)
+[    31.5s][peak  5.687 GiB] layer 3 tap D: verified in 2.5s sha256=95aa49722e420565... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=2.658e-06 f64_ref_max_rel_block=3.630e-07
+[    31.6s][peak  5.687 GiB] === layer 3 complete ===
+=== PILOT SUMMARY ===
+{
+  "N": 1384,
+  "layers": {
+    "0": {
+      "h_bytes": 2016412160,
+      "input_source": "embed_norm(embed_tokens(ids)) [genuine layer-0 input]",
+      "is_sliding": true,
+      "parity_max_abs_diff": 0.0,
+      "taps": {
+        "A": {
+          "H_bytes": 177209472,
+          "H_sha256": "c4b43a04c4f3d8bc5ced7ea05cc5a1539cb12a3fa2c1a2f8544e30f55ef44a54",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 1.0753080330161424e-05,
+          "float64_ref_max_rel_diff_block_scale": 8.566116683041123e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "B": {
+          "H_bytes": 67108992,
+          "H_sha256": "012311fecd1917e65b0ba045050ed4a618c6eb469a4feb03cd270b5bd9f464e9",
+          "H_shape": [
+            4096,
+            4096
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 4.7668411073953365e-07,
+          "float64_ref_max_rel_diff_block_scale": 6.85471228702139e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "C": {
+          "H_bytes": 177209472,
+          "H_sha256": "9f3e9013eeceb62d2e839da16b309cd0a2cb5f1f85d41def170fedc12906025e",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 1.3030061172258911e-05,
+          "float64_ref_max_rel_diff_block_scale": 9.814497125008694e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "D": {
+          "H_bytes": 1594884224,
+          "H_sha256": "80bd6a448533b8b3945ec0a1731e3f528ec3aade815aec0a4be9afe5d6fb87cc",
+          "H_shape": [
+            19968,
+            19968
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 1.1723067835589518e-05,
+          "float64_ref_max_rel_diff_block_scale": 4.547149912337506e-07,
+          "symmetry_max_abs": 0.0
+        }
+      },
+      "use_rope": true
+    },
+    "1": {
+      "h_bytes": 2016412160,
+      "input_source": "parity-verified untouched output of layer 0",
+      "is_sliding": true,
+      "parity_max_abs_diff": 0.0,
+      "taps": {
+        "A": {
+          "H_bytes": 177209472,
+          "H_sha256": "50d62b3847b980d54094f96f881c388ee0e65361226062685513306125ff74d3",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 7.409512703304699e-05,
+          "float64_ref_max_rel_diff_block_scale": 1.0455763626442556e-06,
+          "symmetry_max_abs": 0.0
+        },
+        "B": {
+          "H_bytes": 67108992,
+          "H_sha256": "2f81976a5fa286ef4561a4d93cc111890680d22eb53073424179ae84e9b8eef3",
+          "H_shape": [
+            4096,
+            4096
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 7.701337854104651e-07,
+          "float64_ref_max_rel_diff_block_scale": 1.2584249724316673e-06,
+          "symmetry_max_abs": 0.0
+        },
+        "C": {
+          "H_bytes": 177209472,
+          "H_sha256": "b305ac4ae76aa95310eeeb86090d1bce9a613cd374e8727dc273824cbeaee466",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 1.9090621584894052e-05,
+          "float64_ref_max_rel_diff_block_scale": 8.4357349630952e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "D": {
+          "H_bytes": 1594884224,
+          "H_sha256": "c6844c29f9c3f89f379b30f71eb0aa1812a75ecbf1bf29e6364ff9ddf4de4be3",
+          "H_shape": [
+            19968,
+            19968
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 2.438070692001304e-06,
+          "float64_ref_max_rel_diff_block_scale": 1.4595161841718026e-06,
+          "symmetry_max_abs": 0.0
+        }
+      },
+      "use_rope": true
+    },
+    "2": {
+      "h_bytes": 2016412160,
+      "input_source": "parity-verified untouched output of layer 1",
+      "is_sliding": true,
+      "parity_max_abs_diff": 0.0,
+      "taps": {
+        "A": {
+          "H_bytes": 177209472,
+          "H_sha256": "f3c9a9f0d6a6b8f9107215232641992d2ac8db9c1d67c33ec65d4177122517e1",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 2.6286546024323343e-05,
+          "float64_ref_max_rel_diff_block_scale": 7.456419589290071e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "B": {
+          "H_bytes": 67108992,
+          "H_sha256": "de3206b29a718814865fba5897c0468680bcf1f96dab0e1f7c999d8e4317100e",
+          "H_shape": [
+            4096,
+            4096
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 1.7088961739020192e-06,
+          "float64_ref_max_rel_diff_block_scale": 6.12454293017415e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "C": {
+          "H_bytes": 177209472,
+          "H_sha256": "a3a71d0863e20d06d07f22784c540f542ef51e9e17f7a08071565fcd734a2ce8",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 1.561751850331916e-05,
+          "float64_ref_max_rel_diff_block_scale": 7.104156279071932e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "D": {
+          "H_bytes": 1594884224,
+          "H_sha256": "11a9907bb507b7cda3f2c3bc7d08c39a9fe82d959bf04cc3db95b264de5136da",
+          "H_shape": [
+            19968,
+            19968
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 2.0669964437836086e-06,
+          "float64_ref_max_rel_diff_block_scale": 8.083859285179027e-07,
+          "symmetry_max_abs": 0.0
+        }
+      },
+      "use_rope": true
+    },
+    "3": {
+      "h_bytes": 2016412160,
+      "input_source": "parity-verified untouched output of layer 2",
+      "is_sliding": false,
+      "parity_max_abs_diff": 0.0,
+      "taps": {
+        "A": {
+          "H_bytes": 177209472,
+          "H_sha256": "a5bc23d833421610ee9e4f8b561bbd261a834dc8dd202e2527bfe22db7a162db",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 2.0516102303247408e-05,
+          "float64_ref_max_rel_diff_block_scale": 1.00619797417285e-06,
+          "symmetry_max_abs": 0.0
+        },
+        "B": {
+          "H_bytes": 67108992,
+          "H_sha256": "5547a3e443c68af07e6c5f1ab4b97ab2f7b128bbb8bf8e7797dc4bb75fd7077a",
+          "H_shape": [
+            4096,
+            4096
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 4.320758033998784e-08,
+          "float64_ref_max_rel_diff_block_scale": 8.620809443395759e-07,
+          "symmetry_max_abs": 0.0
+        },
+        "C": {
+          "H_bytes": 177209472,
+          "H_sha256": "8f4d2781e73202a68101d23987a4ce11bd0418771cf89b9063e8af0f74c64c5a",
+          "H_shape": [
+            6656,
+            6656
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 1.366547648018468e-05,
+          "float64_ref_max_rel_diff_block_scale": 1.0721501755470675e-06,
+          "symmetry_max_abs": 0.0
+        },
+        "D": {
+          "H_bytes": 1594884224,
+          "H_sha256": "95aa49722e4205653e6212f9ef217c78f1f588eae193cc85d8ee3c06b9ea38d7",
+          "H_shape": [
+            19968,
+            19968
+          ],
+          "N": 1384,
+          "finite": true,
+          "float64_ref_max_abs_diff": 2.6584691035225205e-06,
+          "float64_ref_max_rel_diff_block_scale": 3.629586291180371e-07,
+          "symmetry_max_abs": 0.0
+        }
+      },
+      "use_rope": false
+    }
+  },
+  "output_dir": "<PROJECT_ROOT>/quant/calibration-layers0-3-text",
+  "parity_all_layers_all_passages_exact": true,
+  "parity_max_abs_diff": 0.0,
+  "peak_rss_bytes": 6106824704,
+  "peak_rss_limit_bytes": 8589934592,
+  "receipt": "<PROJECT_ROOT>/receipts/calibrate-layers0-3-text.json",
+  "status": "PASS_CALIBRATION_LAYERS0_3_TEXT_PILOT",
+  "total_h_bytes_on_disk": 8065648640
+}
+[    31.6s][peak  5.687 GiB] === PASS_CALIBRATION_LAYERS0_3_TEXT_PILOT ===

@@ -1,0 +1,223 @@
+[    1.1s][rss   0.41 GiB] hashes verified: prereg/tokenizer/wikitext/calibrate-receipt/4 H taps (layer 0)
+[gate10][rss   0.41 GiB] hashes verified (advocate + producer source hashes recomputed from bytes)
+[    3.5s][rss   0.70 GiB] 16 frozen passages tokenized; total N=1384; max len=169 (sliding window 2048)
+[    4.9s][rss   3.21 GiB] embed full-key SHA-256 verified: 629fb9df82150286...
+[    4.9s][rss   3.21 GiB] gathered 514 unique embed rows via safe_open slices
+[gate10][rss   3.21 GiB] layer-0 inputs ready (16 passages)
+[gate10][rss   3.42 GiB] L0 counts: d_v floor 108/256 ceil 148/256; d_mlp floor 12144/19968 ceil 7824/19968; round d_v 0 d_mlp 1
+[gate10][rss   3.42 GiB] layer-0 anchors matched: 108/148, 12144/7824
+[gate10][rss   6.48 GiB] L0 references done
+[gate10][rss   6.52 GiB] noop_bf16_L0 (bf16, L0): vs orig_bf16: 0.000000e+00
+[gate10][rss   6.56 GiB] noop_fp32_L0 (fp32, L0): vs orig_fp32: 0.000000e+00
+[gate10][rss   6.60 GiB] comb_floor_bf16_L0 (bf16, L0): vs orig_bf16: 0.000000e+00
+[gate10][rss   6.64 GiB] comb_floor_fp32_L0 (fp32, L0): vs orig_fp32: 0.000000e+00
+[gate10][rss   6.68 GiB] comb_ceil_bf16_L0 (bf16, L0): vs orig_bf16: 0.000000e+00
+[gate10][rss   6.72 GiB] comb_ceil_fp32_L0 (fp32, L0): vs orig_fp32: 0.000000e+00
+[gate10][rss   6.76 GiB] arb_combined_bf16_mustfail_L0 (bf16, L0): vs orig_bf16: 1.875000e-01
+[gate10][rss   6.76 GiB] wronggeom_floor_bf16_mustfail_L0 (bf16, L0): vs orig_bf16: 2.625000e+01
+[gate10][rss   6.76 GiB] round_combined_bf16_L0 (bf16, L0): vs orig_bf16: 0.000000e+00
+[gate10][rss   6.76 GiB] L0 bitexact floor totals: {'n_elements_changed_by_transform': 173881344, 'n_bit_mismatch': 0, 'n_nan': 0, 'n_inf': 0, 'n_cast_to_inf_overflow': 0, 'n_underflow_to_zero': 0, 'n_value_mismatch': 0, 'n_strong_bf16_eq_orig_times_scale_mismatch': 0}
+[gate10][rss   6.76 GiB] L0 bitexact ceil totals: {'n_elements_changed_by_transform': 120899584, 'n_bit_mismatch': 0, 'n_nan': 0, 'n_inf': 0, 'n_cast_to_inf_overflow': 0, 'n_underflow_to_zero': 0, 'n_value_mismatch': 0, 'n_strong_bf16_eq_orig_times_scale_mismatch': 0}
+[gate10][rss   6.76 GiB] L0 arms + bitexact done; module released
+[gate10][rss   6.76 GiB] handoff layer 1 done (original BF16, untransformed)
+[gate10][rss   6.76 GiB] handoff layer 2 done (original BF16, untransformed)
+[gate10][rss   6.76 GiB] L3 counts: d_v floor 123/256 ceil 133/256; d_mlp floor 11575/19968 ceil 8393/19968
+[gate10][rss   6.95 GiB] L3 references done (inputs via advocate handoff through layers 0-2)
+[gate10][rss   6.99 GiB] noop_bf16_L3 (bf16, L3): vs orig_bf16: 0.000000e+00
+[gate10][rss   7.01 GiB] noop_fp32_L3 (fp32, L3): vs orig_fp32: 0.000000e+00
+[gate10][rss   7.05 GiB] comb_floor_bf16_L3 (bf16, L3): vs orig_bf16: 0.000000e+00
+[gate10][rss   7.09 GiB] comb_floor_fp32_L3 (fp32, L3): vs orig_fp32: 0.000000e+00
+[gate10][rss   7.13 GiB] comb_ceil_bf16_L3 (bf16, L3): vs orig_bf16: 0.000000e+00
+[gate10][rss   7.17 GiB] comb_ceil_fp32_L3 (fp32, L3): vs orig_fp32: 0.000000e+00
+[gate10][rss   7.20 GiB] arb_combined_bf16_mustfail_L3 (bf16, L3): vs orig_bf16: 2.500000e-01
+[gate10][rss   7.20 GiB] arb_dv_only_bf16_L3 (bf16, L3): vs orig_bf16: 2.500000e-01
+[gate10][rss   7.20 GiB] arb_dmlp_only_bf16_L3 (bf16, L3): vs orig_bf16: 1.250000e-01
+[gate10][rss   7.20 GiB] L3 input-path proof vs frozen receipt: {'arb_dv_only_bf16_L3': {'match_frozen_receipt_exact': True, 'max_delta': 0.0, 'my_max': 0.25, 'frozen_receipt_max': 0.25}, 'arb_dmlp_only_bf16_L3': {'match_frozen_receipt_exact': True, 'max_delta': 0.0, 'my_max': 0.125, 'frozen_receipt_max': 0.125}}
+[gate10][rss   7.20 GiB] L3 bitexact floor totals: {'n_elements_changed_by_transform': 168004096, 'n_bit_mismatch': 0, 'n_nan': 0, 'n_inf': 0, 'n_cast_to_inf_overflow': 0, 'n_underflow_to_zero': 0, 'n_value_mismatch': 0, 'n_strong_bf16_eq_orig_times_scale_mismatch': 0}
+[gate10][rss   7.20 GiB] L3 bitexact ceil totals: {'n_elements_changed_by_transform': 126776832, 'n_bit_mismatch': 0, 'n_nan': 0, 'n_inf': 0, 'n_cast_to_inf_overflow': 0, 'n_underflow_to_zero': 0, 'n_value_mismatch': 0, 'n_strong_bf16_eq_orig_times_scale_mismatch': 0}
+[gate10][rss   7.20 GiB] arm comparisons vs producer receipt: all_match=True
+[gate10][rss   7.20 GiB]   comb_floor_bf16_L0: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   comb_floor_fp32_L0: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   comb_ceil_bf16_L0: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   comb_ceil_fp32_L0: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   noop_bf16_L0: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   arb_combined_bf16_mustfail_L0: match=True my_max=1.875000e-01 producer_max=1.875000e-01 delta=0.000e+00
+[gate10][rss   7.20 GiB]   comb_floor_bf16_L3: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   comb_floor_fp32_L3: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   comb_ceil_bf16_L3: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   comb_ceil_fp32_L3: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   noop_bf16_L3: match=True my_max=0.000000e+00 producer_max=0.000000e+00 delta=0.000e+00
+[gate10][rss   7.20 GiB]   arb_combined_bf16_mustfail_L3: match=True my_max=2.500000e-01 producer_max=2.500000e-01 delta=0.000e+00
+[gate10][rss   7.20 GiB] count comparisons vs producer: {"layer0": {"d_v_floor": {"mine": 108, "producer": 108, "match": true}, "d_v_ceil": {"mine": 148, "producer": 148, "match": true}, "d_mlp_floor": {"mine": 12144, "producer": 12144, "match": true}, "d_mlp_ceil": {"mine": 7824, "producer": 7824, "match": true}, "d_v_n_d_lt1_eq1_gt1_mine": [108, 0, 148], "d_v_n_d_lt1_eq1_gt1_producer": [108, 0, 148], "d_mlp_n_d_lt1_eq1_gt1_mine": [12144, 0, 7824], "d
+[gate10][rss   7.20 GiB] three-mode recompute: 299 fields, mismatches=['peak_rss_bytes']
+[gate10][rss   7.20 GiB] wrote <TMP>/gate10_result_I-O-B.json; peak RSS 7.200 GiB; all arm comparisons match producer: True
+=== GATE10 ADVOCATE SUMMARY ===
+{
+  "all_arm_comparisons_match_producer": true,
+  "layer0_counts": {
+    "d_mlp_floor_ceil": {
+      "ceil": {
+        "exponents": [
+          0,
+          1
+        ],
+        "histogram": {
+          "1.0": 12144,
+          "2.0": 7824
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 7824
+      },
+      "floor": {
+        "exponents": [
+          -1,
+          0
+        ],
+        "histogram": {
+          "0.5": 12144,
+          "1.0": 7824
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 12144
+      },
+      "n_d_eq_1": 0,
+      "n_d_gt_1": 7824,
+      "n_d_lt_1": 12144
+    },
+    "d_v_floor_ceil": {
+      "ceil": {
+        "exponents": [
+          0,
+          1
+        ],
+        "histogram": {
+          "1.0": 108,
+          "2.0": 148
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 148
+      },
+      "floor": {
+        "exponents": [
+          -1,
+          0
+        ],
+        "histogram": {
+          "0.5": 108,
+          "1.0": 148
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 108
+      },
+      "n_d_eq_1": 0,
+      "n_d_gt_1": 148,
+      "n_d_lt_1": 108
+    }
+  },
+  "layer3_counts": {
+    "d_mlp_floor_ceil": {
+      "ceil": {
+        "exponents": [
+          0,
+          1
+        ],
+        "histogram": {
+          "1.0": 11575,
+          "2.0": 8393
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 8393
+      },
+      "floor": {
+        "exponents": [
+          -1,
+          0
+        ],
+        "histogram": {
+          "0.5": 11575,
+          "1.0": 8393
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 11575
+      },
+      "n_d_eq_1": 0,
+      "n_d_gt_1": 8393,
+      "n_d_lt_1": 11575
+    },
+    "d_v_floor_ceil": {
+      "ceil": {
+        "exponents": [
+          0,
+          1
+        ],
+        "histogram": {
+          "1.0": 123,
+          "2.0": 133
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 133
+      },
+      "floor": {
+        "exponents": [
+          -1,
+          0
+        ],
+        "histogram": {
+          "0.5": 123,
+          "1.0": 133
+        },
+        "n_exponent_clipped_hi": 0,
+        "n_exponent_clipped_lo": 0,
+        "n_nonidentity": 123
+      },
+      "n_d_eq_1": 0,
+      "n_d_gt_1": 133,
+      "n_d_lt_1": 123
+    }
+  },
+  "peak_rss_bytes": 7731249152,
+  "tag": "I-O-B",
+  "three_mode_recompute": {
+    "count_matches": true,
+    "integrity_equal_across_modes": true,
+    "mode_labels": [
+      "I-B",
+      "I-B-Werror",
+      "I-O-B"
+    ],
+    "mode_peak_rss": {
+      "I-B": 7162167296,
+      "I-B-Werror": 7161298944,
+      "I-O-B": 7189577728
+    },
+    "mode_started_utc": {
+      "I-B": "2026-12-20T08:24:07.038197+00:00",
+      "I-B-Werror": "2026-12-20T08:25:10.509835+00:00",
+      "I-O-B": "2026-12-20T08:24:42.610036+00:00"
+    },
+    "mode_statuses": {
+      "I-B": "PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A",
+      "I-B-Werror": "PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A",
+      "I-O-B": "PROBE_COMPLETE_ALL_REQUIRED_CHECKS_PASSED_EXPLORATORY_NOT_FROZEN_GATE_A"
+    },
+    "my_compared_field_count": 299,
+    "my_measurement_fields_match": true,
+    "my_measurement_mismatches": [],
+    "my_mismatch_fields": [
+      "peak_rss_bytes"
+    ],
+    "producer_all_fields_match": false,
+    "producer_declared_count": 299,
+    "producer_declared_mismatch_fields": [
+      "peak_rss_bytes"
+    ],
+    "producer_measurement_fields_match": true
+  }
+}

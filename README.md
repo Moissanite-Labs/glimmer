@@ -22,3 +22,8 @@ The original full BF16 gauge plan failed. A narrower exact-scaling probe was ind
 Model weights and large Hessian caches are not uploaded. `LARGE_ARTIFACTS.json` records their sizes and verification paths. Model revisions are pinned in the preregistration and `analyses/download-complete-2026-12-20.md`.
 
 Local home and temporary paths were redacted as `<PROJECT_ROOT>`, `<HOME>`, and `<TMP>`. Common token patterns were redacted where found. `HANDOFF_MANIFEST.json` preserves original and copied hashes. Restore the placeholders before running scripts that contain them. `HYGIENE_RECEIPT.json` records the actual publishing checks.
+
+
+## Latest research snapshot: 2026-12-20T16:16Z
+
+See [`updates/2026-12-20T1616Z/STATUS.md`](updates/2026-12-20T1616Z/STATUS.md) for the newest code, receipts, adversarial reviews, and exact r3-versus-r4 state. **The current arm runner is mid-edit and is not runnable or matched to the r3 plan. No fresh data or model outputs have run.**

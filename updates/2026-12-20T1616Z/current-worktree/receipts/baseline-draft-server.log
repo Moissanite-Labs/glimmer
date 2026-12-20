@@ -1,0 +1,44 @@
+0.00.046.439 I srv  llama_server: initializing ...
+0.00.046.448 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.104.237 I srv  init_listene: The UI is disabled
+0.00.104.243 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.104.300 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.107.240 I srv    load_model: loading model '<PROJECT_ROOT>/models/gguf-official/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
+0.00.633.027 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+0.00.648.692 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.00.802.801 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+0.00.803.422 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+0.01.728.817 I cmn          init: llama threadpool init, n_threads = 8
+0.01.885.758 I common_speculative_init_result: loading draft model '<PROJECT_ROOT>/models/gguf-official/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
+0.02.042.120 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+0.02.042.743 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+0.02.759.988 I srv    load_model: loaded multimodal model, '<PROJECT_ROOT>/models/gguf-official/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf'
+0.02.910.434 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.02.910.510 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.02.910.513 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00
+0.02.910.513 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5
+0.02.918.727 I init: DFlash target features via device buffer
+0.03.165.219 I srv    load_model: prompt sharing between slots is disabled: not supported with a sliding window, it needs --swa-full
+0.03.169.232 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.169.248 I srv  server_run_i: model loaded
+0.03.169.329 I srv  server_on_li: listening on http://localhost:8080
+0.05.095.196 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.05.095.223 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.487.899 I slot print_timing: id  0 | task 0 | prompt eval time =    1493.66 ms /   159 tokens (    9.39 ms per token,   106.45 tokens per second)
+0.07.487.903 I slot print_timing: id  0 | task 0 |        eval time =     898.99 ms /    30 tokens (   31.00 ms per token,    32.26 tokens per second)
+0.07.487.904 I slot print_timing: id  0 | task 0 |       total time =    2392.65 ms /   189 tokens
+0.07.487.904 I slot print_timing: id  0 | task 0 |    graphs reused =          2
+0.07.487.905 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.07.487.912 I slot print_timing: id  0 | task 0 | draft acceptance = 0.45455 (   25 accepted /    55 generated), mean len =  7.25
+0.07.487.939 I slot      release: id  0 | task 0 | stop processing: n_tokens = 188, truncated = 0
+0.07.492.288 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.871 (> 0.100 thold), f_keep = 0.793
+0.07.492.314 I slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+0.15.209.154 I slot print_timing: id  0 | task 8 | n_gen =    103, tg =  14.11 t/s, tg_3s =  14.25 t/s
+0.16.136.586 I slot print_timing: id  0 | task 8 | prompt eval time =     490.27 ms /    26 tokens (   18.86 ms per token,    53.03 tokens per second)
+0.16.136.591 I slot print_timing: id  0 | task 8 |        eval time =    8153.99 ms /   128 tokens (   64.20 ms per token,    15.58 tokens per second)
+0.16.136.592 I slot print_timing: id  0 | task 8 |       total time =    8644.26 ms /   154 tokens
+0.16.136.592 I slot print_timing: id  0 | task 8 |    graphs reused =         32
+0.16.136.592 I slot print_timing: id  0 | task 8 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.16.136.599 I slot print_timing: id  0 | task 8 | draft acceptance = 0.18623 (   92 accepted /   494 generated), mean len =  3.71
+0.16.136.631 I slot      release: id  0 | task 8 | stop processing: n_tokens = 298, truncated = 0
+0.16.145.823 I srv    operator(): operator(): cleaning up before exit...

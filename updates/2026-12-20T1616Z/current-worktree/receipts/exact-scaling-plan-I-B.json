@@ -1,0 +1,62 @@
+{
+  "details": {
+    "data_manifest_path": "prereg_exact_scaling_data_v2.json",
+    "plan_path": "prereg_exact_scaling_plan_v2.json",
+    "plan_sha256": "3b5df30eeebbf9d262e2b5151f0f105775dc8a7f0ccaebb8578c35eb2a51b068"
+  },
+  "environment": {
+    "created_utc": "2026-12-20T10:44:13.889901+00:00",
+    "executable": "<HOME>/.venv-muse-glimmer/bin/python",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pyarrow": "26.0.1",
+    "python": "3.12.15",
+    "sys_flags": {
+      "bytes_warning": 0,
+      "debug": 0,
+      "dev_mode": false,
+      "dont_write_bytecode": 1,
+      "hash_randomization": 1,
+      "ignore_environment": 1,
+      "inspect": 0,
+      "int_max_str_digits": 4300,
+      "interactive": 0,
+      "isolated": 1,
+      "n_fields": 18,
+      "n_sequence_fields": 18,
+      "n_unnamed_fields": 0,
+      "no_site": 0,
+      "no_user_site": 1,
+      "optimize": 0,
+      "quiet": 0,
+      "safe_path": true,
+      "utf8_mode": 0,
+      "verbose": 0,
+      "warn_default_encoding": 0
+    },
+    "sys_warnoptions": []
+  },
+  "measurement": {
+    "arm_selection_semantics_verified": true,
+    "data_manifest_absent": true,
+    "evidence_files_verified": 14,
+    "fresh_data_root_absent": true,
+    "held_out_files_hashed_only": 29,
+    "held_out_prompt_contents_parsed_as_model_inputs": false,
+    "held_out_used_for_arm_selection": false,
+    "mode": "plan",
+    "model_integrity_files_verified": 3,
+    "parent_files_hashed": 68,
+    "parent_preregistration_sha256": "b4b4e32e37a7f21e38a626900d74856e820acc9248e7a9177ff18078f1449340",
+    "parent_source_files_verified": 440,
+    "plan_sha256": "3b5df30eeebbf9d262e2b5151f0f105775dc8a7f0ccaebb8578c35eb2a51b068",
+    "plan_sha256_argument_checked": true,
+    "schema": "muse-glimmer-15-exact-scaling-verifier-measurement-v2",
+    "script_files_verified": 3,
+    "status": "PASS",
+    "supporting_script_files_verified": 1,
+    "tokenizer_sha256": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+  },
+  "mode_label": "I-B",
+  "schema": "muse-glimmer-15-exact-scaling-verifier-receipt-v2",
+  "status": "PASS"
+}

@@ -1,0 +1,54 @@
+{
+  "artifact_overhead_status": "NOT_MEASURED",
+  "axis_keyword_rejected": true,
+  "bf16_affine_overhead_bpw_exact": "1/2",
+  "bf16_probe": {
+    "biases_dtype": "bfloat16",
+    "biases_shape": [
+      130,
+      4
+    ],
+    "dequantized_finite": true,
+    "input_dtype": "bfloat16",
+    "packed_dtype": "uint32",
+    "packed_shape": [
+      130,
+      64
+    ],
+    "scales_dtype": "bfloat16",
+    "scales_shape": [
+      130,
+      4
+    ]
+  },
+  "bits": 8,
+  "fp32_affine_overhead_bpw_exact": "1",
+  "fp32_probe": {
+    "biases_dtype": "float32",
+    "biases_shape": [
+      130,
+      4
+    ],
+    "dequantized_finite": true,
+    "input_dtype": "float32",
+    "packed_dtype": "uint32",
+    "packed_shape": [
+      130,
+      64
+    ],
+    "scales_dtype": "float32",
+    "scales_shape": [
+      130,
+      4
+    ]
+  },
+  "group_size": 64,
+  "guard_mutation_coverage": "NOT_SHOWN",
+  "invalid_last_dimension_rejected": true,
+  "mlx_version": "0.33.0",
+  "scope": "SYNTHETIC_FORMAT_PROBE_ONLY_NOT_MODEL_VERIFICATION",
+  "seed": 20261220,
+  "status": "PASS"
+}
+OUTPUT_SHA256_NO_TRAILING_NEWLINE=746b0164e253abc5774cd2151542a67cc0f0a2d0939783070addae62e0b13482
+THREE_MODE_PARITY_PASS=1

@@ -1,0 +1,7 @@
+commit=cd2112da81ab533ee19315bb1dc94c128f368a44
+server=<PROJECT_ROOT>/llama.cpp/build/bin/llama-server
+bench=<PROJECT_ROOT>/llama.cpp/build/bin/llama-bench
+version: 1.2.0-dev (build 1, commit cd2112d)
+built with AppleClang 21.0.0.21000334 for Darwin arm64
+version: 1.2.0-dev (build 1, commit cd2112d)
+built with AppleClang 21.0.0.21000334 for Darwin arm64

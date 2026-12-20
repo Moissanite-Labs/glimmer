@@ -1,0 +1,102 @@
+[     0.0s][peak  0.397 GiB] === layer-0 frozen-text calibration/Hessian pilot starting ===
+[     0.0s][peak  0.397 GiB] python=3.12.15 mlx=0.33.0 numpy=2.5.5 torch=2.16.0 platform=macOS-27.2.1-arm64-arm-64bit
+[     0.0s][peak  0.397 GiB] mx.default_device=Device(gpu, 0) metal_available=True
+[     0.0s][peak  0.405 GiB] prereg verified: tokenizer + wikitext.jsonl SHA-256 match (data not yet read)
+[     0.4s][peak  0.700 GiB] 16 frozen passages tokenized; all token counts match frozen rows; N=1384
+[     0.4s][peak  0.701 GiB] located 12 layer-0 tensors + embed_tokens in ['model-00002-of-00012.safetensors']
+[     2.0s][peak  5.712 GiB] embed_tokens full key loaded via safe_open handoff: (202048, 6656) sha256=629fb9df82150286...
+[     2.1s][peak  5.712 GiB] embed handoff spot-check exact on 32 re-read rows; gathering 514 rows
+[     2.7s][peak  5.712 GiB] strict-loaded 12 real BF16 tensors into the single real DecoderLayer (layer 0)
+[     3.0s][peak  5.712 GiB] all 12 tensors verified BF16 + exact vs independent fresh safe_open re-read
+[     3.1s][peak  5.712 GiB] passage source_row=3 tokens=166 mask=causal parity exact (max_abs_diff=0.0)
+[     3.2s][peak  5.712 GiB] passage source_row=7 tokens=169 mask=causal parity exact (max_abs_diff=0.0)
+[     3.2s][peak  5.712 GiB] passage source_row=8 tokens=82 mask=causal parity exact (max_abs_diff=0.0)
+[     3.3s][peak  5.712 GiB] passage source_row=9 tokens=71 mask=causal parity exact (max_abs_diff=0.0)
+[     3.3s][peak  5.712 GiB] passage source_row=10 tokens=62 mask=causal parity exact (max_abs_diff=0.0)
+[     3.3s][peak  5.712 GiB] passage source_row=11 tokens=32 mask=causal parity exact (max_abs_diff=0.0)
+[     3.3s][peak  5.712 GiB] passage source_row=12 tokens=42 mask=causal parity exact (max_abs_diff=0.0)
+[     3.4s][peak  5.712 GiB] passage source_row=13 tokens=34 mask=causal parity exact (max_abs_diff=0.0)
+[     3.4s][peak  5.712 GiB] passage source_row=17 tokens=129 mask=causal parity exact (max_abs_diff=0.0)
+[     3.5s][peak  5.712 GiB] passage source_row=18 tokens=159 mask=causal parity exact (max_abs_diff=0.0)
+[     3.6s][peak  5.712 GiB] passage source_row=22 tokens=95 mask=causal parity exact (max_abs_diff=0.0)
+[     3.6s][peak  5.712 GiB] passage source_row=23 tokens=114 mask=causal parity exact (max_abs_diff=0.0)
+[     3.6s][peak  5.712 GiB] passage source_row=24 tokens=62 mask=causal parity exact (max_abs_diff=0.0)
+[     3.7s][peak  5.712 GiB] passage source_row=28 tokens=72 mask=causal parity exact (max_abs_diff=0.0)
+[     3.7s][peak  5.712 GiB] passage source_row=29 tokens=41 mask=causal parity exact (max_abs_diff=0.0)
+[     3.7s][peak  5.712 GiB] passage source_row=30 tokens=54 mask=causal parity exact (max_abs_diff=0.0)
+[     3.8s][peak  5.712 GiB] all 16 passages parity-exact; assembled FP32 tap matrices, N=1384
+[     3.8s][peak  5.712 GiB] created output dir <PROJECT_ROOT>/quant/calibration-layer0-text
+[     4.0s][peak  5.712 GiB] tap A: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[     4.3s][peak  5.712 GiB] tap A: verified in 0.3s sha256=c4b43a04c4f3d8bc... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.075e-05 f64_ref_max_rel_block=8.566e-07
+[     4.5s][peak  5.712 GiB] tap B: H 4096x4096 FP32 written in 0.1s (67108992 bytes)
+[     4.6s][peak  5.712 GiB] tap B: verified in 0.1s sha256=012311fecd1917e6... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=4.767e-07 f64_ref_max_rel_block=6.855e-07
+[     4.8s][peak  5.712 GiB] tap C: H 6656x6656 FP32 written in 0.2s (177209472 bytes)
+[     5.1s][peak  5.712 GiB] tap C: verified in 0.3s sha256=9f3e9013eeceb62d... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.303e-05 f64_ref_max_rel_block=9.814e-07
+[     6.9s][peak  5.712 GiB] tap D: H 19968x19968 FP32 written in 1.7s (1594884224 bytes)
+[    10.4s][peak  5.712 GiB] tap D: verified in 3.5s sha256=80bd6a448533b8b3... finite=True sym_max_abs=0.000e+00 f64_ref_max_abs=1.172e-05 f64_ref_max_rel_block=4.547e-07
+=== PILOT SUMMARY ===
+{
+  "N": 1384,
+  "output_dir": "<PROJECT_ROOT>/quant/calibration-layer0-text",
+  "parity_all_exact": true,
+  "parity_max_abs_diff": 0.0,
+  "peak_rss_bytes": 6133055488,
+  "peak_rss_limit_bytes": 8589934592,
+  "receipt": "<PROJECT_ROOT>/receipts/calibrate-layer0-text.json",
+  "status": "PASS_CALIBRATION_PILOT_ONLY",
+  "taps": {
+    "A": {
+      "H_bytes": 177209472,
+      "H_sha256": "c4b43a04c4f3d8bc5ced7ea05cc5a1539cb12a3fa2c1a2f8544e30f55ef44a54",
+      "H_shape": [
+        6656,
+        6656
+      ],
+      "N": 1384,
+      "finite": true,
+      "float64_ref_max_abs_diff": 1.0753080330161424e-05,
+      "float64_ref_max_rel_diff_block_scale": 8.566116683041123e-07,
+      "symmetry_max_abs": 0.0
+    },
+    "B": {
+      "H_bytes": 67108992,
+      "H_sha256": "012311fecd1917e65b0ba045050ed4a618c6eb469a4feb03cd270b5bd9f464e9",
+      "H_shape": [
+        4096,
+        4096
+      ],
+      "N": 1384,
+      "finite": true,
+      "float64_ref_max_abs_diff": 4.7668411073953365e-07,
+      "float64_ref_max_rel_diff_block_scale": 6.85471228702139e-07,
+      "symmetry_max_abs": 0.0
+    },
+    "C": {
+      "H_bytes": 177209472,
+      "H_sha256": "9f3e9013eeceb62d2e839da16b309cd0a2cb5f1f85d41def170fedc12906025e",
+      "H_shape": [
+        6656,
+        6656
+      ],
+      "N": 1384,
+      "finite": true,
+      "float64_ref_max_abs_diff": 1.3030061172258911e-05,
+      "float64_ref_max_rel_diff_block_scale": 9.814497125008694e-07,
+      "symmetry_max_abs": 0.0
+    },
+    "D": {
+      "H_bytes": 1594884224,
+      "H_sha256": "80bd6a448533b8b3945ec0a1731e3f528ec3aade815aec0a4be9afe5d6fb87cc",
+      "H_shape": [
+        19968,
+        19968
+      ],
+      "N": 1384,
+      "finite": true,
+      "float64_ref_max_abs_diff": 1.1723067835589518e-05,
+      "float64_ref_max_rel_diff_block_scale": 4.547149912337506e-07,
+      "symmetry_max_abs": 0.0
+    }
+  }
+}
+[    10.5s][peak  5.712 GiB] === PASS_CALIBRATION_PILOT_ONLY ===

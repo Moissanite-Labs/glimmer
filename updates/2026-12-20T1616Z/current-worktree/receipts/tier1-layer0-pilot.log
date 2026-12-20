@@ -1,0 +1,7 @@
+{
+  "output_bytes": 517410816,
+  "peak_rss_bytes": 2553724928,
+  "pilot_effective_bpw": 8.55322660505034,
+  "receipt": "<PROJECT_ROOT>/receipts/tier1-layer0-pilot.json",
+  "status": "PASS_PILOT_FORMAT_ONLY_NOT_TIER1_ALLOCATION"
+}

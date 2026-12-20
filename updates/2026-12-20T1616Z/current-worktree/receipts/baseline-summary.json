@@ -1,0 +1,57 @@
+{
+  "acceptance_log": "receipts/baseline-draft-acceptance.log",
+  "bench": {
+    "generation_tokens": 128,
+    "prompt_tokens": 512,
+    "receipt": "receipts/baseline-bench.json",
+    "repetitions": 3
+  },
+  "context_tokens": 32768,
+  "dflash_greedy_exact_match": true,
+  "dflash_speedup": 1.450263668494034,
+  "draft_coding_timings": {
+    "cache_n": 145,
+    "draft_n": 494,
+    "draft_n_accepted": 92,
+    "predicted_ms": 8153.989,
+    "predicted_n": 128,
+    "predicted_per_second": 15.575198838261862,
+    "predicted_per_token_ms": 64.20463779527559,
+    "prompt_ms": 490.27,
+    "prompt_n": 26,
+    "prompt_per_second": 53.03200277398168,
+    "prompt_per_token_ms": 18.85653846153846
+  },
+  "llama_bench_path": "<PROJECT_ROOT>/llama.cpp/build/bin/llama-bench",
+  "llama_server_path": "<PROJECT_ROOT>/llama.cpp/build/bin/llama-server",
+  "llama_server_version": "version: 1.2.0-dev (build 1, commit cd2112d)\nbuilt with AppleClang 21.0.0.21000334 for Darwin arm64",
+  "model_files": {
+    "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": {
+      "bytes": 15686273440,
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+    },
+    "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": {
+      "bytes": 1883980192,
+      "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+    },
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf": {
+      "bytes": 1664293760,
+      "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"
+    }
+  },
+  "plain_coding_timings": {
+    "cache_n": 145,
+    "predicted_ms": 11825.434,
+    "predicted_n": 128,
+    "predicted_per_second": 10.739563554284773,
+    "predicted_per_token_ms": 93.11365354330708,
+    "prompt_ms": 512.204,
+    "prompt_n": 26,
+    "prompt_per_second": 50.76102490413976,
+    "prompt_per_token_ms": 19.700153846153846
+  },
+  "schema": "muse-glimmer-baseline-v1",
+  "telemetry": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+  "vision_expected_code_present": false,
+  "vision_response": ""
+}

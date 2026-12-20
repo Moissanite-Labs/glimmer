@@ -1,0 +1,11 @@
+{
+  "informational_environment_and_timestamps_ignored": true,
+  "measurement_mode": "plan",
+  "measurement_sha256": "98cd78d6ac7a59f7d586427fff0342f14f049327e3600bf6107d2ee8f2446c9e",
+  "measurements_identical": true,
+  "mode": "compare",
+  "plan_sha256": "3b5df30eeebbf9d262e2b5151f0f105775dc8a7f0ccaebb8578c35eb2a51b068",
+  "receipt_count": 3,
+  "schema": "muse-glimmer-15-exact-scaling-verifier-measurement-v2",
+  "status": "PASS"
+}

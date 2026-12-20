@@ -1,0 +1,64 @@
+{
+  "details": {
+    "compare_mode_labels": [
+      "I-B",
+      "I-O-B",
+      "I-B-Werror"
+    ],
+    "compare_receipt_paths": [
+      "receipts/exact-scaling-plan-I-B.json",
+      "receipts/exact-scaling-plan-I-O-B.json",
+      "receipts/exact-scaling-plan-I-B-Werror.json"
+    ],
+    "compare_receipt_sha256": [
+      "1a245cd930ceb8403308823723f4043ea9e6efb55aa236f144520fefaa5c8c4d",
+      "d8b3fc49fa078a0982045bfe40a65133d40780c4e4672a2673a07b604dc039d7",
+      "84299240d1e40414b91bc74328f66d7d74af2a9152df0dd6303a2ae7c3e9e65d"
+    ]
+  },
+  "environment": {
+    "created_utc": "2026-12-20T10:44:14.829934+00:00",
+    "executable": "<HOME>/.venv-muse-glimmer/bin/python",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pyarrow": "26.0.1",
+    "python": "3.12.15",
+    "sys_flags": {
+      "bytes_warning": 0,
+      "debug": 0,
+      "dev_mode": false,
+      "dont_write_bytecode": 1,
+      "hash_randomization": 1,
+      "ignore_environment": 1,
+      "inspect": 0,
+      "int_max_str_digits": 4300,
+      "interactive": 0,
+      "isolated": 1,
+      "n_fields": 18,
+      "n_sequence_fields": 18,
+      "n_unnamed_fields": 0,
+      "no_site": 0,
+      "no_user_site": 1,
+      "optimize": 0,
+      "quiet": 0,
+      "safe_path": true,
+      "utf8_mode": 0,
+      "verbose": 0,
+      "warn_default_encoding": 0
+    },
+    "sys_warnoptions": []
+  },
+  "measurement": {
+    "informational_environment_and_timestamps_ignored": true,
+    "measurement_mode": "plan",
+    "measurement_sha256": "98cd78d6ac7a59f7d586427fff0342f14f049327e3600bf6107d2ee8f2446c9e",
+    "measurements_identical": true,
+    "mode": "compare",
+    "plan_sha256": "3b5df30eeebbf9d262e2b5151f0f105775dc8a7f0ccaebb8578c35eb2a51b068",
+    "receipt_count": 3,
+    "schema": "muse-glimmer-15-exact-scaling-verifier-measurement-v2",
+    "status": "PASS"
+  },
+  "mode_label": "I-B",
+  "schema": "muse-glimmer-15-exact-scaling-verifier-receipt-v2",
+  "status": "PASS"
+}

@@ -1,0 +1,65 @@
+{
+  "details": {
+    "compare_mode_labels": [
+      "I-B",
+      "I-O-B",
+      "I-B-Werror"
+    ],
+    "compare_receipt_paths": [
+      "receipts/exact-scaling-plan-r2-I-B.json",
+      "receipts/exact-scaling-plan-r2-I-O-B.json",
+      "receipts/exact-scaling-plan-r2-I-B-Werror.json"
+    ],
+    "compare_receipt_sha256": [
+      "b7823b207677ec25d7f2904ef98b00681d81f1c895b1e4c5748f7bb1a7cf14cf",
+      "da6623765844f04f4bb56d0e5bee71f0de92628f8ab481ed8f46dcb0327a671d",
+      "76027b17f26bd55708bd92f3af10b31a8f177a8a6d2409e49b801d85d22d42eb"
+    ]
+  },
+  "environment": {
+    "created_utc": "2026-12-20T11:12:16.500522+00:00",
+    "executable": "<HOME>/.venv-muse-glimmer/bin/python",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pyarrow": "26.0.1",
+    "python": "3.12.15",
+    "sys_flags": {
+      "bytes_warning": 0,
+      "debug": 0,
+      "dev_mode": false,
+      "dont_write_bytecode": 1,
+      "hash_randomization": 1,
+      "ignore_environment": 1,
+      "inspect": 0,
+      "int_max_str_digits": 4300,
+      "interactive": 0,
+      "isolated": 1,
+      "n_fields": 18,
+      "n_sequence_fields": 18,
+      "n_unnamed_fields": 0,
+      "no_site": 0,
+      "no_user_site": 1,
+      "optimize": 0,
+      "quiet": 0,
+      "safe_path": true,
+      "utf8_mode": 0,
+      "verbose": 0,
+      "warn_default_encoding": 0
+    },
+    "sys_warnoptions": [],
+    "tokenizers": "0.23.3"
+  },
+  "measurement": {
+    "informational_environment_and_timestamps_ignored": true,
+    "measurement_mode": "plan",
+    "measurement_sha256": "dfc19c07e96b5f8dad7f78b2ebba7c7451136656fc0aef778f35c484cdfae162",
+    "measurements_identical": true,
+    "mode": "compare",
+    "plan_sha256": "80360b25e77a596895ba435c4fb6f60f9d2cf03d03c48e86ac595433ba92c96c",
+    "receipt_count": 3,
+    "schema": "muse-glimmer-15-exact-scaling-verifier-measurement-v2",
+    "status": "PASS"
+  },
+  "mode_label": "I-B",
+  "schema": "muse-glimmer-15-exact-scaling-verifier-receipt-v2",
+  "status": "PASS"
+}

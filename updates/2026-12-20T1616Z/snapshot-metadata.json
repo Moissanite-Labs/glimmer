@@ -1,0 +1,25 @@
+{
+  "arm_selection_output_absent": true,
+  "current_arm_sha256": "9e4495fec478540d0dad87f503e0651f440c29499004dc525773be59ba2145ee",
+  "current_state": "R4_WORK_IN_PROGRESS_NOT_RUNNABLE",
+  "data_manifest_absent": true,
+  "data_verification_receipt_absent": true,
+  "excluded_from_new_snapshot": [
+    "model weights and large binary artifacts",
+    "quant and Hessian caches",
+    "eval/data source and held-out payloads (preserved in earlier root handoff)",
+    "receipts/failed-homebrew-baseline-bench.json and .log (already in earlier root handoff; local JSON unchanged)",
+    "__pycache__ and bytecode files"
+  ],
+  "fresh_data_root_absent": true,
+  "github_base_commit": "965ad2ca9a33b991ce17a721a728e06e939340de",
+  "github_repository": "Moissanite-Labs/siliglimmer",
+  "local_source_head": "1da00e02dd323ae68f129e0e1df368428deaeb1b",
+  "model_outputs_absent": true,
+  "r3_arm_sha256": "62fa3b8883bd1f4a5d02b98e76c4b89d3f42e3f44b80b9032ad076597166ebbd",
+  "r3_plan_sha256": "9cdc0dd3f23b32e9d30d4f4862ca0bc43417bca2770a2fd52844fe3ee1d943ba",
+  "redaction_note": "Original hashes refer to pre-redaction bytes. Published hashes refer to redacted copies. Receipt chains must be analyzed using ORIGINAL_SHA256SUMS.txt and MANIFEST.json.",
+  "root_readme_original_sha256": "9211fb896b2598bdf62f52ccf5fdb05d93b13cc6a979d2dd26045ebf1c3f72ca",
+  "root_readme_published_sha256": "5aacb511e35d162cf8f4baea2b6f66c32e8acfc1bdbb7b4fed70cafa8c7fe583",
+  "snapshot_utc": "2026-12-20T16:15:59.698Z"
+}

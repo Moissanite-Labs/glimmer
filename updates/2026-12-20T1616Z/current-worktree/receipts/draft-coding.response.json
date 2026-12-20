@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "content": "```c\n#define _POSIX_C_SOURCE 200809L\n#include <stddef.h>\n#include <stdint.h>\n#include <stdbool.h>\n#include <stdlib.h>\n#include <string.h>\n#include <errno.h>\n\ntypedef struct {\n    uint8_t",
+        "reasoning_content": "Implement zero-copy ring buffer in C11 with explicit overflow guards. Return only code.\n\nNeed provide code only. Probably header + implementation? Single file? Provide C11 code.\n\nZero-copy: get pointer to write/read slot, commit.\n\nOverflow guards: check capacity, head/tail, full/empty, bounds.\n\nReturn only code.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797741960,
+  "id": "chatcmpl-2dtot3C1KEvhLzPdTxY5y0d95r4unoUE",
+  "model": "<PROJECT_ROOT>/models/gguf-official/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+  "object": "chat.completion",
+  "system_fingerprint": "b1-cd2112d",
+  "timings": {
+    "cache_n": 145,
+    "draft_n": 494,
+    "draft_n_accepted": 92,
+    "predicted_ms": 8153.989,
+    "predicted_n": 128,
+    "predicted_per_second": 15.575198838261862,
+    "predicted_per_token_ms": 64.20463779527559,
+    "prompt_ms": 490.27,
+    "prompt_n": 26,
+    "prompt_per_second": 53.03200277398168,
+    "prompt_per_token_ms": 18.85653846153846
+  },
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 171,
+    "prompt_tokens_details": {
+      "cached_tokens": 145
+    },
+    "total_tokens": 299
+  }
+}

@@ -1,0 +1,81 @@
+
+=== Downloading meta-models/Muse-Glimmer-1.5-30B at 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa ===
+<PROJECT_ROOT>/models/bf16
+{"repo_id": "meta-models/Muse-Glimmer-1.5-30B", "repo_type": "model", "checked": 24, "path": "<PROJECT_ROOT>/models/bf16"}
+repository=meta-models/Muse-Glimmer-1.5-30B
+revision=4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa
+<PROJECT_ROOT>/models/bf16/.gitattributes 1570 bytes
+<PROJECT_ROOT>/models/bf16/chat_template.jinja 17034 bytes
+<PROJECT_ROOT>/models/bf16/config.json 5179 bytes
+<PROJECT_ROOT>/models/bf16/generation_config.json 178 bytes
+<PROJECT_ROOT>/models/bf16/GETTING_STARTED.md 7707 bytes
+<PROJECT_ROOT>/models/bf16/LICENSE 11358 bytes
+<PROJECT_ROOT>/models/bf16/model-00001-of-00012.safetensors 2689663104 bytes
+<PROJECT_ROOT>/models/bf16/model-00002-of-00012.safetensors 5157085800 bytes
+<PROJECT_ROOT>/models/bf16/model-00003-of-00012.safetensors 5275714584 bytes
+<PROJECT_ROOT>/models/bf16/model-00004-of-00012.safetensors 5105266576 bytes
+<PROJECT_ROOT>/models/bf16/model-00005-of-00012.safetensors 5105266600 bytes
+<PROJECT_ROOT>/models/bf16/model-00006-of-00012.safetensors 5275714656 bytes
+<PROJECT_ROOT>/models/bf16/model-00007-of-00012.safetensors 5105266600 bytes
+<PROJECT_ROOT>/models/bf16/model-00008-of-00012.safetensors 5105266600 bytes
+<PROJECT_ROOT>/models/bf16/model-00009-of-00012.safetensors 5275714656 bytes
+<PROJECT_ROOT>/models/bf16/model-00010-of-00012.safetensors 5105266600 bytes
+<PROJECT_ROOT>/models/bf16/model-00011-of-00012.safetensors 5105266600 bytes
+<PROJECT_ROOT>/models/bf16/model-00012-of-00012.safetensors 5247940376 bytes
+<PROJECT_ROOT>/models/bf16/model.safetensors.index.json 132636 bytes
+<PROJECT_ROOT>/models/bf16/processor_config.json 1119 bytes
+<PROJECT_ROOT>/models/bf16/README.md 17412 bytes
+<PROJECT_ROOT>/models/bf16/tokenizer_config.json 79967 bytes
+<PROJECT_ROOT>/models/bf16/tokenizer.json 28129897 bytes
+<PROJECT_ROOT>/models/bf16/USAGE_POLICY.md 5238 bytes
+
+=== Downloading meta-models/Muse-Glimmer-1.5-30B-assistant at f8417c127ef82fd30337acd210ea2a89c9f9f65c ===
+<PROJECT_ROOT>/models/assistant-bf16
+{"repo_id": "meta-models/Muse-Glimmer-1.5-30B-assistant", "repo_type": "model", "checked": 6, "path": "<PROJECT_ROOT>/models/assistant-bf16"}
+repository=meta-models/Muse-Glimmer-1.5-30B-assistant
+revision=f8417c127ef82fd30337acd210ea2a89c9f9f65c
+<PROJECT_ROOT>/models/assistant-bf16/.gitattributes 1519 bytes
+<PROJECT_ROOT>/models/assistant-bf16/config.json 1173 bytes
+<PROJECT_ROOT>/models/assistant-bf16/LICENSE 11358 bytes
+<PROJECT_ROOT>/models/assistant-bf16/model.safetensors 5544328424 bytes
+<PROJECT_ROOT>/models/assistant-bf16/README.md 17551 bytes
+<PROJECT_ROOT>/models/assistant-bf16/USAGE_POLICY.md 5238 bytes
+
+=== Downloading meta-models/Muse-Glimmer-1.5-30B-INT4 at a40eef960bfbb0afd41ced4ba1fc168f46d968bf ===
+<PROJECT_ROOT>/models/int4
+{"repo_id": "meta-models/Muse-Glimmer-1.5-30B-INT4", "repo_type": "model", "checked": 17, "path": "<PROJECT_ROOT>/models/int4"}
+repository=meta-models/Muse-Glimmer-1.5-30B-INT4
+revision=a40eef960bfbb0afd41ced4ba1fc168f46d968bf
+<PROJECT_ROOT>/models/int4/.gitattributes 1570 bytes
+<PROJECT_ROOT>/models/int4/chat_template.jinja 17034 bytes
+<PROJECT_ROOT>/models/int4/config.json 5428 bytes
+<PROJECT_ROOT>/models/int4/generation_config.json 178 bytes
+<PROJECT_ROOT>/models/int4/LICENSE 11358 bytes
+<PROJECT_ROOT>/models/int4/model-00001-of-00004.safetensors 5365367904 bytes
+<PROJECT_ROOT>/models/int4/model-00002-of-00004.safetensors 5325425088 bytes
+<PROJECT_ROOT>/models/int4/model-00003-of-00004.safetensors 3674087016 bytes
+<PROJECT_ROOT>/models/int4/model-00004-of-00004.safetensors 1655356584 bytes
+<PROJECT_ROOT>/models/int4/model.safetensors.index.json 270425 bytes
+<PROJECT_ROOT>/models/int4/packed_quant_config.json 4524 bytes
+<PROJECT_ROOT>/models/int4/processor_config.json 1119 bytes
+<PROJECT_ROOT>/models/int4/qat_quantization_spec.json 4856 bytes
+<PROJECT_ROOT>/models/int4/README.md 17727 bytes
+<PROJECT_ROOT>/models/int4/tokenizer_config.json 79967 bytes
+<PROJECT_ROOT>/models/int4/tokenizer.json 28129897 bytes
+<PROJECT_ROOT>/models/int4/USAGE_POLICY.md 5238 bytes
+
+=== Downloading meta-models/Muse-Glimmer-1.5-30B-INT4-assistant at 1966a87abdb368b106ae19d1382667ecf6d0b928 ===
+<PROJECT_ROOT>/models/assistant-int4
+{"repo_id": "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant", "repo_type": "model", "checked": 8, "path": "<PROJECT_ROOT>/models/assistant-int4"}
+repository=meta-models/Muse-Glimmer-1.5-30B-INT4-assistant
+revision=1966a87abdb368b106ae19d1382667ecf6d0b928
+<PROJECT_ROOT>/models/assistant-int4/.gitattributes 1519 bytes
+<PROJECT_ROOT>/models/assistant-int4/config.json 1356 bytes
+<PROJECT_ROOT>/models/assistant-int4/LICENSE 11358 bytes
+<PROJECT_ROOT>/models/assistant-int4/model.safetensors 1750416504 bytes
+<PROJECT_ROOT>/models/assistant-int4/model.safetensors.index.json 10047 bytes
+<PROJECT_ROOT>/models/assistant-int4/packed_quant_config.json 1503 bytes
+<PROJECT_ROOT>/models/assistant-int4/README.md 17585 bytes
+<PROJECT_ROOT>/models/assistant-int4/USAGE_POLICY.md 5238 bytes
+
+Remaining official downloads and verification: PASS

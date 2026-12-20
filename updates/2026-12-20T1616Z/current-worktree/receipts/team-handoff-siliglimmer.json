@@ -1,0 +1,86 @@
+{
+  "schema": "team-handoff-receipt/v1",
+  "generated_at": "2026-12-20T09:25:28.870Z",
+  "status": "PUBLISHED_AND_READ_BACK",
+  "target": {
+    "repository": "https://github.com/Moissanite-Labs/siliglimmer",
+    "branch": "main",
+    "base_commit": "05a12cefcb02e3ff5d0d48b04fe5d11844467a87",
+    "commit": "965ad2ca9a33b991ce17a721a728e06e939340de",
+    "commit_url": "https://github.com/Moissanite-Labs/siliglimmer/commit/965ad2ca9a33b991ce17a721a728e06e939340de",
+    "remote_head_verified": true
+  },
+  "source": {
+    "project": "muse-glimmer-15",
+    "head": "1da00e02dd323ae68f129e0e1df368428deaeb1b",
+    "receipt": "receipts/team-handoff-siliglimmer.json"
+  },
+  "payload": {
+    "tracked_files": 289,
+    "payload_files_excluding_manifest_and_hygiene": 287,
+    "first_copy_files": 235,
+    "lead_added_files": 52,
+    "payload_copied_bytes": 8489592,
+    "payload_original_bytes": 8492185,
+    "ignored_log_files_included": 27,
+    "large_model_and_quant_artifacts_uploaded": false,
+    "large_artifact_record": "LARGE_ARTIFACTS.json"
+  },
+  "manifest": {
+    "path": "HANDOFF_MANIFEST.json",
+    "schema": "raw-handoff-manifest/v4",
+    "bytes": 297272,
+    "sha256": "6cf81f09cedc17ac3726f150ca8adb4429a1f8473be8a60d569659525471d252",
+    "summary_sha256": "ddc057d23f963b0c86376d88b95511c32f86c64a966d60919bb6e02322384c14",
+    "hygiene_receipt_sha256": "dd8aee460dfb91f97348818b1816a2b4820189c5ff2a9e92d6a31c598e028dae",
+    "remote_readback_exact": true
+  },
+  "history_repair": {
+    "status": "REBUILT_BEFORE_PUSH",
+    "pre_repair_manifest_sha256": "63b296702a1f3ebc8dbe6b6ac9cb2373d299b11c2ab36f15ae24e913507aa6a2",
+    "pre_repair_record_count": 287,
+    "complete_prior_links": 287,
+    "source_project_original_hashes": 235,
+    "reference_pin_original_hashes": 27,
+    "recovered_lead_records_validated": 26,
+    "generated_metadata_uses_pre_repair_history": true,
+    "note": "The earlier finalizer ignored the path field and collapsed prior-history lookup. Original evidence hashes were rebuilt from source bytes, reference pins, and validated recovered records. Prior copied hashes link to the immediate pre-repair manifest; unavailable first-copy copied hashes were not invented."
+  },
+  "verification": {
+    "independent_status": "PASS",
+    "modalities": [
+      "python3 -I -B",
+      "python3 -I -O -B",
+      "python3 -I -B -W error"
+    ],
+    "mode_outputs_identical": true,
+    "mode_output_sha256": "ffe79ef678cf57efce83098a34f397f44ed8e2dd491392135eec1c72e59464ac",
+    "payload_paths_and_copied_hashes": "PASS",
+    "source_original_hashes": "PASS",
+    "reference_pins": "PASS",
+    "recovered_original_hashes": "PASS",
+    "json_jsonl_and_python_ast": "PASS",
+    "residual_paths_crlf_oversize_and_cache_scan": "PASS",
+    "exact_credential_issues": 0,
+    "broad_identifier_warnings_reviewed": [
+      "reference/readmes/silikernels.md",
+      "reference/sili-vertical/muse_sili_v5_hf_packer.py"
+    ],
+    "prose_checks": "PASS",
+    "prose_duplicate_checks": "PASS",
+    "hygiene_issue_fields": []
+  },
+  "intentional_failed_artifact": {
+    "path": "receipts/failed-homebrew-baseline-bench.json",
+    "bytes": 2,
+    "sha256": "95d2b1934931691669cc35a87619518015336213dda0a60fe1b09f9b8e3e993d",
+    "preserved_unchanged": true,
+    "valid_json": false
+  },
+  "scope_limits": [
+    "Raw work copy with repository structure left for later.",
+    "No model weights or large quant/Hessian artifacts were uploaded.",
+    "No full Tier 1 build, fine-tuning, fresh calibration, Pareto, DRQ, or NVIDIA 3080 run is claimed.",
+    "The exact-scaling result remains exploratory and is not a frozen Gate A pass or a quality result."
+  ]
+}

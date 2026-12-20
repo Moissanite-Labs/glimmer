@@ -1,0 +1,260 @@
+[     0.0s][peak  0.376 GiB] === LIVE GATE A GAUGE PARITY HARNESS (layers 0 and 3) ===
+[     0.0s][peak  0.376 GiB] python=3.12.15 mlx=0.33.0 numpy=2.5.5 torch=2.16.0 platform=macOS-27.2.1-arm64-arm-64bit
+[     0.0s][peak  0.376 GiB] mx.default_device=Device(gpu, 0) metal=True
+[     0.0s][peak  0.384 GiB] prereg verified: tokenizer + wikitext SHA-256 match (data not yet read)
+[     1.1s][peak  0.386 GiB] layer 0: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.1s][peak  0.386 GiB] layer 3: all 4 H tap SHA-256 verified against calibrate receipt
+[     2.4s][peak  0.680 GiB] 16 frozen passages tokenized; N=1384
+[     2.4s][peak  0.680 GiB] config facts verified: layers 0-2 sliding+RoPE, layer 3 full NoPE
+[     2.5s][peak  0.680 GiB] all layer 0-3 tensor keys + embed key located across 12 shards
+[     4.1s][peak  3.186 GiB] embed full-key SHA-256 verified: 629fb9df82150286...
+[     4.1s][peak  3.200 GiB] gathered 514 unique embed rows
+[     4.2s][peak  3.200 GiB] layer-0 inputs ready (16 passages BF16); MLX active: 17.7 MiB
+[     4.2s][peak  3.200 GiB] U128 built: orthogonality max abs err = 1.110e-16
+[     4.2s][peak  3.200 GiB] created output dir <PROJECT_ROOT>/quant/gauge-parity-layer0-3
+[     4.2s][peak  3.200 GiB] === layer 0 gauge processing (sliding=True, rope=True) ===
+[     4.4s][peak  3.401 GiB] layer 0: 12 BF16 tensors loaded as FP32 numpy
+[     4.4s][peak  3.401 GiB] L0 G1-input: d_ex[5.5714,10.5000] clamp=0/2672 fb=0
+[     4.6s][peak  3.401 GiB] L0 G1-pre: d_ex[1.0000,11.2500] clamp=0/5173 fb=2
+[     4.8s][peak  3.401 GiB] L0 D_v: d[0.7142,1.0760] clamp=0/0
+[     5.0s][peak  3.401 GiB] L0 D_mlp: d[0.6451,1.2792] clamp=0/0
+[     5.1s][peak  3.401 GiB] layer 0: FP32 numpy weights freed; arms will stream from disk
+[     5.7s][peak  4.623 GiB] L0: original BF16 forward done
+[     6.6s][peak  6.524 GiB] L0: original FP32 forward done
+[     7.6s][peak  7.402 GiB] L0 FP32 g1_input_only: max_abs=3.052e-05 rel=1.402e-07 [PASS] (threshold 0.0001)
+[     8.2s][peak  7.402 GiB] L0 BF16 g1_input_only: max_abs=1.406e-01 rel=6.451e-04 [FAIL] (threshold 0.02)
+[     9.2s][peak  7.402 GiB] L0 FP32 g1_pre_only: max_abs=7.629e-06 rel=3.505e-08 [PASS] (threshold 0.0001)
+[     9.8s][peak  7.402 GiB] L0 BF16 g1_pre_only: max_abs=1.250e-01 rel=5.734e-04 [FAIL] (threshold 0.02)
+[    10.8s][peak  7.402 GiB] L0 FP32 d_v_only: max_abs=1.526e-05 rel=7.009e-08 [PASS] (threshold 0.0001)
+[    11.4s][peak  7.402 GiB] L0 BF16 d_v_only: max_abs=1.875e-01 rel=8.601e-04 [FAIL] (threshold 0.02)
+[    12.4s][peak  7.402 GiB] L0 FP32 d_mlp_only: max_abs=1.645e-05 rel=7.557e-08 [PASS] (threshold 0.0001)
+[    13.0s][peak  7.402 GiB] L0 BF16 d_mlp_only: max_abs=1.250e-01 rel=5.734e-04 [FAIL] (threshold 0.02)
+[    14.1s][peak  7.402 GiB] L0 FP32 all_combined: max_abs=1.764e-05 rel=8.105e-08 [PASS] (threshold 0.0001)
+[    14.8s][peak  7.402 GiB] L0 BF16 all_combined: max_abs=1.562e-01 rel=7.167e-04 [FAIL] (threshold 0.02)
+[    15.3s][peak  7.402 GiB] L0 no-op BF16: max_abs=0.000e+00 rel=0.000e+00 (noise floor)
+[    16.7s][peak  7.402 GiB] L0 NEGCTRL u128_on_layer0_rope: max_abs=1.033e+01 [OK(must-fail)] (must exceed 0.0001)
+[    17.7s][peak  7.518 GiB] L0 NEGCTRL g1_input_omit_attn_gate: max_abs=3.052e-05 [ERROR(passed!)] (must exceed 0.0001)
+[    18.7s][peak  7.519 GiB] L0 NEGCTRL d_mlp_scales_gate_rows: max_abs=6.599e-01 [OK(must-fail)] (must exceed 0.0001)
+[    19.7s][peak  7.519 GiB] L0 NEGCTRL naive_post_attention_norm_fold: max_abs=1.398e+02 [OK(must-fail)] (must exceed 0.0001)
+[    21.0s][peak  7.519 GiB] L0 NEGCTRL nondiagonal_vo_rotation: max_abs=1.968e+02 [OK(must-fail)] (must exceed 0.0001)
+[    21.1s][peak  7.519 GiB] layer 0: module released
+[    21.1s][peak  7.519 GiB] === layer 1 plain forward (handoff only) ===
+[    21.7s][peak  7.519 GiB] layer 1: plain forward done, module released
+[    21.7s][peak  7.519 GiB] === layer 2 plain forward (handoff only) ===
+[    22.3s][peak  7.519 GiB] layer 2: plain forward done, module released
+[    22.3s][peak  7.519 GiB] === layer 3 gauge processing (sliding=False, rope=False) ===
+[    22.3s][peak  7.519 GiB] layer 3: 12 BF16 tensors loaded as FP32 numpy
+[    22.4s][peak  7.519 GiB] L3 G1-input: d_ex[9.2609,10.3214] clamp=0/6630 fb=0
+[    22.6s][peak  7.519 GiB] L3 G1-pre: d_ex[1.0000,12.0000] clamp=0/6381 fb=6
+[    22.7s][peak  7.519 GiB] L3 D_v: d[0.9091,1.3195] clamp=0/0
+[    23.0s][peak  7.519 GiB] L3 D_mlp: d[0.8806,1.1772] clamp=0/0
+[    23.1s][peak  7.519 GiB] layer 3: FP32 numpy weights freed; arms will stream from disk
+[    23.6s][peak  7.519 GiB] L3: original BF16 forward done
+[    24.4s][peak  7.519 GiB] L3: original FP32 forward done
+[    25.4s][peak  7.521 GiB] L3 FP32 g1_input_only: max_abs=8.583e-06 rel=1.822e-08 [PASS] (threshold 0.0001)
+[    26.0s][peak  7.521 GiB] L3 BF16 g1_input_only: max_abs=1.875e-01 rel=3.972e-04 [FAIL] (threshold 0.02)
+[    27.0s][peak  7.521 GiB] L3 FP32 g1_pre_only: max_abs=7.629e-06 rel=1.620e-08 [PASS] (threshold 0.0001)
+[    27.6s][peak  7.521 GiB] L3 BF16 g1_pre_only: max_abs=1.250e-01 rel=2.648e-04 [FAIL] (threshold 0.02)
+[    28.6s][peak  7.521 GiB] L3 FP32 d_v_only: max_abs=8.583e-06 rel=1.822e-08 [PASS] (threshold 0.0001)
+[    29.2s][peak  7.521 GiB] L3 BF16 d_v_only: max_abs=2.500e-01 rel=5.297e-04 [FAIL] (threshold 0.02)
+[    30.2s][peak  7.521 GiB] L3 FP32 d_mlp_only: max_abs=1.240e-05 rel=2.632e-08 [PASS] (threshold 0.0001)
+[    30.8s][peak  7.521 GiB] L3 BF16 d_mlp_only: max_abs=1.250e-01 rel=2.648e-04 [FAIL] (threshold 0.02)
+[    32.1s][peak  7.521 GiB] L3 FP32 u128_only: max_abs=1.287e-05 rel=2.733e-08 [PASS] (threshold 0.0001)
+[    33.1s][peak  7.521 GiB] L3 BF16 u128_only: max_abs=1.875e-01 rel=3.972e-04 [FAIL] (threshold 0.02)
+[    34.6s][peak  7.521 GiB] L3 FP32 all_combined: max_abs=3.052e-05 rel=6.479e-08 [PASS] (threshold 0.0001)
+[    35.6s][peak  7.521 GiB] L3 BF16 all_combined: max_abs=1.875e-01 rel=3.972e-04 [FAIL] (threshold 0.02)
+[    36.2s][peak  7.521 GiB] L3 no-op BF16: max_abs=0.000e+00 rel=0.000e+00 (noise floor)
+[    37.2s][peak  7.521 GiB] L3 NEGCTRL g1_input_omit_attn_gate: max_abs=8.583e-06 [ERROR(passed!)] (must exceed 0.0001)
+[    38.2s][peak  7.632 GiB] L3 NEGCTRL d_mlp_scales_gate_rows: max_abs=5.064e-01 [OK(must-fail)] (must exceed 0.0001)
+[    39.2s][peak  7.632 GiB] L3 NEGCTRL naive_post_attention_norm_fold: max_abs=2.313e+01 [OK(must-fail)] (must exceed 0.0001)
+[    40.1s][peak  7.632 GiB] L3 NEGCTRL diagonal_dq_layer3: max_abs=1.017e+00 [OK(must-fail)] (must exceed 0.0001)
+[    41.4s][peak  7.632 GiB] L3 NEGCTRL nondiagonal_vo_rotation: max_abs=1.078e+01 [OK(must-fail)] (must exceed 0.0001)
+[    41.5s][peak  7.632 GiB] layer 3: module released
+[    41.6s][peak  7.632 GiB] GATE FAILED: some BF16 arms exceeded 2e-2 threshold; some negative controls did not exceed 1e-4 (must-fail)
+=== LIVE GATE A SUMMARY ===
+{
+  "layers": {
+    "0": {
+      "bf16_arms": {
+        "all_combined": {
+          "max_abs": 0.15625,
+          "passed": false
+        },
+        "d_mlp_only": {
+          "max_abs": 0.125,
+          "passed": false
+        },
+        "d_v_only": {
+          "max_abs": 0.1875,
+          "passed": false
+        },
+        "g1_input_only": {
+          "max_abs": 0.140625,
+          "passed": false
+        },
+        "g1_pre_only": {
+          "max_abs": 0.125,
+          "passed": false
+        }
+      },
+      "d_mlp_range": [
+        0.6451485793014128,
+        1.2792079437487012
+      ],
+      "d_v_range": [
+        0.7142102496826134,
+        1.0760476962906087
+      ],
+      "fp32_arms": {
+        "all_combined": {
+          "max_abs": 1.7642974853515625e-05,
+          "passed": true
+        },
+        "d_mlp_only": {
+          "max_abs": 1.6450881958007812e-05,
+          "passed": true
+        },
+        "d_v_only": {
+          "max_abs": 1.52587890625e-05,
+          "passed": true
+        },
+        "g1_input_only": {
+          "max_abs": 3.0517578125e-05,
+          "passed": true
+        },
+        "g1_pre_only": {
+          "max_abs": 7.62939453125e-06,
+          "passed": true
+        }
+      },
+      "g1_input_d_ex_range": [
+        5.571428571428571,
+        10.5
+      ],
+      "g1_pre_d_ex_range": [
+        1.0,
+        11.25
+      ],
+      "negative_controls": {
+        "d_mlp_scales_gate_rows": {
+          "correctly_fails": true,
+          "max_abs": 0.6599349975585938
+        },
+        "g1_input_omit_attn_gate": {
+          "correctly_fails": false,
+          "max_abs": 3.0517578125e-05
+        },
+        "naive_post_attention_norm_fold": {
+          "correctly_fails": true,
+          "max_abs": 139.8292465209961
+        },
+        "nondiagonal_vo_rotation": {
+          "correctly_fails": true,
+          "max_abs": 196.8065528869629
+        },
+        "u128_on_layer0_rope": {
+          "correctly_fails": true,
+          "max_abs": 10.32882571220398
+        }
+      },
+      "noop_bf16_max_abs": 0.0
+    },
+    "3": {
+      "bf16_arms": {
+        "all_combined": {
+          "max_abs": 0.1875,
+          "passed": false
+        },
+        "d_mlp_only": {
+          "max_abs": 0.125,
+          "passed": false
+        },
+        "d_v_only": {
+          "max_abs": 0.25,
+          "passed": false
+        },
+        "g1_input_only": {
+          "max_abs": 0.1875,
+          "passed": false
+        },
+        "g1_pre_only": {
+          "max_abs": 0.125,
+          "passed": false
+        },
+        "u128_only": {
+          "max_abs": 0.1875,
+          "passed": false
+        }
+      },
+      "d_mlp_range": [
+        0.8805549056938299,
+        1.1771541372807413
+      ],
+      "d_v_range": [
+        0.9091286124067721,
+        1.319472942543445
+      ],
+      "fp32_arms": {
+        "all_combined": {
+          "max_abs": 3.0517578125e-05,
+          "passed": true
+        },
+        "d_mlp_only": {
+          "max_abs": 1.239776611328125e-05,
+          "passed": true
+        },
+        "d_v_only": {
+          "max_abs": 8.58306884765625e-06,
+          "passed": true
+        },
+        "g1_input_only": {
+          "max_abs": 8.58306884765625e-06,
+          "passed": true
+        },
+        "g1_pre_only": {
+          "max_abs": 7.62939453125e-06,
+          "passed": true
+        },
+        "u128_only": {
+          "max_abs": 1.2874603271484375e-05,
+          "passed": true
+        }
+      },
+      "g1_input_d_ex_range": [
+        9.26086956521739,
+        10.321428571428571
+      ],
+      "g1_pre_d_ex_range": [
+        1.0,
+        12.0
+      ],
+      "negative_controls": {
+        "d_mlp_scales_gate_rows": {
+          "correctly_fails": true,
+          "max_abs": 0.5063514709472656
+        },
+        "diagonal_dq_layer3": {
+          "correctly_fails": true,
+          "max_abs": 1.0165073871612549
+        },
+        "g1_input_omit_attn_gate": {
+          "correctly_fails": false,
+          "max_abs": 8.58306884765625e-06
+        },
+        "naive_post_attention_norm_fold": {
+          "correctly_fails": true,
+          "max_abs": 23.126662254333496
+        },
+        "nondiagonal_vo_rotation": {
+          "correctly_fails": true,
+          "max_abs": 10.779585361480713
+        }
+      },
+      "noop_bf16_max_abs": 0.0
+    }
+  },
+  "peak_rss_bytes": 8194949120,
+  "peak_rss_limit_bytes": 8589934592,
+  "status": "FAIL_LIVE_GAUGE_GATE_A"
+}
+[    41.6s][peak  7.632 GiB] === FAIL_LIVE_GAUGE_GATE_A ===

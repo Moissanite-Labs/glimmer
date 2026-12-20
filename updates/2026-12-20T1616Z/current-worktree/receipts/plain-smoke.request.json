@@ -1,0 +1,18 @@
+{
+  "cache_prompt": true,
+  "chat_template_kwargs": {
+    "reasoning_effort": "low"
+  },
+  "max_tokens": 32,
+  "messages": [
+    {
+      "content": "Reply with any short ready message.",
+      "role": "user"
+    }
+  ],
+  "seed": 20261220,
+  "temperature": 0.0,
+  "timings_per_token": true,
+  "top_k": 0,
+  "top_p": 1.0
+}
