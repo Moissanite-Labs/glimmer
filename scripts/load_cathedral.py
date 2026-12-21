@@ -57,7 +57,10 @@ class Writer:
         (self.root / INDEX).write_text(json.dumps(index, sort_keys=True))
         spec = dict(format=FORMAT, group_size=GROUP, compute_dtype="bfloat16",
                     loader="load_cathedral.load", layout="low nibble first, optional fifth bit LSB first",
-                    powers="signed exponent + 4, low nibble first", scale_dtype="bfloat16")
+                    powers="signed exponent + 4, low nibble first", scale_dtype="bfloat16",
+                    dyadic_axes=["input_group", "output_row", "packed_channel"],
+                    static_axes=["output_row", "input_group", "packed_channel"],
+                    power_axes=["input_group", "singleton_row", "packed_channel"])
         (self.root / "quantization_config.json").write_text(json.dumps(spec, indent=2))
 
 

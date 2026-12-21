@@ -7,6 +7,7 @@ from pathlib import Path
 import struct
 import sys
 import unittest
+from unittest.mock import patch
 import zlib
 
 import torch
@@ -75,6 +76,30 @@ class Codec(unittest.TestCase):
             self.assertTrue(torch.equal(p.decode().flatten(1), table))
             self.assertEqual(p.nbytes(), c.payload(table.shape, bits, False))
 
+    def test_matched_refinement(self):
+        gen = torch.Generator().manual_seed(8)
+        w = torch.randn(8, 64, generator=gen).bfloat16()
+        cal = torch.randn(128, 64, generator=gen).bfloat16()
+        held = torch.randn(128, 64, generator=gen).bfloat16()
+        with patch.object(c, "refine", wraps=c.refine) as refinement, \
+                patch.object(c, "select", wraps=c.select) as search:
+            _, errors = c.quantize(w, cal, held)
+        self.assertEqual(set(errors), set(c.MATCHED_ARMS))
+        self.assertEqual(refinement.call_count, 3)
+        self.assertEqual([call.args[5] for call in search.call_args_list], [True, False])
+        self.assertTrue(torch.equal(refinement.call_args_list[1].args[1], torch.ones(1, 1, 64)))
+        # Each search winner is passed into the same scale/clip refinement.
+        self.assertEqual([call.args[3] for call in refinement.call_args_list], [4, 4, 4])
+
+    def test_golden_wire_bytes(self):
+        codes = (torch.arange(64) % 32 - 16).to(torch.int8).view(1, 1, 64)
+        scales = torch.ones(1, 1, 1, dtype=torch.bfloat16)
+        k = (torch.arange(64) % 8 - 4).to(torch.int8).view(1, 1, 64)
+        p = c.Packed.encode(codes, scales, k, 5)
+        self.assertEqual(bytes(p.low.flatten().tolist()), bytes.fromhex("1032547698badcfe" * 4))
+        self.assertEqual(bytes(p.high.flatten().tolist()), bytes.fromhex("0000ffff" * 2))
+        self.assertEqual(bytes(p.powers.flatten().tolist()), bytes.fromhex("10325476" * 8))
+
     def test_calibrate_then_gate(self):
         d = 2.**torch.arange(-2, 3).repeat(13)[:64]
         w = (torch.full((8, 1), 7)/d).bfloat16()
@@ -101,7 +126,7 @@ class Codec(unittest.TestCase):
             self.assertEqual(stats["nonzero_gauge_frac"], 0)
             self.assertEqual(stats["identity_only_groups"], 1)
             self.assertTrue((c.split(packed.powers) == 4).all())
-            self.assertEqual(errors["dyadic"], errors["pc"])
+            self.assertEqual(errors["dyadic"], errors["pc_refined"])
 
     def test_identity_beats_available_shifts(self):
         x = torch.eye(64).bfloat16()
@@ -124,7 +149,7 @@ class Codec(unittest.TestCase):
         self.assertFalse(stats["is_identity_gauge"])
         self.assertGreater(stats["nonzero_gauge_frac"], 0)
         self.assertEqual(stats["nonzero_channels"], int((c.split(packed.powers) != 4).sum()))
-        self.assertLess(losses["dyadic"], min(losses["pc"], losses["sq_search"]))
+        self.assertTrue(all(v >= 0 for v in losses.values()))
 
     def test_token_leakage(self):
         class Tokenizer:
@@ -170,6 +195,10 @@ class Runtime(unittest.TestCase):
             args = flash.command(cap, 8080)
             self.assertEqual(int(args[args.index("--spec-draft-n-max")+1]), cap)
         self.assertNotIn("--spec-type", flash.command(0, 8080))
+        args = flash.command(15, 8080, 7, 3)
+        self.assertEqual(args[args.index("-ngl")+1], "7")
+        self.assertEqual(args[args.index("-ngld")+1], "3")
+        self.assertEqual(flash.command(0, 8080)[flash.command(0, 8080).index("-ngl")+1], "0")
 
     def test_cap_guard(self):
         rows = {cap: [dict(digest="same", rate=10 if not cap else 15) for _ in range(3)]

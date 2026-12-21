@@ -20,22 +20,22 @@ MODEL = "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
 PARITY = json.loads((ROOT / "eval/data/heldout/dflash_parity.json").read_text())
 
 
-def command(cap, port):
+def command(cap, port, n_gpu_layers=0, n_gpu_layers_draft=0):
     folder = ROOT / "models/gguf-official"
     args = ["llama-server", "-m", str(folder / MODEL), "--mmproj",
             str(folder / "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"), "--image-max-tokens",
-            "4096", "-ngl", "999", "-fa", "on", "-c", "32768", "--host",
+            "4096", "-ngl", str(n_gpu_layers), "-fa", "on", "-c", "32768", "--host",
             "127.0.0.1", "--port", str(port), "--no-webui", "--metrics"]
     if cap:
         args += ["--model-draft", str(folder / ("dflash-" + MODEL)), "--spec-type",
-                 "draft-dflash", "--spec-draft-n-max", str(cap), "-ngld", "999"]
+                 "draft-dflash", "--spec-draft-n-max", str(cap), "-ngld", str(n_gpu_layers_draft)]
     return args
 
 
 @contextmanager
-def server(cap, port, log):
+def server(cap, port, log, n_gpu_layers=0, n_gpu_layers_draft=0):
     with log.open("x") as handle:
-        proc = subprocess.Popen(command(cap, port), stdout=handle, stderr=subprocess.STDOUT)
+        proc = subprocess.Popen(command(cap, port, n_gpu_layers, n_gpu_layers_draft), stdout=handle, stderr=subprocess.STDOUT)
         try:
             for _ in range(180):
                 if proc.poll() is not None:
@@ -94,13 +94,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--n-gpu-layers", type=int, default=0, help="Main model GPU layers (default: CPU)")
+    parser.add_argument("--n-gpu-layers-draft", type=int, default=0, help="Draft model GPU layers (default: CPU)")
     args = parser.parse_args()
+    if min(args.n_gpu_layers, args.n_gpu_layers_draft) < 0:
+        parser.error("GPU layer counts must be nonnegative")
     args.output.mkdir(parents=True, exist_ok=False)
     payload = json.loads((ROOT / "receipts/plain-coding.request.json").read_text())
     payload.update(cache_prompt=False, temperature=0, max_tokens=PARITY["max_tokens"])
     runs = {}
     for cap in CAPS:
-        with server(cap, args.port, args.output / f"server-{cap}.log"):
+        with server(cap, args.port, args.output / f"server-{cap}.log",
+                    args.n_gpu_layers, args.n_gpu_layers_draft):
             post(args.port, payload)
             rows = [observe(post(args.port, payload), cap) for _ in range(3)]
             runs[cap] = rows

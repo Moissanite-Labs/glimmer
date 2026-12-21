@@ -21,3 +21,8 @@ Layer-0 anchors are D_v floor 108/256 and ceil 148/256 nonidentity channels. D_m
 The literal `2**round(log2(d))` variant is vacuous for layer-0 D_v and for both layer-3 gauges. A separate variant rounds the pre-sqrt ratio `dest_rms/source_rms`; it changes only 1/256 layer-0 D_v channels. These variants must not be conflated.
 
 The partial G1 result is layer-0 only: 2301 of 6656 channels, max abs 0.0. It is not the frozen full-fold plan. U128 remains unresolved. No threshold or preregistration was changed.
+
+The original historical results and source are preserved in git history.
+The current script copies use explicit checks in place of Python assertions
+so that the checks also execute under optimization. The checksum inventory
+covers the current local copies. These historical GPU probes were not rerun.

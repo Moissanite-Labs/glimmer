@@ -189,9 +189,13 @@ def refine(weight, d, steps, bits, h, codes, scale):
     return best[1:]
 
 
+LEGACY_ARMS = ("dyadic", "pc", "sq", "sq_search")
+MATCHED_ARMS = (*LEGACY_ARMS, "pc_refined", "sq_refined")
+
+
 def quality(errors):
     """Validate measurements here. Compare methods only across the complete model."""
-    require(set(errors) == {"dyadic", "pc", "sq", "sq_search"} and
+    require(set(errors) in (set(LEGACY_ARMS), set(MATCHED_ARMS)) and
             all(type(e) in (float, int) and 0 <= e < float("inf") for e in errors.values()),
             "invalid held scores")
 
@@ -234,9 +238,15 @@ def quantize(w, calibration, held, bits=4, *, telemetry=None):
     candidate = packed.decode()
     errors = {"dyadic": loss(candidate)}
     for name, factor in (("pc", torch.ones_like(d)), ("sq", smooth.bfloat16().float())):
-        errors[name] = loss(schur(weight, factor, steps, bits)[2])
+        q, scales, restored = schur(weight, factor, steps, bits)
+        errors[name] = loss(restored)
+        if name == "pc":
+            q, scales = refine(weight, factor, steps, bits, h, q, scales)
+            errors["pc_refined"] = loss(q.float() * (scales.float() / factor))
     tuned, q, scales = select(weight, h, smooth, steps, bits, False)
     errors["sq_search"] = loss(q.float() * (scales.float() / tuned))
+    q, scales = refine(weight, tuned, steps, bits, h, q, scales)
+    errors["sq_refined"] = loss(q.float() * (scales.float() / tuned))
     quality(errors)
     return packed, errors
 

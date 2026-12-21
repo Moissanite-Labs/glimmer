@@ -5,6 +5,20 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 if [[ ${1:-} == --sweep ]]; then
   exec python3 -I -B "$ROOT/scripts/dflash_sweep.py" "${@:2}"
 fi
+N_GPU_LAYERS=0
+N_GPU_LAYERS_DRAFT=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --n-gpu-layers|--n-gpu-layers-draft)
+      if [[ ! ${2:-} =~ ^[0-9]+$ ]]; then
+        printf 'Expected a nonnegative layer count for %s\n' "$1" >&2
+        exit 2
+      fi
+      if [[ $1 == --n-gpu-layers ]]; then N_GPU_LAYERS=$2; else N_GPU_LAYERS_DRAFT=$2; fi
+      shift 2 ;;
+    *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
+  esac
+done
 MODEL_DIR="$ROOT/models/gguf-official"
 MODEL="$MODEL_DIR/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
 DRAFT="$MODEL_DIR/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
@@ -69,7 +83,7 @@ start_server() {
     -m "$MODEL"
     --mmproj "$MMPROJ"
     --image-max-tokens 4096
-    -ngl 999
+    -ngl "$N_GPU_LAYERS"
     -fa on
     -c 32768
     --host 127.0.0.1
@@ -82,7 +96,7 @@ start_server() {
       --model-draft "$DRAFT"
       --spec-type draft-dflash
       --spec-draft-n-max 15
-      -ngld 999
+      -ngld "$N_GPU_LAYERS_DRAFT"
     )
   fi
   llama-server "${args[@]}" >"$log" 2>&1 &
@@ -94,19 +108,28 @@ mkdir -p "$RECEIPTS"
 {
   date -u +'%Y-%m-%dT%H:%M:%SZ'
   uname -a
-  sysctl -n machdep.cpu.brand_string
-  sysctl -n hw.memsize
-  sysctl iogpu.wired_limit_mb
+  case "$(uname -s)" in
+    Darwin)
+      sysctl -n machdep.cpu.brand_string || true
+      sysctl -n hw.memsize || true
+      sysctl iogpu.wired_limit_mb || true
+      vm_stat || true ;;
+    Linux)
+      cat /proc/meminfo
+      if command -v lscpu >/dev/null; then lscpu || true; fi
+      if command -v nvidia-smi >/dev/null; then nvidia-smi || true; fi ;;
+    *) printf 'Platform-specific telemetry unavailable\n' ;;
+  esac
+  printf 'Main GPU layers: %s; draft GPU layers: %s\n' "$N_GPU_LAYERS" "$N_GPU_LAYERS_DRAFT"
   command -v llama-server
   command -v llama-bench
   llama-server --version
   llama-bench --version
-  vm_stat
 } >"$RECEIPTS/baseline-environment.log" 2>&1
 
 llama-bench \
   -m "$MODEL" \
-  -ngl 999 \
+  -ngl "$N_GPU_LAYERS" \
   -fa on \
   -pg 512,128 \
   -r 3 \
@@ -132,7 +155,7 @@ stop_server
 grep -i -E 'accept|draft|speculative' "$RECEIPTS/baseline-draft-server.log" \
   >"$RECEIPTS/baseline-draft-acceptance.log" || true
 
-python3 - "$ROOT" <<'PY'
+python3 - "$ROOT" "$N_GPU_LAYERS" "$N_GPU_LAYERS_DRAFT" <<'PY'
 from pathlib import Path
 import hashlib
 import json
@@ -176,7 +199,11 @@ bench_path = shutil.which("llama-bench")
 version_result = subprocess.run(["llama-server", "--version"], capture_output=True, text=True, check=False)
 server_version = (version_result.stdout + version_result.stderr).strip()
 summary = {
-    "schema": "muse-glimmer-baseline-v1",
+    "schema": "muse-glimmer-baseline-v2",
+    "n_gpu_layers": int(sys.argv[2]),
+    "n_gpu_layers_draft": int(sys.argv[3]),
+    "vision_protocol": "12-case exact OCR, 512-token request cap",
+    "vision_exact": 12,
     "telemetry": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
     "llama_server_path": server_path,
     "llama_bench_path": bench_path,

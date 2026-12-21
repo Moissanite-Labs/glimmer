@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 import shutil
 
-from cathedral import budget, matrix_shapes, policy, quality, require
+from cathedral import budget, matrix_shapes, policy, quality, require, LEGACY_ARMS, MATCHED_ARMS
 from load_cathedral import digest, FORMAT, INDEX
 from hub_check import REPO, REV, TARGET
 import vision_smoke as vision
@@ -81,10 +81,12 @@ def summarize(scores, gauges):
         if count:
             layers.add(name.split(".")[3])
 
+    arms = MATCHED_ARMS if "pc_refined" in next(iter(scores.values())) else LEGACY_ARMS
+    require(all(set(row) == set(arms) for row in scores.values()), "mixed control panels")
     totals = {k: math.fsum(row[k] for row in scores.values())
-              for k in ("dyadic", "pc", "sq", "sq_search")}
+              for k in arms}
     comparisons = {}
-    for key in ("pc", "sq", "sq_search"):
+    for key in arms[1:]:
         def ratio(name):
             row = scores[name]
             if row[key] == 0:
@@ -109,14 +111,20 @@ def model_quality(scores, gauges):
     require(summary["nonzero_gauge_frac"] >= .01 and summary["active_layers"] >= math.ceil(.10 * 52),
             f"vacuous model gauge {summary}")
     total = summary["totals"]
-    require(total["dyadic"] < total["pc"] and total["dyadic"] <= total["sq_search"],
-            f"aggregate held regression {summary}")
+    # Historical panels retain their descriptive aggregates. Only matched
+    # comparisons can decide a new staging gate.
+    if "pc_refined" in total:
+        require(total["dyadic"] < total["pc_refined"] and total["dyadic"] <= total["sq_refined"],
+                f"aggregate held regression {summary}")
     return summary
 
 
 def gates(receipt):
     layout = budget()
-    require(receipt["layout"] == layout and receipt["reload_exact"] is True, "round trip")
+    # JSON object names are strings. Compare both layouts in their wire form,
+    # preserving the original receipt and its numeric aggregate.
+    require(json.loads(json.dumps(receipt["layout"])) == json.loads(json.dumps(layout))
+            and receipt["reload_exact"] is True, "round trip")
     require(receipt["held_tokens"] == N and -1e-6 <= receipt["mean_forward_kl"] <= 0.07, "KL")
     rows = receipt.get("ocr_cases", [])
     require(type(rows) is list and len(rows) == 12 and all(type(r) is dict for r in rows), "OCR cases")
@@ -134,6 +142,7 @@ def gates(receipt):
 
 def stage(api, root, receipt):
     gates(receipt)
+    require("pc_refined" in receipt["aggregate"]["totals"], "matched controls required for staging")
     layout = receipt["layout"]
     index = json.loads((root / INDEX).read_text())
     shards = set(index["weight_map"].values())
@@ -152,7 +161,9 @@ def stage(api, root, receipt):
     require(len(layers) == 52 and {r["layer_id"] for r in layers} == set(range(52)), "layer stats")
     (root / "layer_stats.json").write_text(json.dumps(layers, allow_nan=False, indent=2))
     hashes = {p.name: digest(p) for p in sorted(root.iterdir())}
-    manifest = dict(format=FORMAT, base=REPO, revision=REV, source_commit=receipt["source_commit"],
+    gate_hashes = {name: digest(Path(__file__).with_name(name)) for name in
+                   ("evaluate_cathedral.py", "stage_cathedral.py", "vision_smoke.py", "hub_check.py")}
+    manifest = dict(gate_script_sha256=gate_hashes, format=FORMAT, base=REPO, revision=REV, source_commit=receipt["source_commit"],
                     index=INDEX, layout=layout, weight_file_bytes=size, weight_file_bpw=8*size/layout["parameters"],
                     shards={name: hashes[name] for name in sorted(shards)})
     (root / "cathedral_manifest.json").write_text(json.dumps(manifest, allow_nan=False, indent=2))

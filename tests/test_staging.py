@@ -24,7 +24,7 @@ import stage_cathedral as staging
 class Staging(unittest.TestCase):
     def setUp(self):
         torch.set_num_threads(1)
-        tmp = tempfile.TemporaryDirectory(dir="/tmp")
+        tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.api = Mock()
@@ -102,7 +102,7 @@ class Staging(unittest.TestCase):
 
     def receipt(self):
         index = json.loads((ROOT / "models/bf16/model.safetensors.index.json").read_text())
-        scores = {n: dict(dyadic=1., pc=3., sq=4., sq_search=2.)
+        scores = {n: dict(dyadic=1., pc=3., sq=4., sq_search=2., pc_refined=2., sq_refined=1.5)
                   for n in index["weight_map"] if c.policy(n)[1]}
         power = job.energy_summary([(0, 100000, 61, 1), (10000000, 110000, 62, 8)], 7)
         shapes, _ = c.matrix_shapes()
@@ -133,13 +133,30 @@ class Staging(unittest.TestCase):
     def test_aggregate_boundaries(self):
         receipt = self.receipt()
         for row in receipt["held"].values():
-            row.update(sq_search=1., sq=.9)
+            row.update(sq_search=.1, pc=.1, sq=.1, sq_refined=1.)
         staging.gates(receipt)
-        for key, value in (("pc", 1.), ("pc", .99), ("sq_search", .9999)):
+        for key, value in (("pc_refined", 1.), ("pc_refined", .99), ("sq_refined", .9999)):
             bad = {n: dict(row, **{key: value}) for n, row in receipt["held"].items()}
             with self.assertRaisesRegex(ValueError, "aggregate held"):
                 staging.stage(self.api, self.root, dict(receipt, held=bad))
         self.assertFalse(self.api.mock_calls)
+
+    def test_archived_serialized_receipt(self):
+        path = ROOT / "receipts/h200-run4-cathedral-7d1bfe96fc/receipt.json"
+        with path.open() as stream:
+            receipt = json.load(stream)
+        aggregate = receipt["aggregate"]
+        staging.gates(receipt)
+        self.assertEqual(receipt["aggregate"], aggregate)
+        with self.assertRaisesRegex(ValueError, "matched controls required"):
+            staging.stage(self.api, self.root, receipt)
+        self.assertFalse(self.api.mock_calls)
+
+    def test_mixed_control_panels_rejected(self):
+        receipt = self.receipt()
+        next(iter(receipt["held"].values())).pop("pc_refined")
+        with self.assertRaises(ValueError):
+            staging.gates(receipt)
 
     def test_model_gauge_coverage(self):
         receipt = self.receipt()

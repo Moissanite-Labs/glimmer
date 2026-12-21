@@ -270,7 +270,7 @@ def run(root, folder):
 
     api = HfApi(token=True)
     preflight(api)
-    require(torch.cuda.device_count() == 1 and "H200" in torch.cuda.get_device_name(), "expected one H200")
+    require(torch.cuda.device_count() == 1 and "H200" in torch.cuda.get_device_name(), "H200-only experimental evaluation: requires one H200 (Run 4 peak 80.4 GB); RTX 3080 8 GiB unsupported")
     torch.manual_seed(20261220)
     for filename, digest in (
         ("tokenizer.json", "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"),

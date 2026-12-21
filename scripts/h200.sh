@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: bash scripts/h200.sh FULL_COMMIT [--dry-run|--submit]
-# Default to a local HF CLI dry run. No local directories or storage buckets.
+# Default is a network preflight: live Hub account, repository and price checks,
+# followed by HF CLI --dry-run. Only --submit schedules an H200 job.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ $# -ge 1 && $# -le 2 && $1 =~ ^[a-f0-9]{40}$ && $(git rev-parse HEAD) == "$1" ]]

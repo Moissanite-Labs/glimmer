@@ -15,7 +15,10 @@
       "git_blob_sha1": "d82889d5fafb166398023d9098e16e97d4ba4ebe",
       "path": "reference/readmes/siliquant.md",
       "sha256": "6506c1eafbb1518a716099380605cd37811530546dca095b133444a07f5b20f1",
-      "source": "https://github.com/Moissanite-Labs/siliquant/blob/016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef/README.md"
+      "source": "https://github.com/Moissanite-Labs/siliquant/blob/016bb3bc4645019b4ada8e19ed3ce3a0ec8b88ef/README.md",
+      "local_sha256": "1869049638d6b0e6833f06852c0a656dd5bec8607419369406b32c30dea555f9",
+      "local_bytes": 33216,
+      "local_edit": "Published hygiene normalization; upstream hash preserved."
     },
     {
       "bytes": 10174,
@@ -50,7 +53,10 @@
       "git_blob_sha1": "8687a2bc23ee7f02878bdd66fc449fa7ea9f4529",
       "path": "reference/readmes/silqing.md",
       "sha256": "3001e0069241716db7641a60416e114684c2bbb5516cafe2328c0960630f5405",
-      "source": "https://github.com/Moissanite-Labs/silqing/blob/061f72909caf988bbe0632c04b318bd6dca91bb9/README.md"
+      "source": "https://github.com/Moissanite-Labs/silqing/blob/061f72909caf988bbe0632c04b318bd6dca91bb9/README.md",
+      "local_sha256": "500b916bbc365f2a0c1a38b6fec50351a30284b04c44233df55e6bf460563da1",
+      "local_bytes": 14227,
+      "local_edit": "Published hygiene normalization; upstream hash preserved."
     },
     {
       "bytes": 7838,
@@ -202,7 +208,10 @@
       "git_blob_sha1": "ab094b2bfaa3c499007664ae8722eeaac3740ed6",
       "path": "reference/online-fwht/encoding_qwen4.py",
       "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
-      "source": "https://huggingface.co/ahrazzle/SiliQwen-4-35B-A3B-v3-OnlineFWHT-4bit/blob/6b07447a844f7125a6f3acfce74d6caea8e29dcb/encoding_qwen4.py"
+      "source": "https://huggingface.co/ahrazzle/SiliQwen-4-35B-A3B-v3-OnlineFWHT-4bit/blob/6b07447a844f7125a6f3acfce74d6caea8e29dcb/encoding_qwen4.py",
+      "local_sha256": "eb8360a87317b04d53d219b6fdad84424c97af352f7787ede0148855c4cb439b",
+      "local_bytes": 31931,
+      "local_edit": "Published hygiene normalization; upstream hash preserved."
     },
     {
       "bytes": 34166,

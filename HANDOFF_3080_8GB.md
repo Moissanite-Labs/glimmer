@@ -70,3 +70,14 @@ The pinned llama.cpp source commit is `cd2112da81ab533ee19315bb1dc94c128f368a44`
 ## Required evidence from the first 3080 pilot
 
 Record the host and GPU, driver and CUDA versions, source commits, model revisions, exact command, CPU-offload layout, peak host RAM, peak VRAM, KV cache bytes, drafter bytes, output hashes, and any failed gate. Tag timing as uncontrolled until the host is controlled. Do not relax the registered quality gates to make a memory-limited arm pass.
+
+## Experimental cathedral and GGUF offload
+
+The 19.2 GB GGUF set (19,234,547,392 bytes) exceeds 8 GiB before runtime.
+The BF16 cathedral evaluator is H200-only and Run 4 peaked at 80.4 GB.
+For GGUF, both `scripts/run_baseline.sh` and its `--sweep OUTPUT` mode
+accept `--n-gpu-layers N --n-gpu-layers-draft N` (default zero). Choose
+layer counts within available VRAM after allowing for the projector, KV cache
+and runtime allocations. These controls do not guarantee an 8 GiB fit.
+Linux telemetry uses procfs and optional NVIDIA tools. The Metal-specific
+telemetry and MLX calibration path require macOS.
