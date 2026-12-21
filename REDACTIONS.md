@@ -8,4 +8,4 @@ Historical notes remain raw because the owner explicitly requested raw work. New
 
 The temporary build helper was omitted after its own scan patterns caused a false positive and its temporary-path check proved unreliable. It was not project research code. The final scan was run independently by the lead.
 
-Three reference files have different published bytes after hygiene normalization: `reference/readmes/siliquant.md`, `reference/readmes/silqing.md`, and `reference/online-fwht/encoding_qwen4.py`. Their earliest hashes in the manifest still match `reference/PINNED_SOURCES.json`.
+Four reference files have different published bytes after hygiene normalization: `reference/readmes/siliquant.md`, `reference/readmes/silqing.md`, `reference/readmes/silikernels.md`, and `reference/online-fwht/encoding_qwen4.py`. The local edit to silikernels removed three internal labels. The upstream hashes and current local byte sizes and hashes are recorded in `reference/PINNED_SOURCES.json`. The handoff manifest records the current copies and preserves historical source hashes.

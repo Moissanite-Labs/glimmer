@@ -78,7 +78,8 @@ def locate_layer(L):
                 if key.startswith(prefix):
                     loc[key] = shard
     expected = {prefix + n for n in EXPECTED_SHAPES}
-    assert set(loc) == expected, f"layer {L} key set mismatch"
+    if not (set(loc) == expected):
+        raise AssertionError(f"layer {L} key set mismatch")
     return loc, prefix
 
 
@@ -93,8 +94,10 @@ def make_streamer(loc, prefix):
                 for key in sorted(by_shard[shard]):
                     rel = key[len(prefix):]
                     t = h.get_tensor(key)
-                    assert tuple(t.shape) == EXPECTED_SHAPES[rel]
-                    assert t.dtype == torch.bfloat16
+                    if not (tuple(t.shape) == EXPECTED_SHAPES[rel]):
+                        raise AssertionError('tuple(t.shape) == EXPECTED_SHAPES[rel]')
+                    if not (t.dtype == torch.bfloat16):
+                        raise AssertionError('t.dtype == torch.bfloat16')
                     yield rel, t.to(torch.float32).numpy()
     return stream
 
@@ -108,7 +111,8 @@ def read_h_diag(layer, tap):
         j = min(i + 512, width)
         diag[i:j] = np.diag(np.array(H[i:j, i:j])).astype(np.float64)
     del H
-    assert np.isfinite(diag).all() and (diag >= 0).all()
+    if not (np.isfinite(diag).all() and (diag >= 0).all()):
+        raise AssertionError('np.isfinite(diag).all() and (diag >= 0).all()')
     return diag
 
 
@@ -125,8 +129,10 @@ def compute_dmlp(up_f32, down_f32):
         blk = down_f32[:, c0:c0 + 256].astype(np.float64)
         dst[c0:c0 + blk.shape[1]] = np.sqrt((blk * blk).mean(axis=0))
         del blk
-    assert np.isfinite(src).all() and (src > 0).all()
-    assert np.isfinite(dst).all() and (dst > 0).all()
+    if not (np.isfinite(src).all() and (src > 0).all()):
+        raise AssertionError('np.isfinite(src).all() and (src > 0).all()')
+    if not (np.isfinite(dst).all() and (dst > 0).all()):
+        raise AssertionError('np.isfinite(dst).all() and (dst > 0).all()')
     d_raw = np.sqrt(dst / src)
     d = np.clip(d_raw, 0.1, 10.0)
     return {
@@ -465,7 +471,8 @@ def main():
 
     # ---------------- arms ----------------
     module = DecoderLayer(text_config, LAYER)
-    assert module.is_sliding and module.self_attn.use_rope
+    if not (module.is_sliding and module.self_attn.use_rope):
+        raise AssertionError('module.is_sliding and module.self_attn.use_rope')
 
     def load_arm(transform, dtype):
         mw = {}

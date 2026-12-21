@@ -51,7 +51,8 @@ def build_u128():
         h8 = np.block([[h8, h8], [h8, -h8]])
     h16 = np.array(SLOANE_HAD_16_3_INT, dtype=np.float64)
     U = np.kron(h8, h16) / math.sqrt(128.0)
-    assert U.shape == (128, 128)
+    if not (U.shape == (128, 128)):
+        raise AssertionError('U.shape == (128, 128)')
     err = float(np.abs(U.T @ U - np.eye(128, dtype=np.float64)).max())
     return U, err
 
@@ -79,8 +80,10 @@ def main():
     kwargs = {k: v for k, v in text_json.items()
               if k in inspect.signature(TextConfig).parameters}
     text_config = TextConfig(**kwargs)
-    assert text_json["layer_types"][3] == "full_attention"
-    assert float(text_json["layer_rope_theta"][3]) == 0.0
+    if not (text_json["layer_types"][3] == "full_attention"):
+        raise AssertionError('text_json["layer_types"][3] == "full_attention"')
+    if not (float(text_json["layer_rope_theta"][3]) == 0.0):
+        raise AssertionError('float(text_json["layer_rope_theta"][3]) == 0.0')
 
     # locate layers 0-3 + embed
     locs, prefixes = {}, {}
@@ -111,7 +114,8 @@ def main():
     for L in (0, 1, 2):
         streamL = r0.make_streamer(locs[L], prefixes[L])
         module = DecoderLayer(text_config, L)
-        assert module.is_sliding and module.self_attn.use_rope
+        if not (module.is_sliding and module.self_attn.use_rope):
+            raise AssertionError('module.is_sliding and module.self_attn.use_rope')
         mw = {}
         for rel, arr in streamL():
             mw[rel] = audit.np_f32_to_mlx_bf16(arr)
@@ -185,7 +189,8 @@ def main():
 
     # ---- layer-3 module + arms ----
     module = DecoderLayer(text_config, 3)
-    assert module.is_sliding is False and module.self_attn.use_rope is False
+    if not (module.is_sliding is False and module.self_attn.use_rope is False):
+        raise AssertionError('module.is_sliding is False and module.self_attn.use_rope is False')
     log("DecoderLayer(3) instantiated: full attention, NoPE")
 
     def load_arm(transform, dtype):

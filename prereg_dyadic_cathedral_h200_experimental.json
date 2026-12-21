@@ -1,0 +1,33 @@
+{
+  "track": "Separate archived experimental research track",
+  "status": "Retrospective specification of H200 Run 4; revised matched controls are unmeasured",
+  "frozen_m1max_preregistration": "prereg_muse_glimmer_15_m1max.json",
+  "satisfies_frozen_m1max_G0_G6": false,
+  "frozen_m1max_constraints": {
+    "bpw": 6.51,
+    "local_only": true,
+    "paid_cloud_runs_allowed": false,
+    "maximum_forward_kl": 0.0055
+  },
+  "experimental_protocol": {
+    "hardware": "One H200",
+    "calibration_tokens": 16384,
+    "held_tokens": 16384,
+    "maximum_raw_bpw": 4.5,
+    "maximum_forward_kl": 0.07,
+    "ocr_cases": 12,
+    "minimum_exact_ocr": 9,
+    "ocr_inputs": "One committed held image and 11 generated fixtures",
+    "reload_exact": true,
+    "matched_controls_for_future_staging": ["pc_refined", "sq_refined"],
+    "unmeasured_frozen_gates": ["G2", "G4"]
+  },
+  "archived_run4": {
+    "receipt": "receipts/h200-run4-cathedral-7d1bfe96fc/receipt.json",
+    "raw_payload_bytes": 16722095104,
+    "raw_bpw": 4.492676831184243,
+    "mean_forward_kl": 0.05376765214290248,
+    "peak_bytes": 80366088704,
+    "control_attribution": "Unequal search and refinement prevent attribution to the dyadic gauge."
+  }
+}

@@ -113,7 +113,8 @@ def main():
 
     # one stock module, sequential arms
     layer = DecoderLayer(text_config, 0)
-    assert layer.is_sliding and layer.self_attn.use_rope
+    if not (layer.is_sliding and layer.self_attn.use_rope):
+        raise AssertionError('layer.is_sliding and layer.self_attn.use_rope')
 
     def load_arm(transform, dtype="bf16"):
         mw = {}
