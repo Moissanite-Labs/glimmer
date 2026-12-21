@@ -1,4 +1,4 @@
-# siliglimmer
+# Glimmer
 
 Optimization for Muse Glimmer. This branch currently contains a raw research handoff from the M1 Max work session. The owner asked for raw material now and repository structure later.
 
